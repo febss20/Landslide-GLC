@@ -1,0 +1,26 @@
+# Hasil ekspor dan log lokal
+exports/*
+!exports/.gitkeep
+logs/*
+!logs/.gitkeep
+data/generated/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Spark dan Delta
+spark-warehouse/
+metastore_db/
+derby.log
+.ivy2/
+*.crc
+
+# Lingkungan lokal
+.env
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

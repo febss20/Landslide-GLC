@@ -1,0 +1,5 @@
+# Versi dikunci. delta-spark 3.2.x memang untuk Spark 3.5.x (tabel kompatibilitas dokumentasi Delta Lake).
+# Cek ulang saat hari 1 sebelum mengubah salah satunya.
+pyspark==3.5.3
+delta-spark==3.2.1
+redis==5.0.8

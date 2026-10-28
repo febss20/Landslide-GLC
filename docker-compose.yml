@@ -1,0 +1,74 @@
+# Lingkungan UTS: HDFS (NameNode dan DataNode), Redis 7 dengan AOF, dan container Spark untuk menjalankan skrip.
+# Dipegang Project Lead. Perubahan lewat pull request. Versi mengikuti docs/versi.md.
+name: glc-uts
+
+services:
+  namenode:
+    image: apache/hadoop:3.3.6
+    hostname: namenode
+    command: ["hdfs", "namenode"]
+    env_file: ./docker/hadoop/hadoop.env
+    environment:
+      ENSURE_NAMENODE_DIR: /tmp/hadoop-root/dfs/name
+    ports:
+      - "9870:9870" # antarmuka web HDFS
+    volumes:
+      - ./data:/input:ro # CSV sumber, dipakai untuk menyalin ke HDFS
+    healthcheck:
+      test: ["CMD-SHELL", "hdfs dfsadmin -safemode get | grep -q 'Safe mode is OFF'"]
+      interval: 15s
+      timeout: 20s
+      retries: 10
+      start_period: 40s
+
+  datanode:
+    image: apache/hadoop:3.3.6
+    hostname: datanode
+    command: ["hdfs", "datanode"]
+    env_file: ./docker/hadoop/hadoop.env
+    depends_on:
+      namenode:
+        condition: service_started
+
+  redis:
+    image: redis:7
+    command: ["redis-server", "--appendonly", "yes", "--appendfsync", "everysec"]
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  spark:
+    build:
+      context: .
+      dockerfile: docker/spark/Dockerfile
+    init: true
+    working_dir: /app
+    command: ["sleep", "infinity"]
+    depends_on:
+      namenode:
+        condition: service_started
+      datanode:
+        condition: service_started
+      redis:
+        condition: service_healthy
+    environment:
+      PYTHONPATH: /app
+      HDFS_URI: hdfs://namenode:8020
+      REDIS_HOST: redis
+      SHUFFLE_PARTITIONS: "8"
+      SPARK_DRIVER_MEMORY: 2g
+    ports:
+      - "4040:4040" # antarmuka web Spark saat job berjalan
+    volumes:
+      - .:/app
+      - ivy_cache:/root/.ivy2 # cache unduhan jar Delta
+
+volumes:
+  redis_data:
+  ivy_cache:

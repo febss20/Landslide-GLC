@@ -1,0 +1,8 @@
+.git
+exports
+logs
+results
+data
+docs
+__pycache__
+*.pyc
