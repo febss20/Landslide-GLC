@@ -95,3 +95,35 @@ Seluruh 31 kolom asli dimuat apa adanya tanpa perubahan tipe data (seluruhnya be
 | **Jumlah Tahun Partisi** | 21 | 21 | 21 tahun unik (1988–2017) | **LULUS** |
 | **Jitter Koordinat** | - | $\le \pm 0,5^\circ$ | Pergeseran acak lokasi | **LULUS** |
 | **Jitter Tanggal** | - | Dalam tahun sama | Format teks `MM/DD/YYYY` utuh | **LULUS** |
+
+---
+
+## 5. Draf Bagian Dataset untuk Laporan UTS Kelompok
+
+*(Bagian ini disiapkan oleh Data Collection Engineer untuk disalin ke bab Dataset pada laporan progres UTS kelompok)*
+
+### Deskripsi Dataset & Sumber
+Studi kasus ini menggunakan dataset **NASA Global Landslide Catalog (GLC)** yang dihimpun oleh NASA Goddard Space Flight Center (GSFC) dari laporan media daring, artikel ilmiah, dan basis data bencana global sekunder. Berkas ekspor katalog (`Global_Landslide_Catalog_Export_rows.csv`) diunduh secara resmi pada 28 Oktober 2026 dari portal [data.nasa.gov](https://data.nasa.gov/dataset/global-landslide-catalog-export). Dataset berukuran 8.479.717 byte dan memuat 11.033 record kejadian tanah longsor global dalam kurun waktu 1988 hingga 2017 (terbagi ke dalam 21 tahun partisi).
+
+### Karakteristik Struktur & Tantangan Teknis Data Mentah
+Berdasarkan hasil profiling menyeluruh pada tahap UTS (Hari 1), dataset memiliki karakteristik khusus yang menuntut konfigurasi I/O ketat:
+1. **Preservasi Nilai Mentah Tanpa Cleaning:** Sesuai batasan UTS kelompok, seluruh 31 atribut asli disimpan sebagai tipe data teks (`StringType`). Tidak dilakukan imputasi *missing value*, perataan spasi, maupun transformasi tipe angka/tanggal agar pembuktian *cell-by-cell roundtrip* bersifat murni.
+2. **Karakter Newline di Dalam Kolom (Multiline):** Terdapat 7 record yang memuat karakter baris baru (`\n`) pada teks deskripsi (`event_id`: 955, 4713, 7148, 10276, 10799, 10568, 10979), sehingga menyebabkan jumlah baris fisik berkas mencapai 11.060 baris. Seluruh proses pembacaan Spark dikonfigurasi wajib dengan opsi `multiLine=true`.
+3. **Karakter Non-ASCII & Karakter Khusus:** Sebanyak 3.509 baris memuat karakter non-ASCII, 829 baris bertanda kutip ganda, dan 10.093 baris bertanda koma di dalam sel teks. Seluruh skrip pembacaan dan ekspor dikunci pada encoding `UTF-8` dengan *quote/escape* karakter ganda (`"`).
+4. **Pola Nilai Kosong (*Null/Empty*):** Atribut `fatality_count` kosong pada 1.385 baris (sehingga menghasilkan tepat 9.648 anggota pada *sorted set* Redis `glc:v0:z:fatality`), `country_name` kosong pada 1.562 baris, dan `event_time` kosong 100%.
+
+### Verifikasi Penyimpanan HDFS & Dataset Skala 10x (S2)
+Dataset mentah berhasil disalin ke zona raw HDFS (`/glc/raw/`) dengan checksum SHA-256 `2c4898899dd4f373c4320e121c5b655ebb5394d431fa42e57ec4828d07d48b04` yang terbukti 100% identik dengan sumber lokal. Selain itu, generator volume sintetis S2 (skala 10x = 110.330 baris) telah berhasil dibangun dengan *fixed seed* 42 dan formula ID deterministik berbasis 100.000, menghasilkan data yang memenuhi seluruh invarian statistik (total korban tepat 10x lipat = 310.610 jiwa, 0 duplikasi ID, dan sebaran 21 partisi tahun tetap terjaga).
+
+---
+
+## 6. Pembekuan Data & Pemenuhan Gate UTS
+
+Data resmi dibekukan (*frozen*) untuk seluruh peran pada tahap UTS dengan rincian status gerbang kelulusan:
+
+| Syarat Gate | Deskripsi Syarat | Berkas Bukti | Status |
+|:---:|---|---|:---:|
+| **Gate 2** | Profil data sesuai Rancangan: 11.033 record, 31 kolom, 7 record multiline | [`docs/profil-data.md`](profil-data.md) | **LULUS** |
+| **Gate 6 (Kesiapan)** | Tersedia berkas acuan hash per baris untuk memvalidasi uji roundtrip ekspor storage | [`data/acuan/hash_baris_s1.csv`](../data/acuan/hash_baris_s1.csv) | **SIAP UJI** |
+| **Gate 8** | Checksum SHA-256 berkas lokal, HDFS, dan seed generator S2 tercatat resmi | `docs/data.md`, `docs/keputusan.md` | **LULUS** |
+
