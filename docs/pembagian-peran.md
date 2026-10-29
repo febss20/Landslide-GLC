@@ -6,7 +6,7 @@ Nama anggota 2 sampai 5 masih harus diisi.
 | Peran | Nama | Folder dan berkas milik | Berkas yang harus ditulis (UTS) |
 |---|---|---|---|
 | Project Lead dan QA | Alif Rasyid Febriansyah | `docs/`, `.github/`, `docker-compose.yml`, `docker/`, `.dockerignore`, `common/kolom.py`, `common/config.py`, `requirements.txt`, `.gitignore`, `.gitattributes` | Konfigurasi Docker Compose dan kontrak. Tidak menulis kode peran lain. Meninjau pull request dan mengisi gate |
-| Data Collection Engineer | [isi nama] | `scripts/`, `common/baca_csv.py`, `data/`, `docs/profil-data.md`, `docs/data.md` | `scripts/profil_csv.py`, `common/baca_csv.py`, `scripts/salin_ke_hdfs.sh` (atau setara), skrip hash acuan, `scripts/data/generate.py` (opsional) |
+| Data Collection Engineer | [isi nama] | `scripts/`, `common/baca_csv.py`, `data/`, `docs/profil-data.md`, `docs/data.md` | `scripts/profil_csv.py`, `common/baca_csv.py`, `scripts/salin_ke_hdfs.sh` (atau setara), skrip hash acuan |
 | Storage Engineer A (Redis) | [isi nama] | `redis/` | `redis/smoke_test.py`, `redis/loader.py`, `redis/ekspor.py`, `redis/kunci.md` |
 | Storage Engineer B (Delta) | [isi nama] | `delta/`, `common/spark.py` | `delta/muat_raw.py`, `delta/baca_keluar.py`, `common/spark.py` |
 | Performance Analyst | [isi nama] | `parquet/`, `benchmark/` | `parquet/muat_raw.py`, `parquet/baca_keluar.py`, `benchmark/cek_roundtrip.py`, `benchmark/uji_asap.py` |

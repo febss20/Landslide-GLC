@@ -22,8 +22,8 @@ Integritas berkas mentah diverifikasi secara kriptografis menggunakan algoritma 
 
 | Lokasi Penyimpanan | Jalur Berkas | Ukuran (Byte) | Checksum SHA-256 | Status |
 |---|---|:---:|---|:---:|
-| **Lokal (Host)** | `data/raw/Global_Landslide_Catalog_Export_rows.csv` | 8.479.717 | `2c4898899dd4f373c4320e121c5b655ebb5394d431fa42e57ec4828d07d48b04` | **IDENTIK** |
-| **HDFS Raw** | `hdfs://namenode:8020/glc/raw/Global_Landslide_Catalog_Export_rows.csv` | 8.479.717 | `2c4898899dd4f373c4320e121c5b655ebb5394d431fa42e57ec4828d07d48b04` | **IDENTIK** |
+| **Lokal (Host)** | `data/raw/Global_Landslide_Catalog_Export_rows.csv` | 8.479.717 | `2c4898899dd4f373c4320e121c5b655ebb5394d431fa42e57ec4828d07d48b04` | **TERVERIFIKASI** (dihitung ulang Project Lead, 29 Oktober 2026) |
+| **HDFS Raw** | `hdfs://namenode:8020/glc/raw/Global_Landslide_Catalog_Export_rows.csv` | 8.479.717 | `2c4898899dd4f373c4320e121c5b655ebb5394d431fa42e57ec4828d07d48b04` | **IDENTIK** ([log](bukti/salin_ke_hdfs.log), 29 Oktober 2026) |
 
 Karakteristik fisik berkas:
 - **Baris fisik (termasuk header):** 11.060 baris.
@@ -64,7 +64,7 @@ Seluruh 31 kolom asli dimuat apa adanya tanpa perubahan tipe data (seluruhnya be
 25. `gazeteer_closest_point`
 26. `gazeteer_distance`
 27. `submitted_date`
-28: `created_date`
+28. `created_date`
 29. `last_edited_date`
 30. `longitude`
 31. `latitude`
@@ -76,25 +76,27 @@ Seluruh 31 kolom asli dimuat apa adanya tanpa perubahan tipe data (seluruhnya be
 
 ---
 
-## 4. Spesifikasi & Hasil Generasi Dataset Sintetis S2 (Skala 10x)
+## 4. Prototipe UAS: Generator Dataset Sintetis S2 (10x)
 
-- **Target Skenario:** S2 (10x volume S1) = 110.330 baris.
-- **Skrip Generator:** `scripts/data/generate.py --faktor 10 --seed 42`
-- **Aturan UTS:** Tetap mempertahankan skema **31 kolom asli** agar selaras dengan kontrak `baca_csv.py` dan `cek_roundtrip.py`.
-- **Ketertelusuran ID Sintetis:** `event_id` sintetis dihitung dengan formula `event_id_asli * 100000 + k` ($k = 1 \dots 9$). Penggunaan basis 100.000 menjamin tidak terjadi tabrakan antara `event_id` sintetis dengan `event_id` asli (nilai maksimum ID asli adalah 11.221). Baris asal dapat dilacak deterministik via `event_id // 100000`, dan nomor salinan $k$ diperoleh via `event_id % 100000`.
-- **Lokasi & Status Berkas:** `data/generated/glc_s2.csv` (dikecualikan dari pelacakan Git lewat `.gitignore`).
-- **Ukuran Berkas:** 85.526.802 byte (~81,56 MB).
-- **Checksum SHA-256 S2:** `5aa305570d990565e56fe1db72041e7599996050f8c8f366b1795fff9eeed39e`.
+S2 tidak dikerjakan dan tidak dimuat pada tahap UTS (keputusan D16). Skrip di bawah disimpan sebagai prototipe untuk UAS dan sudah disesuaikan dengan kontrak terbaru (D18).
 
-### Hasil Pemeriksaan Invarian Data S2:
-| Parameter Invarian | Nilai S1 (Acuan) | Nilai S2 (Aktual 10x) | Target Invarian | Status |
+- **Skrip:** `scripts/data/generate.py --faktor 10 --seed 42`
+- **Rumus id:** `event_id` salinan = `event_id asli + k x 1.000.000` dengan k = 1 sampai 9 (k = 0 adalah baris asli). Baris asal dibaca dengan `event_id % 1.000.000` dan nomor salinan dengan `event_id // 1.000.000`. Tidak ada tabrakan dengan id asli (maksimum 11.221) sampai k = 99.
+- **Isi salinan:** hanya `event_id`, `event_date`, `longitude`, dan `latitude` yang berbeda dari baris asal. Koordinat digeser acak paling jauh 0,5 derajat dan tetap dalam rentang valid (longitude dibungkus, latitude dipotong). Tanggal digeser di dalam tahun yang sama.
+- **Skema:** tetap 31 kolom. Kolom `is_synthetic` dan `source_event_id` serta skema 33 kolom di `baca_csv.py` dikerjakan di UAS.
+- **Akhir baris:** LF, sama dengan S1.
+- **Lokasi dan status berkas:** `data/generated/glc_s2.csv`, dikecualikan dari Git lewat `.gitignore`.
+- **Ukuran berkas:** 85.216.757 byte (~81,27 MB).
+- **Checksum SHA-256:** `fb0f1c586ef4bc272a6abbc58352b4ac98fda4723c950fdd8c877289fdb702a0` (seed 42, dijalankan dua kali dengan hasil sama).
+
+| Parameter Invarian | S1 (Acuan) | S2 (Aktual) | Target | Status |
 |---|:---:|:---:|:---:|:---:|
-| **Total Record** | 11.033 | 110.330 | $11.033 \times 10 = 110.330$ | **LULUS** |
-| **Event ID Unik** | 11.033 | 110.330 | 110.330 (0 duplikat) | **LULUS** |
-| **Total Korban Jiwa** | 31.061 | 310.610 | $31.061 \times 10 = 310.610$ | **LULUS** |
-| **Jumlah Tahun Partisi** | 21 | 21 | 21 tahun unik (1988–2017) | **LULUS** |
-| **Jitter Koordinat** | - | $\le \pm 0,5^\circ$ | Pergeseran acak lokasi | **LULUS** |
-| **Jitter Tanggal** | - | Dalam tahun sama | Format teks `MM/DD/YYYY` utuh | **LULUS** |
+| Total record | 11.033 | 110.330 | 110.330 | LULUS |
+| Event ID unik | 11.033 | 110.330 | 110.330 (0 duplikat) | LULUS |
+| Total korban jiwa | 31.061 | 310.610 | 310.610 | LULUS |
+| Jumlah tahun partisi | 21 | 21 | 21 (1988 sampai 2017) | LULUS |
+| 11.033 baris pertama | S1 | Identik dengan S1 | Identik | LULUS |
+| Koordinat salinan | | Dalam batas valid | Longitude -180 sampai 180, latitude -90 sampai 90 | LULUS |
 
 ---
 
@@ -112,18 +114,17 @@ Berdasarkan hasil profiling menyeluruh pada tahap UTS (Hari 1), dataset memiliki
 3. **Karakter Non-ASCII & Karakter Khusus:** Sebanyak 3.509 baris memuat karakter non-ASCII, 829 baris bertanda kutip ganda, dan 10.093 baris bertanda koma di dalam sel teks. Seluruh skrip pembacaan dan ekspor dikunci pada encoding `UTF-8` dengan *quote/escape* karakter ganda (`"`).
 4. **Pola Nilai Kosong (*Null/Empty*):** Atribut `fatality_count` kosong pada 1.385 baris (sehingga menghasilkan tepat 9.648 anggota pada *sorted set* Redis `glc:v0:z:fatality`), `country_name` kosong pada 1.562 baris, dan `event_time` kosong 100%.
 
-### Verifikasi Penyimpanan HDFS & Dataset Skala 10x (S2)
-Dataset mentah berhasil disalin ke zona raw HDFS (`/glc/raw/`) dengan checksum SHA-256 `2c4898899dd4f373c4320e121c5b655ebb5394d431fa42e57ec4828d07d48b04` yang terbukti 100% identik dengan sumber lokal. Selain itu, generator volume sintetis S2 (skala 10x = 110.330 baris) telah berhasil dibangun dengan *fixed seed* 42 dan formula ID deterministik berbasis 100.000, menghasilkan data yang memenuhi seluruh invarian statistik (total korban tepat 10x lipat = 310.610 jiwa, 0 duplikasi ID, dan sebaran 21 partisi tahun tetap terjaga).
+### Verifikasi Penyimpanan HDFS
+Dataset mentah disalin ke zona raw HDFS (`/glc/raw/`) dengan `scripts/salin_ke_hdfs.py`, yang membandingkan SHA-256 berkas di HDFS dengan checksum sumber `2c4898899dd4f373c4320e121c5b655ebb5394d431fa42e57ec4828d07d48b04`. Hasilnya identik dan tercatat di `docs/bukti/salin_ke_hdfs.log`. Uji pembacaan Spark dari HDFS (`scripts/uji_baca_csv.py`) lulus: 11.033 baris, 31 kolom, 21 nilai tahun, dan 7 record multiline utuh (`docs/bukti/uji_baca_csv.log`).
 
 ---
 
-## 6. Pembekuan Data & Pemenuhan Gate UTS
+## 6. Status Gate UTS
 
-Data resmi dibekukan (*frozen*) untuk seluruh peran pada tahap UTS dengan rincian status gerbang kelulusan:
+Status gate ditetapkan Project Lead berdasarkan bukti. Tabel ini hanya mencatat berkas bukti dari Data Collection Engineer.
 
-| Syarat Gate | Deskripsi Syarat | Berkas Bukti | Status |
+| Gate | Deskripsi | Berkas Bukti | Status |
 |:---:|---|---|:---:|
-| **Gate 2** | Profil data sesuai Rancangan: 11.033 record, 31 kolom, 7 record multiline | [`docs/profil-data.md`](profil-data.md) | **LULUS** |
-| **Gate 6 (Kesiapan)** | Tersedia berkas acuan hash per baris untuk memvalidasi uji roundtrip ekspor storage | [`data/acuan/hash_baris_s1.csv`](../data/acuan/hash_baris_s1.csv) | **SIAP UJI** |
-| **Gate 8** | Checksum SHA-256 berkas lokal, HDFS, dan seed generator S2 tercatat resmi | `docs/data.md`, `docs/keputusan.md` | **LULUS** |
-
+| **Gate 2** | Profil data sesuai Rancangan: 11.033 record, 31 kolom, 7 record multiline | [`docs/profil-data.md`](profil-data.md) | Angka dihitung ulang Project Lead dan cocok. Penetapan di `gate-uts.md` |
+| **Pendukung Gate 6** | Berkas acuan hash per baris untuk memeriksa ekspor storage | [`data/acuan/hash_baris_s1.csv`](../data/acuan/hash_baris_s1.csv) | Siap dipakai. 11.033 hash sama dengan hitung ulang independen |
+| **Gate 8** | Checksum CSV dan versi perangkat lunak tercatat | `docs/data.md`, `docs/keputusan.md` | Checksum lokal dan HDFS tercatat. Semua versi tercetak di `bukti/versi.log` dan tercatat di `versi.md`. Uji tulis dan baca delta-spark dan Redis masih menunggu peran pemiliknya |

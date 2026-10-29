@@ -14,14 +14,27 @@ if str(ROOT_DIR) not in sys.path:
 from common.kolom import KOLOM_ASLI, JUMLAH_KOLOM, JUMLAH_RECORD_DIHARAPKAN
 
 
-BASIS_ID_DEFAULT = 100000
+BASIS_ID_DEFAULT = 1_000_000
 
 
-def pergeseran_koordinat(nilai_str, batas_derajat, rng):
+def pergeseran_koordinat(nilai_str, batas_derajat, rng, jenis):
+    """Geser koordinat acak paling jauh batas_derajat, lalu jaga tetap dalam rentang valid.
+
+    jenis "lon": nilai di luar -180..180 dibungkus (180,3 menjadi -179,7).
+    jenis "lat": nilai di luar -90..90 dipotong ke batasnya.
+    """
     try:
         val = float(nilai_str)
         delta = rng.uniform(-batas_derajat, batas_derajat)
-        return f"{val + delta:.5f}"
+        baru = val + delta
+        if jenis == "lon":
+            if baru > 180:
+                baru -= 360
+            elif baru < -180:
+                baru += 360
+        else:
+            baru = max(-90.0, min(90.0, baru))
+        return f"{baru:.5f}"
     except (ValueError, TypeError):
         return nilai_str
 
@@ -60,13 +73,18 @@ def generate_dataset(jalur_sumber, jalur_luaran, faktor, seed, basis_id=BASIS_ID
     total_asli = len(baris_asli)
     print(f"Membaca {total_asli} record asli dari: {jalur_sumber}")
 
+    if max(int(b[idx_id]) for b in baris_asli) >= basis_id:
+        raise ValueError("basis_id harus lebih besar dari event_id asli terbesar.")
+    if faktor < 1:
+        raise ValueError("faktor minimal 1.")
+
     himpunan_id = set()
     total_korban = 0
     pencacah_tahun = Counter()
     pola_tahun = re.compile(r"^\d{2}/\d{2}/(\d{4})")
 
     with jalur_luaran.open("w", encoding="utf-8", newline="") as f_out:
-        penulis = csv.writer(f_out)
+        penulis = csv.writer(f_out, lineterminator="\n")
         penulis.writerow(KOLOM_ASLI)
 
         for baris in baris_asli:
@@ -84,16 +102,18 @@ def generate_dataset(jalur_sumber, jalur_luaran, faktor, seed, basis_id=BASIS_ID
 
             penulis.writerow([baris_map[kolom] for kolom in KOLOM_ASLI])
 
+        korban_asli = total_korban
+
         for k in range(1, faktor):
             for baris in baris_asli:
                 baris_map = {kolom: baris[idx_kolom[kolom]] for kolom in KOLOM_ASLI}
                 eid_asli = int(baris_map["event_id"])
-                eid_sintetis = str(eid_asli * basis_id + k)
+                eid_sintetis = str(eid_asli + k * basis_id)
                 baris_map["event_id"] = eid_sintetis
                 himpunan_id.add(eid_sintetis)
 
-                baris_map["latitude"] = pergeseran_koordinat(baris_map["latitude"], 0.5, rng)
-                baris_map["longitude"] = pergeseran_koordinat(baris_map["longitude"], 0.5, rng)
+                baris_map["latitude"] = pergeseran_koordinat(baris_map["latitude"], 0.5, rng, "lat")
+                baris_map["longitude"] = pergeseran_koordinat(baris_map["longitude"], 0.5, rng, "lon")
                 baris_map["event_date"] = pergeseran_tanggal(baris_map["event_date"], rng)
 
                 teks_k = baris_map["fatality_count"]
@@ -111,7 +131,7 @@ def generate_dataset(jalur_sumber, jalur_luaran, faktor, seed, basis_id=BASIS_ID
     sha256_s2 = hashlib.sha256(konten_bytes).hexdigest()
 
     total_baris_dihasilkan = total_asli * faktor
-    target_korban = 31061 * faktor
+    target_korban = korban_asli * faktor
 
     print("\nHasil Pembangkitan Data:")
     print(f" - Berkas keluaran     : {jalur_luaran}")
@@ -136,7 +156,7 @@ def generate_dataset(jalur_sumber, jalur_luaran, faktor, seed, basis_id=BASIS_ID
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Generator dataset sintetis GLC S2 (10x).")
+    parser = argparse.ArgumentParser(description="Prototipe UAS: generator dataset sintetis GLC (S2 = 10x). Tidak dipakai pada tahap UTS.")
     parser.add_argument(
         "--sumber",
         type=Path,
@@ -165,7 +185,7 @@ def main():
         "--basis-id",
         type=int,
         default=BASIS_ID_DEFAULT,
-        help="Pengali basis id sintetis (default: 100000 agar tidak bertabrakan dengan id asli).",
+        help="Basis nomor salinan. event_id salinan = event_id asli + k x basis (default 1.000.000, sesuai Rancangan).",
     )
     args = parser.parse_args()
 

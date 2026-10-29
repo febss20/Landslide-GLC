@@ -35,6 +35,7 @@ def temukan_berkas_csv(jalur):
 def baca_csv_sebagai_kamus(daftar_berkas):
     semua_record = {}
     record_multiline = {}
+    id_ganda = []
 
     for berkas in daftar_berkas:
         with berkas.open(mode="r", encoding="utf-8", newline="") as f:
@@ -54,18 +55,23 @@ def baca_csv_sebagai_kamus(daftar_berkas):
                 baris_map = {nama: baris[idx] if idx < len(baris) else "" for nama, idx in indeks_kolom.items()}
                 eid = baris[indeks_id]
                 h_rec = hitung_hash_record(baris_map)
+                if eid in semua_record:
+                    id_ganda.append(eid)
                 semua_record[eid] = h_rec
 
                 if eid in MULTILINE_IDS:
                     record_multiline[eid] = baris_map.get("event_description", "")
 
-    return semua_record, record_multiline
+    return semua_record, record_multiline, id_ganda
 
 
 def buat_hash_acuan(jalur_sumber, jalur_luaran):
     print(f"Membaca CSV sumber dari: {jalur_sumber}")
     berkas_list = temukan_berkas_csv(jalur_sumber)
-    semua_record, record_multiline = baca_csv_sebagai_kamus(berkas_list)
+    semua_record, record_multiline, id_ganda = baca_csv_sebagai_kamus(berkas_list)
+    if id_ganda:
+        print(f"Kesalahan: sumber memuat event_id ganda ({len(id_ganda)}), hash acuan tidak boleh dibuat.", file=sys.stderr)
+        sys.exit(1)
 
     jumlah_terbaca = len(semua_record)
     print(f"Total record diproses: {jumlah_terbaca}")
@@ -99,7 +105,7 @@ def periksa_ekspor(jalur_ekspor, jalur_acuan):
 
     print(f"2. Membaca data ekspor dari: {jalur_ekspor}")
     berkas_list = temukan_berkas_csv(jalur_ekspor)
-    semua_ekspor, ml_ekspor = baca_csv_sebagai_kamus(berkas_list)
+    semua_ekspor, ml_ekspor, ganda_ekspor = baca_csv_sebagai_kamus(berkas_list)
 
     total_acuan = len(hash_acuan)
     total_ekspor = len(semua_ekspor)
@@ -124,6 +130,7 @@ def periksa_ekspor(jalur_ekspor, jalur_acuan):
     print(f" - Hash berbeda   : {beda_hash:,} record")
     print(f" - Record hilang   : {hilang:,} record")
     print(f" - Record ekstra   : {baris_ekstra:,} record")
+    print(f" - event_id ganda  : {len(ganda_ekspor):,} baris")
 
     ml_cocok = 0
     for eid in sorted(MULTILINE_IDS, key=int):
@@ -136,7 +143,7 @@ def periksa_ekspor(jalur_ekspor, jalur_acuan):
 
     print(f"\nVerifikasi Record Multiline: {ml_cocok}/7 record sempurna.")
 
-    lulus = cocok == total_acuan and beda_hash == 0 and hilang == 0 and ml_cocok == 7
+    lulus = cocok == total_acuan and beda_hash == 0 and hilang == 0 and baris_ekstra == 0 and not ganda_ekspor and ml_cocok == 7
     if lulus:
         print("\nKesimpulan: LULUS (Semua baris dan record multiline identik).")
         sys.exit(0)

@@ -4,13 +4,15 @@ Dikunci Project Lead pada hari 1. Versi hanya boleh berubah lewat pull request d
 
 | Komponen | Versi yang dikunci | Diverifikasi? | Diverifikasi oleh dan tanggal | Bukti dan yang belum teruji |
 |---|---|---|---|---|
-| Hadoop (image `apache/hadoop`) | 3.3.6 | Sebagian | Project Lead, 28 Okt 2026 | NameNode sehat dan 1 DataNode live di `dfsadmin -report`. Tulis dan baca file di HDFS belum diuji |
-| Spark (PySpark) | 3.5.3 | Sebagian | Project Lead, 28 Okt 2026 | `pyspark.__version__` = 3.5.3 di container. Job Spark belum dijalankan |
-| delta-spark | 3.2.1 | Belum | | Paket bisa diimpor, tetapi tulis dan baca tabel Delta di HDFS belum diuji (termasuk unduhan jar) |
-| Redis (image) | 7 | Sebagian | Project Lead, 28 Okt 2026 | Container sehat, `PONG`, `appendfsync` = `everysec`. Nilai `appendonly` belum dicek |
-| redis-py | 5.0.8 | Sebagian | Project Lead, 28 Okt 2026 | Paket bisa diimpor. Tulis dan baca HASH dan sorted set belum diuji |
-| Python di container | 3.11 | Belum | | Versi belum dicetak |
-| Java di container | 17 | Belum | | Versi belum dicetak. Tidak ada kesalahan Java saat impor PySpark |
+| Hadoop (image `apache/hadoop`) | 3.3.6 | Ya | Project Lead, 29 Okt 2026 | NameNode sehat dan 1 DataNode live. CSV 8.479.717 byte ditulis ke HDFS dan dibaca kembali dengan SHA-256 sama (`docs/bukti/salin_ke_hdfs.log`). `hdfs version` mencetak Hadoop 3.3.6 (`docs/bukti/versi.log`) |
+| Spark (PySpark) | 3.5.3 | Ya | Project Lead, 29 Okt 2026 | `pyspark.__version__` = 3.5.3. Job Spark membaca CSV dari HDFS: 11.033 baris, 31 kolom, 7 record multiline (`docs/bukti/uji_baca_csv.log`) |
+| delta-spark | 3.2.1 | Sebagian | Project Lead, 29 Okt 2026 | Versi terpasang 3.2.1 (`docs/bukti/versi.log`). Tulis dan baca tabel Delta di HDFS belum diuji (termasuk unduhan jar) |
+| Redis (image) | 7 | Sebagian | Project Lead, 29 Okt 2026 | Versi terpasang 7.4.12. Container sehat, `PONG`, `appendonly` = `yes`, `appendfsync` = `everysec` (`docs/bukti/versi.log`). Uji tulis dan baca HASH dan sorted set belum |
+| redis-py | 5.0.8 | Sebagian | Project Lead, 29 Okt 2026 | Versi terpasang 5.0.8. Tulis dan baca HASH dan sorted set belum diuji |
+| Python di container | 3.11 | Ya | Project Lead, 29 Okt 2026 | Python 3.11.18. Menjalankan `uji_baca_csv.py` dengan benar |
+| Java di container | 17 | Ya | Project Lead, 29 Okt 2026 | OpenJDK 17.0.21. Job Spark berjalan tanpa kesalahan Java |
+
+Catatan: percobaan `docker compose up -d` pada 29 Oktober 2026 pertama gagal karena Docker Desktop belum berjalan. Setelah Docker menyala, keempat layanan naik tanpa perubahan konfigurasi.
 
 Hasil `docker compose up -d` pertama (28 Oktober 2026): keempat layanan menyala, `redis` dan `namenode` berstatus healthy,
 dan `hadoop.env` terbukti terbaca karena DataNode berhasil mendaftar ke NameNode.
