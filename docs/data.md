@@ -76,9 +76,22 @@ Seluruh 31 kolom asli dimuat apa adanya tanpa perubahan tipe data (seluruhnya be
 
 ---
 
-## 4. Rencana Dataset Sintetis S2 (Skala 10x)
+## 4. Spesifikasi & Hasil Generasi Dataset Sintetis S2 (Skala 10x)
 
 - **Target Skenario:** S2 (10x volume S1) = 110.330 baris.
-- **Aturan UTS:** Tetap mempertahankan skema 31 kolom asli agar selaras dengan kontrak `baca_csv.py` dan `cek_roundtrip.py`.
-- **Ketertelusuran:** `event_id` sintetis dihitung dengan `event_id_asli * 1000 + k` ($k = 1 \dots 9$), sehingga baris asal dapat dilacak secara deterministik (`event_id // 1000`).
-- **Lokasi Keluaran:** Disimpan lokal di `data/generated/` (dikecualikan oleh `.gitignore`).
+- **Skrip Generator:** `scripts/data/generate.py --faktor 10 --seed 42`
+- **Aturan UTS:** Tetap mempertahankan skema **31 kolom asli** agar selaras dengan kontrak `baca_csv.py` dan `cek_roundtrip.py`.
+- **Ketertelusuran ID Sintetis:** `event_id` sintetis dihitung dengan formula `event_id_asli * 100000 + k` ($k = 1 \dots 9$). Penggunaan basis 100.000 menjamin tidak terjadi tabrakan antara `event_id` sintetis dengan `event_id` asli (nilai maksimum ID asli adalah 11.221). Baris asal dapat dilacak deterministik via `event_id // 100000`, dan nomor salinan $k$ diperoleh via `event_id % 100000`.
+- **Lokasi & Status Berkas:** `data/generated/glc_s2.csv` (dikecualikan dari pelacakan Git lewat `.gitignore`).
+- **Ukuran Berkas:** 85.526.802 byte (~81,56 MB).
+- **Checksum SHA-256 S2:** `5aa305570d990565e56fe1db72041e7599996050f8c8f366b1795fff9eeed39e`.
+
+### Hasil Pemeriksaan Invarian Data S2:
+| Parameter Invarian | Nilai S1 (Acuan) | Nilai S2 (Aktual 10x) | Target Invarian | Status |
+|---|:---:|:---:|:---:|:---:|
+| **Total Record** | 11.033 | 110.330 | $11.033 \times 10 = 110.330$ | **LULUS** |
+| **Event ID Unik** | 11.033 | 110.330 | 110.330 (0 duplikat) | **LULUS** |
+| **Total Korban Jiwa** | 31.061 | 310.610 | $31.061 \times 10 = 310.610$ | **LULUS** |
+| **Jumlah Tahun Partisi** | 21 | 21 | 21 tahun unik (1988–2017) | **LULUS** |
+| **Jitter Koordinat** | - | $\le \pm 0,5^\circ$ | Pergeseran acak lokasi | **LULUS** |
+| **Jitter Tanggal** | - | Dalam tahun sama | Format teks `MM/DD/YYYY` utuh | **LULUS** |
