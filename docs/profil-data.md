@@ -131,7 +131,7 @@ Record berikut memiliki karakter baris baru (*newline*) di dalam salah satu kolo
 - `created_date` variasi nilai unik: **420** nilai
 - `last_edited_date` variasi nilai unik: **1** nilai (`02/15/2018 03:51:00 PM`)
 
-## 6. Kesimpulan Gate 2 UTS
+## 6. Kesimpulan
 
 > [!IMPORTANT]
-> Seluruh 11.033 record, 31 kolom asli, 11.060 baris fisik, 7 record multiline, dan sebaran nilai kosong telah terbukti **100% SESUAI** dengan acuan `docs/angka-acuan.md` dan Rancangan Tugas 2. Gate 2 UTS dinyatakan **LULUS**.
+> Seluruh 11.033 record, 31 kolom asli, 11.060 baris fisik, 7 record multiline, dan sebaran nilai kosong telah terbukti **100% SESUAI** dengan acuan `docs/angka-acuan.md` dan Rancangan Tugas 2. Status gate diputuskan Project Lead di `docs/gate-uts.md`.
