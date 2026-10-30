@@ -1,0 +1,6 @@
+
+[ LULUS ] Redis berfungsi dengan baik!
+Host: redis:6379
+Versi Redis Server: 7.4.12
+Versi redis-py: 5.0.8
+appendonly=yes | appendfsync=everysec
