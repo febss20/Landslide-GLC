@@ -1,0 +1,14 @@
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/10/29 03:23:58 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Membaca dataset dari: hdfs://namenode:8020/glc/raw/Global_Landslide_Catalog_Export_rows.csv
+
+[Stage 0:>                                                          (0 + 1) / 1]
+
+                                                                                
+1. Jumlah baris: 11033 (diharapkan: 11033)
+2. Memeriksa kolom: 31 kolom
+3. Variasi tahun partisi: 21 nilai (1988-2017)
+26/10/29 03:24:03 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+4. Record multiline terbaca: 7/7 record
+Semua uji baca_csv.py berhasil LULUS.

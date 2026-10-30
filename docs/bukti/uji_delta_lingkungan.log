@@ -1,0 +1,15 @@
+# Uji lingkungan Delta hari 1, 2026-10-30 10:13:25, dijalankan Project Lead menggantikan Storage Engineer B
+
+$ docker compose exec -T spark python delta/uji_lingkungan.py
+PySpark 3.5.3, delta-spark 3.2.1, Java 17.0.21
+Tabel uji: hdfs://namenode:8020/glc/uji/delta_kecil
+[ LULUS ] Tulis lalu baca tabel Delta di HDFS (3 baris)
+[ LULUS ] Folder _delta_log ada
+[ LULUS ] Riwayat satu commit WRITE ([(0, 'WRITE')])
+[ LULUS ] Commit kedua tercatat
+[ LULUS ] versionAsOf 0 tetap 3 baris asli (3 baris)
+[ LULUS ] Versi terbaru 4 baris (4 baris)
+[ LULUS ] Semua berkas tabel berreplikasi 1 (8 berkas, faktor [1])
+[ LULUS ] Tabel uji dihapus kembali
+HASIL: LULUS
+[kode keluar 0]

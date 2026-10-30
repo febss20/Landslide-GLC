@@ -84,7 +84,12 @@ Kolom `tahun`:
 - Muat ulang aman: hapus semua kunci berawalan `glc:v0:` dengan `UNLINK`, tulis ulang, lalu tulis `glc:current` paling akhir.
 - Untuk UTS semua 31 kolom masuk HASH agar ekspor bisa dibandingkan baris demi baris. Pemetaan ringkas ditentukan ulang di UAS (lihat D5).
 
-## 6. Yang dilarang di UTS
+## 6. Skenario S2 (ditunda ke UAS)
+
+- UTS hanya memakai S1: 11.033 baris, 31 kolom asli. S2 tidak dibuat dan tidak dimuat di UTS (keputusan D16).
+- Generator dan dua kolom tambahan (`is_synthetic`, `source_event_id`) dikerjakan di UAS. Rumus `event_id` salinan sudah ditetapkan di Rancangan: `event_id asli + k x 1.000.000`. Catatan masalah rumus lama ada di D16.
+
+## 7. Yang dilarang di UTS
 
 - Mengubah isi sel, memangkas spasi, menyeragamkan huruf, mengganti format tanggal, atau mengisi nilai kosong.
 - Mengganti `event_import_source` dari `test` menjadi `glc`, imputasi negara, atau revisi R1 sampai R5 apa pun.

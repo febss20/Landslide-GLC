@@ -8,8 +8,8 @@ Centang tugas setelah pull request digabung dan bukti ada. Pemilik tugas yang me
 
 - [ ] **Project Lead dan QA**: Tulis README langkah dari nol: perintah menyalakan layanan, memuat data, dan menjalankan cek_roundtrip.
   - Keluaran dan bukti: README.md
-- [ ] **Data Collection Engineer**: Tulis generator S2 (10x) dengan seed tetap, lalu uji pada sebagian salinan. Muat S2 sekali ke ketiga storage hanya kalau S1 sudah lulus. Kalau tidak sempat, generator tetap dikirim dan pemuatan S2 dikerjakan di UAS.
-  - Keluaran dan bukti: scripts/data/generate.py, catatan hasil uji S2
+- [ ] **Data Collection Engineer**: Bantu menelusuri selisih round-trip dari hari 3 yang berkaitan dengan data (hash acuan, 7 record multiline, nilai kosong) dan lengkapi docs/data.md. S2 tidak dikerjakan di UTS (keputusan D16).
+  - Keluaran dan bukti: Catatan penelusuran di docs/keputusan.md, docs/data.md lengkap
 - [ ] **Storage Engineer A**: Perbaiki selisih Redis dan uji muat ulang: menjalankan loader dua kali tidak menggandakan data (UNLINK sebelum tulis).
   - Keluaran dan bukti: Muat ulang aman, hitungan kunci tetap
 - [ ] **Storage Engineer B**: Perbaiki selisih Delta dan uji muat ulang: menjalankan skrip dua kali tetap menghasilkan v0 dengan 11.033 baris.

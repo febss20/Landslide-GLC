@@ -15,4 +15,5 @@ Di UTS folder ini berisi alat bukti, bukan pengukuran kinerja.
 
 - Jangan simpan angka latensi atau throughput ke `results/`. Uji asap hanya memeriksa kebenaran jawaban.
 - Pembanding membaca CSV dengan pustaka standar Python, bukan Spark (keputusan D13).
+- Pemeriksaan 0 (struktur berkas dan header 31 kolom asli) dijalankan lebih dulu. Ekspor yang kehilangan kolom, membawa kolom `tahun`, atau berisi baris kosong GAGAL (D21).
 - Pembanding yang terlalu longgar lebih berbahaya daripada yang terlalu ketat. Kalau ragu, buat pemeriksaan gagal dan laporkan ke Project Lead.
