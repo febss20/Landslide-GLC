@@ -1,0 +1,53 @@
+# Uji lingkungan Delta dijalankan ulang oleh Storage Engineer B, 2026-10-30
+# Tujuan: meninjau dan menjalankan ulang common/spark.py dan delta/uji_lingkungan.py (ditulis Project Lead, D20).
+# Catatan: pada run ini jar Delta diunduh dari Maven ("3 artifacts copied, 0 already retrieved"), jadi bagian unduhan
+# di bawah dipertahankan sebagai bukti unduhan pertama. Peringatan NativeCodeLoader dan pesan level log dipangkas.
+
+$ docker compose ps
+NAME                 IMAGE                 COMMAND                  SERVICE    CREATED          STATUS                    PORTS
+glc-uts-datanode-1   apache/hadoop:3.3.6   "/usr/local/bin/dumb…"   datanode   19 seconds ago   Up 16 seconds             
+glc-uts-namenode-1   apache/hadoop:3.3.6   "/usr/local/bin/dumb…"   namenode   23 seconds ago   Up 17 seconds (healthy)   0.0.0.0:9870->9870/tcp, [::]:9870->9870/tcp
+glc-uts-redis-1      redis:7               "docker-entrypoint.s…"   redis      23 seconds ago   Up 16 seconds (healthy)   0.0.0.0:6379->6379/tcp, [::]:6379->6379/tcp
+glc-uts-spark-1      glc-uts-spark         "sleep infinity"         spark      19 seconds ago   Up 10 seconds             0.0.0.0:4040->4040/tcp, [::]:4040->4040/tcp
+
+$ docker compose exec -T spark python delta/uji_lingkungan.py
+:: loading settings :: url = jar:file:/usr/local/lib/python3.11/site-packages/pyspark/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /root/.ivy2/cache
+The jars for the packages stored in: /root/.ivy2/jars
+io.delta#delta-spark_2.12 added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-08c182a1-c4e7-439e-b6c7-a899dd2eae4b;1.0
+	confs: [default]
+	found io.delta#delta-spark_2.12;3.2.1 in central
+	found io.delta#delta-storage;3.2.1 in central
+	found org.antlr#antlr4-runtime;4.9.3 in central
+downloading https://repo1.maven.org/maven2/io/delta/delta-spark_2.12/3.2.1/delta-spark_2.12-3.2.1.jar ...
+	[SUCCESSFUL ] io.delta#delta-spark_2.12;3.2.1!delta-spark_2.12.jar (706ms)
+downloading https://repo1.maven.org/maven2/io/delta/delta-storage/3.2.1/delta-storage-3.2.1.jar ...
+	[SUCCESSFUL ] io.delta#delta-storage;3.2.1!delta-storage.jar (108ms)
+downloading https://repo1.maven.org/maven2/org/antlr/antlr4-runtime/4.9.3/antlr4-runtime-4.9.3.jar ...
+	[SUCCESSFUL ] org.antlr#antlr4-runtime;4.9.3!antlr4-runtime.jar (160ms)
+:: resolution report :: resolve 3102ms :: artifacts dl 990ms
+	:: modules in use:
+	io.delta#delta-spark_2.12;3.2.1 from central in [default]
+	io.delta#delta-storage;3.2.1 from central in [default]
+	org.antlr#antlr4-runtime;4.9.3 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   3   |   3   |   3   |   0   ||   3   |   3   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-08c182a1-c4e7-439e-b6c7-a899dd2eae4b;1.0
+	confs: [default]
+	3 artifacts copied, 0 already retrieved (6332kB/51ms)
+PySpark 3.5.3, delta-spark 3.2.1, Java 17.0.21
+Tabel uji: hdfs://namenode:8020/glc/uji/delta_kecil
+[ LULUS ] Tulis lalu baca tabel Delta di HDFS (3 baris)
+[ LULUS ] Folder _delta_log ada
+[ LULUS ] Riwayat satu commit WRITE ([(0, 'WRITE')])
+[ LULUS ] Commit kedua tercatat
+[ LULUS ] versionAsOf 0 tetap 3 baris asli (3 baris)
+[ LULUS ] Versi terbaru 4 baris (4 baris)
+[ LULUS ] Semua berkas tabel berreplikasi 1 (8 berkas, faktor [1])
+[ LULUS ] Tabel uji dihapus kembali
+HASIL: LULUS
