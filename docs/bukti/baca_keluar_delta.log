@@ -1,0 +1,42 @@
+# Baca balik Delta versionAsOf 0, ekspor CSV, dan pembuktian round-trip, dijalankan Storage Engineer B, 2026-10-30 (hari 3)
+# Catatan: pesan Ivy (resolusi jar Delta dari cache, 0 artefak diunduh), peringatan NativeCodeLoader, pesan level log, dan peringatan SparkStringUtils dipangkas. Sisanya apa adanya dari terminal.
+# Laporan round-trip lengkap dibuat otomatis oleh benchmark/cek_roundtrip.py di docs/bukti/roundtrip_delta.md.
+
+$ docker compose exec -T spark python delta/baca_keluar.py
+DESCRIBE HISTORY hdfs://namenode:8020/glc/delta/glc
++-------+-----------------------+---------+-------------------------------------------------------------------+
+|version|timestamp              |operation|operationMetrics                                                   |
++-------+-----------------------+---------+-------------------------------------------------------------------+
+|0      |2026-10-30 09:57:28.796|WRITE    |{numFiles -> 21, numOutputRows -> 11033, numOutputBytes -> 4327853}|
++-------+-----------------------+---------+-------------------------------------------------------------------+
+
+versionAsOf 0: 11033 baris (diharapkan 11033)
+Mengekspor ke file:///app/exports/delta
+Ekspor selesai: /app/exports/delta/part-00000-c8ff515e-bfc9-45ca-a69e-acddeecc0f66-c000.csv (8479717 byte)
+Langkah berikut, pembuktian round-trip:
+  python benchmark/cek_roundtrip.py --sumber data/raw/Global_Landslide_Catalog_Export_rows.csv --ekspor exports/delta --nama delta
+
+$ docker compose exec -T spark python benchmark/cek_roundtrip.py --sumber data/raw/Global_Landslide_Catalog_Export_rows.csv --ekspor exports/delta --nama delta
+[*] Round-trip delta
+    Sumber : data/raw/Global_Landslide_Catalog_Export_rows.csv
+    Ekspor : exports/delta
+======================================================================
+[ LULUS ] 0. Struktur berkas dan header 31 kolom asli
+           Header tepat 31 kolom asli, setiap part sama, tidak ada baris kosong atau kolom salah
+[ LULUS ] 1. Jumlah record sumber sama dengan angka acuan
+           Diharapkan 11033, didapat 11033
+[ LULUS ] 2. Jumlah record ekspor sama dengan sumber
+           Sumber 11033, ekspor 11033
+[ LULUS ] 3. Himpunan event_id sama
+           Himpunan identik
+[ LULUS ] 4. Tidak ada event_id ganda
+           Tidak ada event_id ganda di kedua sisi
+[ LULUS ] 5. SHA-256 per record sama
+           Semua hash identik
+[ LULUS ] 6. Record dengan baris baru di dalam sel sama
+           Sumber 7 record (diharapkan 7), ekspor 7, himpunan sama, hash cocok
+[ LULUS ] 7. Jumlah nilai kosong per kolom sama
+           Jumlah nilai kosong per kolom identik
+======================================================================
+KESIMPULAN delta: LULUS
+[*] Laporan: /app/docs/bukti/roundtrip_delta.md

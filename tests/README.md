@@ -6,6 +6,7 @@ Uji otomatis tanpa Spark dan tanpa Docker, dijalankan dengan `python -m unittest
 |---|---|
 | `test_roundtrip.py` | Uji pembanding `benchmark/cek_roundtrip.py`: delapan kasus kontrak (identik, nilai berubah, baris hilang, kosong menjadi teks, sel multiline berubah, urutan kolom berbeda, folder `part-*.csv`, header salah), kasus tambahan (kolom `tahun` bocor, id ganda, baris kosong, jumlah kolom salah, spasi bukan kosong, jumlah multiline, header antar-part, galat masukan, kode keluar CLI), dan lima uji pada CSV asli |
 | `test_hash_acuan.py` | Uji pemeriksa hash acuan milik Data Collection Engineer |
+| `test_redis_loader.py` | Uji aturan pemetaan `redis/loader.py` (kolom kosong, spasi, `tahun`, skor, id ganda atau kosong, hitungan pada CSV asli). Tanpa Spark dan tanpa server Redis |
 
 Berkas dan laporan uji ditulis ke folder sementara. Uji tidak menulis ke `docs/bukti/`.
 Uji pada CSV asli dilewati kalau `data/raw/Global_Landslide_Catalog_Export_rows.csv` tidak ada.

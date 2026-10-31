@@ -1,0 +1,117 @@
+# Prototipe pemuat Redis dari Parquet, dijalankan Project Lead untuk Storage Engineer A, 2026-10-31 (hari 2)
+# Tujuan: bukti untuk redis/loader.py (D20). Storage Engineer A belum melapor.
+# Prasyarat: HDFS kosong setelah Docker dihidupkan ulang (D15), jadi scripts/salin_ke_hdfs.py dan parquet/muat_raw.py dijalankan lebih dulu (keduanya LULUS).
+# Redis masih berisi 11035 kunci dari percobaan sebelumnya (volume redis_data tetap ada), jadi run pertama sekaligus menguji UNLINK kunci lama.
+# Catatan: pesan Ivy, peringatan NativeCodeLoader, pesan level log, dan peringatan SparkStringUtils dipangkas. Sisanya apa adanya dari terminal.
+# Bagian 1: tiga kali muat. Bagian 2: pembanding independen dan probe negatif. Bagian 3: cuplikan redis-cli.
+
+##### BAGIAN 1. Muat tiga kali berturut-turut
+
+$ docker compose exec -T spark python redis/loader.py     # percobaan 1
+[*] Sumber sementara : hdfs://namenode:8020/glc/parquet/glc_raw
+[*] Tujuan           : redis:6379
+[*] Dibaca dari Parquet: 11033 baris
+[*] UNLINK kunci lama (glc:v0:* dan glc:current): 11035
+[*] Ditulis: 11033 HASH dan 9648 anggota sorted set
+[*] Verifikasi baca balik
+======================================================================
+[ LULUS ] Jumlah baris sumber: diharapkan 11033, didapat 11033
+[ LULUS ] Jumlah HASH: diharapkan 11033, didapat 11033
+[ LULUS ] Anggota sorted set: diharapkan 9648, didapat 9648
+[ LULUS ] Kunci berawalan glc:v0: hanya HASH dan sorted set: diharapkan 11034, didapat 11034
+[ LULUS ] Isi setiap HASH sama dengan sumber (31 kolom, kosong tidak disimpan): semua cocok
+[ LULUS ] Anggota dan skor sorted set sama dengan sumber: 9648 anggota, 9648 dari sumber
+[ LULUS ] glc:current tidak ditulis (sumber Parquet, bukan Delta): tidak ada
+======================================================================
+KESIMPULAN muat Redis (prototipe): LULUS
+(kode keluar 0)
+
+$ docker compose exec -T spark python redis/loader.py     # percobaan 2
+[*] Sumber sementara : hdfs://namenode:8020/glc/parquet/glc_raw
+[*] Tujuan           : redis:6379
+[*] Dibaca dari Parquet: 11033 baris
+[*] UNLINK kunci lama (glc:v0:* dan glc:current): 11034
+[*] Ditulis: 11033 HASH dan 9648 anggota sorted set
+[*] Verifikasi baca balik
+======================================================================
+[ LULUS ] Jumlah baris sumber: diharapkan 11033, didapat 11033
+[ LULUS ] Jumlah HASH: diharapkan 11033, didapat 11033
+[ LULUS ] Anggota sorted set: diharapkan 9648, didapat 9648
+[ LULUS ] Kunci berawalan glc:v0: hanya HASH dan sorted set: diharapkan 11034, didapat 11034
+[ LULUS ] Isi setiap HASH sama dengan sumber (31 kolom, kosong tidak disimpan): semua cocok
+[ LULUS ] Anggota dan skor sorted set sama dengan sumber: 9648 anggota, 9648 dari sumber
+[ LULUS ] glc:current tidak ditulis (sumber Parquet, bukan Delta): tidak ada
+======================================================================
+KESIMPULAN muat Redis (prototipe): LULUS
+(kode keluar 0)
+
+$ docker compose exec -T spark python redis/loader.py     # percobaan 3
+[*] Sumber sementara : hdfs://namenode:8020/glc/parquet/glc_raw
+[*] Tujuan           : redis:6379
+[*] Dibaca dari Parquet: 11033 baris
+[*] UNLINK kunci lama (glc:v0:* dan glc:current): 11034
+[*] Ditulis: 11033 HASH dan 9648 anggota sorted set
+[*] Verifikasi baca balik
+======================================================================
+[ LULUS ] Jumlah baris sumber: diharapkan 11033, didapat 11033
+[ LULUS ] Jumlah HASH: diharapkan 11033, didapat 11033
+[ LULUS ] Anggota sorted set: diharapkan 9648, didapat 9648
+[ LULUS ] Kunci berawalan glc:v0: hanya HASH dan sorted set: diharapkan 11034, didapat 11034
+[ LULUS ] Isi setiap HASH sama dengan sumber (31 kolom, kosong tidak disimpan): semua cocok
+[ LULUS ] Anggota dan skor sorted set sama dengan sumber: 9648 anggota, 9648 dari sumber
+[ LULUS ] glc:current tidak ditulis (sumber Parquet, bukan Delta): tidak ada
+======================================================================
+KESIMPULAN muat Redis (prototipe): LULUS
+(kode keluar 0)
+
+##### BAGIAN 2. Pembanding independen dan probe negatif
+# Redis dibandingkan dengan CSV asli yang dibaca pustaka csv Python (bukan lewat Parquet atau Spark), memakai fungsi verifikasi() milik loader.
+# Setiap probe merusak satu hal di Redis, memeriksa, lalu memulihkannya sebelum probe berikutnya. Redis dikembalikan dengan menjalankan loader lagi sebelum bagian ini dijalankan.
+
+$ docker compose exec -T spark python - < probe.py
+utuh (dibanding CSV asli): 7/7 lulus
+1 nilai HASH diubah: 6/7 lulus, GAGAL di: ['Isi setiap HASH sama dengan sumber (31 kolom, kosong tidak disimpan)']
+2 field HASH dihapus: 6/7 lulus, GAGAL di: ['Isi setiap HASH sama dengan sumber (31 kolom, kosong tidak disimpan)']
+3 field tahun bocor: 6/7 lulus, GAGAL di: ['Isi setiap HASH sama dengan sumber (31 kolom, kosong tidak disimpan)']
+4 skor sorted set diubah: 6/7 lulus, GAGAL di: ['Anggota dan skor sorted set sama dengan sumber']
+5 anggota sorted set dihapus: 5/7 lulus, GAGAL di: ['Anggota sorted set', 'Anggota dan skor sorted set sama dengan sumber']
+6 glc:current ditulis: 6/7 lulus, GAGAL di: ['glc:current tidak ditulis (sumber Parquet, bukan Delta)']
+7 HASH ekstra: 5/7 lulus, GAGAL di: ['Jumlah HASH', 'Kunci berawalan glc:v0: hanya HASH dan sorted set']
+setelah semua dipulihkan: 7/7 lulus
+
+##### BAGIAN 3. Cuplikan redis-cli (keadaan akhir)
+$ redis-cli dbsize
+11034
+$ redis-cli zcard glc:v0:z:fatality
+9648
+$ redis-cli exists glc:current
+0
+$ redis-cli type glc:v0:event:955
+hash
+$ redis-cli type glc:v0:z:fatality
+zset
+$ redis-cli hlen glc:v0:event:955            # 31 kolom dikurangi 4 yang kosong (event_time, storm_name, photo_link, notes)
+27
+$ redis-cli hexists glc:v0:event:955 event_time   # kolom kosong tidak disimpan
+0
+$ redis-cli hexists glc:v0:event:955 tahun        # kolom partisi tidak masuk HASH
+0
+$ redis-cli zrevrange glc:v0:z:fatality 0 2 withscores
+4924
+5000
+6009
+2100
+2218
+1765
+$ redis-cli exists glc:v0:event:236           # event tanpa fatality_count: HASH ada
+1
+$ redis-cli hexists glc:v0:event:236 fatality_count
+0
+$ redis-cli zscore glc:v0:z:fatality 236     # dan bukan anggota sorted set
+
+$ redis-cli config get appendonly
+appendonly
+yes
+$ redis-cli config get appendfsync
+appendfsync
+everysec

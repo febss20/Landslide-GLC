@@ -1,0 +1,33 @@
+# Uji muat ulang Delta v0 (dua kali berturut-turut), dijalankan Storage Engineer B, 2026-10-30 (hari 4, syarat gate 7)
+# Catatan: pesan Ivy (resolusi jar Delta dari cache, 0 artefak diunduh), peringatan NativeCodeLoader, pesan level log, dan peringatan SparkStringUtils dipangkas. Sisanya apa adanya dari terminal.
+# Kedua run menghapus tabel lama lalu menulis dari awal. Keduanya berakhir dengan riwayat tepat satu commit WRITE (v0).
+
+$ docker compose exec -T spark python delta/muat_raw.py --muat-ulang      # percobaan 1
+--muat-ulang: menghapus hdfs://namenode:8020/glc/delta/glc
+Membaca  : hdfs://namenode:8020/glc/raw/Global_Landslide_Catalog_Export_rows.csv
+Menulis  : hdfs://namenode:8020/glc/delta/glc (partisi tahun, satu commit)
+
+Hasil uji cepat:
+[ LULUS ] Jumlah record 11.033 (terbaca 11033)
+[ LULUS ] 31 kolom asli sama urutannya, ditambah `tahun` (32 kolom total)
+[ LULUS ] 21 nilai tahun (jumlah partisi) (terbaca 21)
+[ LULUS ] Nilai kosong per kolom sama dengan acuan (31 kolom) (semua cocok)
+[ LULUS ] 7 record multiline utuh (terbaca ['955', '4713', '7148', '10276', '10568', '10799', '10979'])
+[ LULUS ] Riwayat tepat satu commit WRITE (v0) ([(0, 'WRITE')])
+HASIL: LULUS
+Langkah berikut: python delta/baca_keluar.py, lalu benchmark/cek_roundtrip.py pada exports/delta.
+
+$ docker compose exec -T spark python delta/muat_raw.py --muat-ulang      # percobaan 2
+--muat-ulang: menghapus hdfs://namenode:8020/glc/delta/glc
+Membaca  : hdfs://namenode:8020/glc/raw/Global_Landslide_Catalog_Export_rows.csv
+Menulis  : hdfs://namenode:8020/glc/delta/glc (partisi tahun, satu commit)
+
+Hasil uji cepat:
+[ LULUS ] Jumlah record 11.033 (terbaca 11033)
+[ LULUS ] 31 kolom asli sama urutannya, ditambah `tahun` (32 kolom total)
+[ LULUS ] 21 nilai tahun (jumlah partisi) (terbaca 21)
+[ LULUS ] Nilai kosong per kolom sama dengan acuan (31 kolom) (semua cocok)
+[ LULUS ] 7 record multiline utuh (terbaca ['955', '4713', '7148', '10276', '10568', '10799', '10979'])
+[ LULUS ] Riwayat tepat satu commit WRITE (v0) ([(0, 'WRITE')])
+HASIL: LULUS
+Langkah berikut: python delta/baca_keluar.py, lalu benchmark/cek_roundtrip.py pada exports/delta.

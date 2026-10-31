@@ -1,0 +1,107 @@
+# Catatan Delta Lake (Storage Engineer B), UTS
+
+Catatan ini menjelaskan cara memuat CSV mentah GLC menjadi tabel Delta v0, cara membacanya kembali, dan hasil verifikasinya.
+Semua hasil di bawah dijalankan pada 30 Oktober 2026 dan bukti mentahnya ada di `docs/bukti/`.
+
+## 1. Lingkup UTS
+
+UTS hanya membuktikan satu hal untuk Delta Lake: CSV mentah masuk ke tabel Delta dalam **satu commit (v0)**, lalu keluar lagi dengan isi sama persis.
+Tidak ada cleaning, tidak ada revisi R1 sampai R5, dan tidak ada angka kinerja resmi. Itu semua pekerjaan UAS.
+
+## 2. Berkas yang terlibat
+
+| Berkas | Fungsi | Ditulis oleh |
+|---|---|---|
+| `common/spark.py` | `buat_spark()` (SparkSession dengan Delta), `jalur_ada()`, `hapus_jalur()` | Project Lead (D20), ditinjau Storage B |
+| `delta/uji_lingkungan.py` | Uji tulis dan baca tabel Delta kecil di HDFS | Project Lead (D20), dijalankan ulang Storage B |
+| `delta/muat_raw.py` | CSV di HDFS menjadi tabel Delta v0 | Storage B |
+| `delta/baca_keluar.py` | Baca `versionAsOf 0`, tampilkan riwayat, ekspor CSV | Storage B |
+| `common/baca_csv.py` | Opsi baca dan tulis CSV yang dipakai semua skrip | Data Collection Engineer |
+| `benchmark/cek_roundtrip.py` | Pembanding ekspor terhadap CSV asli | Performance Analyst, dengan perbaikan Project Lead (D20) |
+
+Jalur penting (dari `common/config.py`):
+- CSV mentah: `hdfs://namenode:8020/glc/raw/Global_Landslide_Catalog_Export_rows.csv`
+- Tabel Delta v0: `hdfs://namenode:8020/glc/delta/glc`
+- Ekspor: `exports/delta` (disk lokal, tidak masuk Git)
+
+## 3. Cara menjalankan dari nol
+
+Jalankan dari akar repositori. Di PowerShell, tulis setiap perintah dalam **satu baris**. Tanda `\` untuk pindah baris hanya berlaku di Bash.
+
+```powershell
+docker compose up -d --build
+python scripts/salin_ke_hdfs.py
+docker compose exec -T spark python delta/uji_lingkungan.py
+docker compose exec -T spark python delta/muat_raw.py
+docker compose exec -T spark python delta/baca_keluar.py
+docker compose exec -T spark python benchmark/cek_roundtrip.py --sumber data/raw/Global_Landslide_Catalog_Export_rows.csv --ekspor exports/delta --nama delta
+```
+
+Hal yang perlu diketahui:
+- HDFS tidak memakai volume (D15). Setelah container dibuat ulang, jalankan `scripts/salin_ke_hdfs.py` lagi. Tabel Delta juga hilang dan harus dimuat ulang. Pakai `docker compose stop` dan `start`, bukan `down`.
+- Tabel Delta ada di HDFS masing-masing laptop dan tidak ikut ter-push ke Git.
+- Run pertama mengunduh jar Delta dari Maven dan butuh internet. Jar tersimpan di volume `ivy_cache`, jadi run berikutnya cepat.
+- Kalau tabel sudah ada, `muat_raw.py` berhenti dengan pesan dan kode keluar 2. Pakai `--muat-ulang` untuk memuat dari awal.
+
+## 4. Cara kerja
+
+### 4.1 `common/spark.py`: tiga hal inti
+
+1. **Jar Delta lewat `spark.jars.packages`** (`io.delta:delta-spark_2.12:3.2.1`) bersama ekstensi SQL dan katalog Delta. Versi 3.2.x ditujukan untuk Spark 3.5.x.
+2. **`spark.hadoop.dfs.replication=1`.** Klien Spark di container tidak membaca `hdfs-site` milik NameNode dan akan meminta replikasi 3. Kontrak menyebut replikasi 1 karena hanya ada satu DataNode. `uji_lingkungan.py` membuktikan semua berkas tabel berreplikasi 1.
+3. **`hapus_jalur()` dan `jalur_ada()`** lewat Hadoop FileSystem API dari dalam Spark. Dipakai untuk muat ulang: tabel dihapus lalu ditulis ulang, sehingga log Delta kembali mulai dari v0.
+
+### 4.2 `delta/muat_raw.py`
+
+1. Kalau tabel sudah ada dan tidak ada `--muat-ulang`, berhenti (kode keluar 2). Dengan `--muat-ulang`, tabel dihapus dulu.
+2. Baca CSV lewat `baca_csv_mentah` (multiLine, quote dan escape `"`, UTF-8, `FAILFAST`, semua kolom teks) lalu `tambah_tahun`.
+3. Tulis dengan `partitionBy("tahun")` dan `mode("errorifexists")`, sehingga tidak mungkin tanpa sengaja membuat commit kedua.
+4. Baca balik `versionAsOf 0` dan jalankan uji cepat: 11.033 record, 31 kolom asli berurutan ditambah `tahun`, 21 nilai tahun, jumlah nilai kosong 31 kolom sama dengan `docs/angka-acuan.md`, 7 record multiline utuh, dan riwayat tepat `[(0, 'WRITE')]`.
+
+Kolom `tahun` diambil dari empat digit tahun di `event_date` (format `MM/DD/YYYY ...`). Nilai yang tidak valid menjadi `tidak_diketahui`. Pada S1 semua valid dan hasilnya 21 nilai tahun. Kolom asli tidak diubah.
+
+Riwayat dibaca lewat SQL (`` DESCRIBE HISTORY delta.`jalur` ``), bukan `from delta.tables import ...`, mengikuti kehati-hatian D11 tentang bentrok nama dengan paket `delta-spark`.
+
+### 4.3 `delta/baca_keluar.py`
+
+Menampilkan `DESCRIBE HISTORY`, membaca `versionAsOf 0`, memastikan 11.033 baris, lalu mengekspor lewat `tulis_csv_ekspor` ke `file:///app/exports/delta`. Fungsi itu hanya memilih 31 kolom asli (tanpa `tahun`), memakai opsi tulis yang pasangannya opsi baca, dan menghasilkan satu berkas `part-*.csv`. Bukti sama-persisnya dihitung oleh `cek_roundtrip.py`, bukan oleh skrip ini.
+
+## 5. Hasil verifikasi
+
+| Pemeriksaan | Hasil | Bukti |
+|---|---|---|
+| Tulis dan baca tabel Delta kecil di HDFS | Lulus | `docs/bukti/uji_delta_lingkungan.log` (Project Lead) dan `uji_delta_lingkungan_b.log` (Storage B) |
+| Semua berkas tabel berreplikasi 1 | Lulus (8 berkas, faktor 1) | `uji_delta_lingkungan_b.log` |
+| Unduhan jar Delta dari cache kosong | Berhasil (3 artefak diunduh) | `uji_delta_lingkungan_b.log` |
+| `versionAsOf 0` tetap 3 baris setelah commit kedua (tabel kecil) | Lulus | `uji_delta_lingkungan_b.log` |
+| Delta v0 berisi 11.033 baris dan 21 file (satu per partisi tahun) | Lulus | `docs/bukti/baca_keluar_delta.log` |
+| Riwayat tepat satu commit `WRITE`, versi 0 | Lulus | `baca_keluar_delta.log` dan `muat_delta_v0.log` |
+| Uji cepat angka acuan (kolom, nilai kosong, 7 record multiline) | Lulus | `docs/bukti/muat_delta_v0.log` |
+| Round-trip: header 31 kolom, 11.033 record, `event_id` sama dan tanpa ganda, SHA-256 per record, 7 record multiline, nilai kosong per kolom | Lulus (pemeriksaan 0 sampai 7) | `baca_keluar_delta.log` dan `docs/bukti/roundtrip_delta.md` |
+| Ukuran berkas ekspor | 8.479.717 byte, sama dengan CSV sumber | `baca_keluar_delta.log` |
+| Muat ulang dua kali berturut-turut | Tetap v0 dengan 11.033 baris, kedua kali lulus | `docs/bukti/muat_ulang_delta.log` |
+
+Syarat gate yang dipenuhi bagian ini: nomor 3 (Delta v0) dan separuh nomor 7 (muat ulang aman). Separuh lainnya adalah loader Redis Storage Engineer A.
+
+## 6. Aturan UTS yang dijaga
+
+- Isi sel CSV tidak berubah di titik mana pun. Selisih apa pun akan dicatat di `docs/keputusan.md`, bukan dibereskan dengan cleaning. Pada Delta tidak ada selisih.
+- `VACUUM` tidak dijalankan pada tabel Delta, supaya versi lama tetap bisa dibaca.
+- Waktu muat dan ukuran disk tidak dicatat sebagai angka resmi. Itu diukur di UAS.
+
+## 7. Keterbatasan dan yang ditunda ke UAS
+
+- Pada tabel GLC baru ada v0. Time travel baru dibuktikan pada tabel uji kecil. Pada tabel GLC, time travel ke versi sebelum perbaikan diuji di UAS setelah ada v1 sampai v5.
+- Belum diuji: MERGE untuk R1 sampai R5, perbandingan dengan penulisan ulang partisi Parquet, uji gagal tulis (apakah commit yang terputus tidak terlihat), dan skenario S2 sampai S4.
+- Delta berjalan di satu DataNode dengan replikasi 1 dan Spark mode lokal. Ini satu mesin, bukan cluster.
+- Semua kolom bertipe teks di UTS. Konversi tipe (tanggal, bilangan) adalah bagian cleaning di UAS.
+
+## 8. Bagian Delta Lake untuk laporan UTS
+
+Delta Lake dipilih sebagai tempat riwayat dan perbaikan katalog. Secara fisik ia menyimpan isi tabel sebagai berkas Parquet dan mencatat setiap perubahan di transaction log pada folder `_delta_log`. Karena itu ia termasuk kategori table format atau lakehouse pada Tugas 1: orientasinya kolumnar mengikuti Parquet, sedangkan sifat konsistensinya berasal dari log, yaitu commit yang atomik. Ketersediaannya mengikuti HDFS di bawahnya, yang menurut Tugas 1 termasuk CP.
+
+Pada tahap UTS, kami memuat berkas mentah `Global_Landslide_Catalog_Export_rows.csv` (11.033 record, 31 kolom) ke tabel Delta di HDFS tanpa mengubah isi sel. Pembacaan memakai opsi bersama dari `common/baca_csv.py` yang menangani 7 record dengan baris baru di dalam sel, tanda kutip, dan karakter non-ASCII. Tabel dipartisi per tahun (21 nilai) dan terbentuk dalam tepat satu commit, yaitu versi 0.
+
+Pembuktiannya adalah round-trip: tabel dibaca kembali dengan `versionAsOf 0`, diekspor ke CSV, lalu dibandingkan dengan CSV asli. Jumlah record, himpunan `event_id`, SHA-256 setiap record, 7 record multiline, dan jumlah nilai kosong di 31 kolom semuanya identik. Muat ulang yang dijalankan dua kali berturut-turut juga tetap menghasilkan satu commit dengan 11.033 baris, karena tabel dihapus lalu ditulis dari awal, bukan ditimpa.
+
+Hasil ini baru membuktikan jalur masuk dan keluar yang benar. Kemampuan utama Delta untuk rancangan kami, yaitu perbaikan baris lewat MERGE, pembacaan versi sebelum perbaikan, dan perilaku saat penulisan terputus, diuji pada UAS.
