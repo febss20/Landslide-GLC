@@ -1,0 +1,81 @@
+# Muat Parquet baseline dari CSV mentah di HDFS, dijalankan Project Lead untuk Performance Analyst, 2026-10-30 (hari 2)
+# Tujuan: bukti untuk parquet/muat_raw.py (D20). Layanan Compose menyala dari nol, CSV disalin ke /glc/raw oleh scripts/salin_ke_hdfs.py (SHA-256 sama dengan acuan).
+# Sebelum run pertama, folder /glc/parquet/glc_raw dihapus (hdfs dfs -rm -r) karena sudah terisi dari percobaan sebelumnya, sehingga run pertama adalah muat dari kondisi kosong.
+# Catatan: pesan Ivy, peringatan NativeCodeLoader, pesan level log, dan peringatan SparkStringUtils dipangkas. Sisanya apa adanya dari terminal.
+# Urutan: muat pertama, dijalankan lagi tanpa opsi (harus GAGAL dan tidak menimpa), lalu --muat-ulang dua kali.
+
+$ docker compose exec -T spark python parquet/muat_raw.py
+[*] Sumber CSV : hdfs://namenode:8020/glc/raw/Global_Landslide_Catalog_Export_rows.csv
+[*] Tujuan     : hdfs://namenode:8020/glc/parquet/glc_raw
+[*] Menulis Parquet (Snappy, partisi tahun) ...
+[*] Verifikasi baca balik
+======================================================================
+[ LULUS ] Jumlah baris: diharapkan 11033, didapat 11033
+[ LULUS ] Kolom: 32 kolom (31 asli + tahun)
+[ LULUS ] event_id unik: diharapkan 11033, didapat 11033
+[ LULUS ] Jumlah partisi tahun: diharapkan 21, didapat 21
+[ LULUS ] Tahun tidak_diketahui: diharapkan 0, didapat 0
+[ LULUS ] Record multiline: diharapkan 7, didapat 7
+[ LULUS ] fatality_count terisi: diharapkan 9648, didapat 9648
+======================================================================
+KESIMPULAN muat Parquet: LULUS
+(kode keluar 0)
+
+$ docker compose exec -T spark python parquet/muat_raw.py
+[*] Sumber CSV : hdfs://namenode:8020/glc/raw/Global_Landslide_Catalog_Export_rows.csv
+[*] Tujuan     : hdfs://namenode:8020/glc/parquet/glc_raw
+[ GAGAL ] Tujuan sudah ada: hdfs://namenode:8020/glc/parquet/glc_raw. Pakai --muat-ulang untuk menulis ulang.
+(kode keluar 1)
+
+$ docker compose exec -T spark python parquet/muat_raw.py --muat-ulang
+[*] Sumber CSV : hdfs://namenode:8020/glc/raw/Global_Landslide_Catalog_Export_rows.csv
+[*] Tujuan     : hdfs://namenode:8020/glc/parquet/glc_raw
+[*] --muat-ulang: menghapus folder Parquet lama
+[*] Menulis Parquet (Snappy, partisi tahun) ...
+[*] Verifikasi baca balik
+======================================================================
+[ LULUS ] Jumlah baris: diharapkan 11033, didapat 11033
+[ LULUS ] Kolom: 32 kolom (31 asli + tahun)
+[ LULUS ] event_id unik: diharapkan 11033, didapat 11033
+[ LULUS ] Jumlah partisi tahun: diharapkan 21, didapat 21
+[ LULUS ] Tahun tidak_diketahui: diharapkan 0, didapat 0
+[ LULUS ] Record multiline: diharapkan 7, didapat 7
+[ LULUS ] fatality_count terisi: diharapkan 9648, didapat 9648
+======================================================================
+KESIMPULAN muat Parquet: LULUS
+(kode keluar 0)
+
+$ docker compose exec -T spark python parquet/muat_raw.py --muat-ulang
+[*] Sumber CSV : hdfs://namenode:8020/glc/raw/Global_Landslide_Catalog_Export_rows.csv
+[*] Tujuan     : hdfs://namenode:8020/glc/parquet/glc_raw
+[*] --muat-ulang: menghapus folder Parquet lama
+[*] Menulis Parquet (Snappy, partisi tahun) ...
+[*] Verifikasi baca balik
+======================================================================
+[ LULUS ] Jumlah baris: diharapkan 11033, didapat 11033
+[ LULUS ] Kolom: 32 kolom (31 asli + tahun)
+[ LULUS ] event_id unik: diharapkan 11033, didapat 11033
+[ LULUS ] Jumlah partisi tahun: diharapkan 21, didapat 21
+[ LULUS ] Tahun tidak_diketahui: diharapkan 0, didapat 0
+[ LULUS ] Record multiline: diharapkan 7, didapat 7
+[ LULUS ] fatality_count terisi: diharapkan 9648, didapat 9648
+======================================================================
+KESIMPULAN muat Parquet: LULUS
+(kode keluar 0)
+
+$ docker compose exec -T namenode hdfs dfs -ls /glc/parquet/glc_raw     # dipotong ke 5 baris pertama dan jumlah folder partisi
+Found 22 items
+-rw-r--r--   1 root supergroup          0 2026-10-30 15:05 /glc/parquet/glc_raw/_SUCCESS
+drwxr-xr-x   - root supergroup          0 2026-10-30 15:05 /glc/parquet/glc_raw/tahun=1988
+drwxr-xr-x   - root supergroup          0 2026-10-30 15:05 /glc/parquet/glc_raw/tahun=1993
+drwxr-xr-x   - root supergroup          0 2026-10-30 15:05 /glc/parquet/glc_raw/tahun=1995
+jumlah folder tahun= : 21
+
+$ docker compose exec -T namenode hdfs dfs -ls -R /glc/parquet/glc_raw     # tiga berkas data pertama
+-rw-r--r--   1 root supergroup      10581 2026-10-30 15:05 /glc/parquet/glc_raw/tahun=1988/part-00000-d61e1bbd-1fc8-4624-bf00-d35e485043a5.c000.snappy.parquet
+-rw-r--r--   1 root supergroup      12545 2026-10-30 15:05 /glc/parquet/glc_raw/tahun=1993/part-00000-d61e1bbd-1fc8-4624-bf00-d35e485043a5.c000.snappy.parquet
+-rw-r--r--   1 root supergroup       9873 2026-10-30 15:05 /glc/parquet/glc_raw/tahun=1995/part-00000-d61e1bbd-1fc8-4624-bf00-d35e485043a5.c000.snappy.parquet
+
+$ docker compose exec -T namenode hdfs dfs -du -s -h /glc/parquet/glc_raw /glc/raw
+4.1 M  4.1 M  /glc/parquet/glc_raw
+8.1 M  8.1 M  /glc/raw

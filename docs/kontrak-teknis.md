@@ -81,7 +81,7 @@ Kolom `tahun`:
 - HASH menyimpan semua kolom asli yang **tidak kosong**, nilainya teks persis seperti di CSV.
 - Sorted set hanya berisi baris yang `fatality_count`-nya terisi. Anggotanya `event_id`, skornya `fatality_count` sebagai angka.
   Jumlah anggota yang diharapkan 9.648 (11.033 - 1.385).
-- Muat ulang aman: hapus semua kunci berawalan `glc:v0:` dengan `UNLINK`, tulis ulang, lalu tulis `glc:current` paling akhir.
+- Muat ulang aman: hapus semua kunci berawalan `glc:v0:` dan juga `glc:current` dengan `UNLINK`, tulis ulang, lalu tulis `glc:current` paling akhir (D22).
 - Untuk UTS semua 31 kolom masuk HASH agar ekspor bisa dibandingkan baris demi baris. Pemetaan ringkas ditentukan ulang di UAS (lihat D5).
 
 ## 6. Skenario S2 (ditunda ke UAS)
