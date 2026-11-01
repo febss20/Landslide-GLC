@@ -1,0 +1,84 @@
+# Percobaan replikasi HDFS, 2026-11-01 (Project Lead), bukti untuk D25
+# Tabel Delta yang sama (11.033 baris, partisi tahun) ditulis dua kali ke HDFS satu DataNode.
+# SEBELUM: SparkSession tanpa spark.hadoop.dfs.replication. Klien Spark tidak membaca hdfs-site milik NameNode, jadi nilainya tidak ada dan HDFS memakai replikasi bawaan klien 3.
+# SESUDAH: common.spark.buat_spark, yang menetapkan spark.hadoop.dfs.replication=1.
+# `hdfs fsck` mencatat blok yang under-replicated karena DataNode hanya satu. Folder percobaan /glc/uji_replikasi dihapus di akhir.
+# Pengukuran awal pada muat pertama tanggal 29 Oktober 2026 (branch plan/reserve) mencatat 42 blok under-replicated (95%) untuk dua tabel. Angka di bawah dihitung ulang untuk satu tabel di repositori ini.
+# Pesan Ivy, peringatan NativeCodeLoader, dan pesan level log dipangkas.
+
+##### SKRIP (dijalankan lewat stdin, tidak disimpan di repositori)
+"""Percobaan replikasi HDFS. Dijalankan dua kali di container spark: `python - sebelum` dan `python - sesudah`.
+
+sebelum : SparkSession tanpa spark.hadoop.dfs.replication (keadaan sebelum perbaikan)
+sesudah : common.spark.buat_spark (dengan spark.hadoop.dfs.replication=1)
+Keduanya menulis tabel Delta yang sama ke /glc/uji_replikasi/<mode>.
+"""
+import sys
+
+from common.baca_csv import baca_csv_mentah, tambah_tahun
+from common.config import RAW_CSV
+
+mode = sys.argv[1]
+tujuan = f"hdfs://namenode:8020/glc/uji_replikasi/{mode}"
+
+if mode == "sebelum":
+    from pyspark.sql import SparkSession
+
+    spark = (
+        SparkSession.builder.appName("uji_replikasi_sebelum")
+        .master("local[*]")
+        .config("spark.driver.memory", "2g")
+        .config("spark.sql.shuffle.partitions", "8")
+        .config("spark.ui.showConsoleProgress", "false")
+        .config("spark.jars.packages", "io.delta:delta-spark_2.12:3.2.1")
+        .config("spark.sql.extensions", "io.delta.sql.DeltaSparkSessionExtension")
+        .config("spark.sql.catalog.spark_catalog", "org.apache.spark.sql.delta.catalog.DeltaCatalog")
+        .getOrCreate()
+    )
+else:
+    from common.spark import buat_spark
+
+    spark = buat_spark("uji_replikasi_sesudah")
+
+print("dfs.replication di klien Spark:", spark.sparkContext._jsc.hadoopConfiguration().get("dfs.replication"))
+df = tambah_tahun(baca_csv_mentah(spark, RAW_CSV))
+df.write.format("delta").partitionBy("tahun").mode("errorifexists").save(tujuan)
+print("ditulis ke", tujuan)
+spark.stop()
+
+##### HASIL
+$ docker compose exec -T spark python - sebelum < replikasi.py
+dfs.replication di klien Spark: None
+ditulis ke hdfs://namenode:8020/glc/uji_replikasi/sebelum
+kode keluar: 0
+$ hdfs fsck /glc/uji_replikasi/sebelum
+Status: HEALTHY
+ Total size:	4395157 B
+ Total files:	22
+ Total blocks (validated):	22 (avg. block size 199779 B)
+ Minimally replicated blocks:	22 (100.0 %)
+ Over-replicated blocks:	0 (0.0 %)
+ Under-replicated blocks:	21 (95.454544 %)
+ Default replication factor:	1
+ Average block replication:	1.0
+ Total size:	0 B
+ Total files:	0
+
+$ docker compose exec -T spark python - sesudah < replikasi.py
+dfs.replication di klien Spark: 1
+ditulis ke hdfs://namenode:8020/glc/uji_replikasi/sesudah
+kode keluar: 0
+$ hdfs fsck /glc/uji_replikasi/sesudah
+Status: HEALTHY
+ Total size:	4395157 B
+ Total files:	22
+ Total blocks (validated):	22 (avg. block size 199779 B)
+ Minimally replicated blocks:	22 (100.0 %)
+ Over-replicated blocks:	0 (0.0 %)
+ Under-replicated blocks:	0 (0.0 %)
+ Default replication factor:	1
+ Average block replication:	1.0
+ Total size:	0 B
+ Total files:	0
+
+Deleted /glc/uji_replikasi

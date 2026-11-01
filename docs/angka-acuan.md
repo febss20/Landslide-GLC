@@ -93,4 +93,4 @@ Dihitung ulang pada 1 November 2026 dengan pustaka csv Python.
 | (kosong) | 2 |
 
 Rancangan Tabel 4 menulis `location_accuracy` 25 km atau lebih kasar sebanyak 2.289 baris (20,7%). Angka itu adalah 25km, 50km, dan 100km (1.470 + 794 + 25). Bila 250km (16 baris) ikut dihitung, jumlahnya 2.305 baris (20,9%).
-Angka `exact` 1.386 sama dengan Rancangan. Selisih ini hanya memengaruhi dasar putaran R3 di UAS. Tabel 4 di GDocs belum diubah, jadi UAS memakai definisi yang dipilih saat R3 ditulis dan mencatatnya.
+Angka `exact` 1.386 sama dengan Rancangan. Selisih ini hanya memengaruhi dasar putaran R3 di UAS. Tabel 4 di GDocs sudah diperbaiki menjadi 2.305 baris (20,9%) pada 1 November 2026, jadi angkanya sama dengan repositori ini.

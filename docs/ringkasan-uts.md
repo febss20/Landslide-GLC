@@ -32,8 +32,9 @@ Uji asap baca (lookup `event_id` dan 10 korban jiwa teratas) memberi jawaban sam
 
 1. Isi HDFS hilang sesudah `docker compose stop` lalu `start`, karena NameNode memformat ulang direktorinya. Petunjuk yang salah dikoreksi dan pemulihannya didokumentasikan.
 2. `delta/muat_raw.py --muat-ulang` menghapus tabel sebelum memeriksa CSV mentah. Terbukti menghapus tabel lalu gagal, dan diperbaiki.
-3. Alat hash acuan awal meloloskan ekspor tanpa kolom `event_time`, dengan kolom `tahun`, atau dengan baris kosong. Alat diperketat dan diuji gagal.
-4. SHA-256 berkas ekspor berbeda dari CSV sumber hanya karena urutan record. Byte dan baris fisiknya sama. Catatan awal yang menyebut penulisan kutip berbeda salah dan dikoreksi.
+3. Klien Spark meminta replikasi HDFS 3 padahal hanya ada satu DataNode: 21 dari 22 blok under-replicated, 0 setelah `spark.hadoop.dfs.replication=1` (D25). `tulis_csv_ekspor` membuang kolom asli yang hilang diam-diam, dan kini membatalkan ekspor (D26).
+4. Alat hash acuan awal meloloskan ekspor tanpa kolom `event_time`, dengan kolom `tahun`, atau dengan baris kosong. Alat diperketat dan diuji gagal.
+5. SHA-256 berkas ekspor berbeda dari CSV sumber hanya karena urutan record. Byte dan baris fisiknya sama. Catatan awal yang menyebut penulisan kutip berbeda salah dan dikoreksi.
 
 ## Keputusan utama
 

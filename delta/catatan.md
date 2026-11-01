@@ -50,7 +50,7 @@ Hal yang perlu diketahui:
 ### 4.1 `common/spark.py`: tiga hal inti
 
 1. **Jar Delta lewat `spark.jars.packages`** (`io.delta:delta-spark_2.12:3.2.1`) bersama ekstensi SQL dan katalog Delta. Versi 3.2.x ditujukan untuk Spark 3.5.x.
-2. **`spark.hadoop.dfs.replication=1`.** Klien Spark di container tidak membaca `hdfs-site` milik NameNode dan akan meminta replikasi 3. Kontrak menyebut replikasi 1 karena hanya ada satu DataNode. `uji_lingkungan.py` membuktikan semua berkas tabel berreplikasi 1.
+2. **`spark.hadoop.dfs.replication=1` (D25).** Klien Spark di container tidak membaca `hdfs-site` milik NameNode dan akan meminta replikasi 3. Kontrak menyebut replikasi 1 karena hanya ada satu DataNode. `uji_lingkungan.py` membuktikan semua berkas tabel berreplikasi 1.
 3. **`hapus_jalur()` dan `jalur_ada()`** lewat Hadoop FileSystem API dari dalam Spark. Dipakai untuk muat ulang: tabel dihapus lalu ditulis ulang, sehingga log Delta kembali mulai dari v0.
 
 ### 4.2 `delta/muat_raw.py`

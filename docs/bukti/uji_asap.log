@@ -1,4 +1,4 @@
-# Bukti uji asap baca, hari 4 (Performance Analyst), komit e650048, dijalankan ulang Performance Analyst pada komit 4d30581, 2026-11-01
+# Bukti uji asap baca, hari 4 (Performance Analyst), komit e650048, dijalankan ulang Project Lead 2026-11-01 sesudah D26
 # Dibuat oleh benchmark/uji_asap.py dengan opsi --log, di container spark, memakai id bawaan 4924, 955, 10979, dan 236.
 # Isi di bawah baris ini adalah keluaran skrip apa adanya. Hanya baris komentar ini yang ditambahkan Project Lead.
 # Peringatan: menjalankan ulang uji_asap.py dengan --log menimpa berkas ini dan menghapus baris komentar ini. Salin lagi bila perlu.
