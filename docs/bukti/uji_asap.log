@@ -1,0 +1,31 @@
+# Uji asap baca: kebenaran jawaban, tanpa catatan waktu
+[*] Delta   : hdfs://namenode:8020/glc/delta/glc (versionAsOf 0)
+[*] Parquet : hdfs://namenode:8020/glc/parquet/glc_raw
+[*] Redis   : redis:6379
+======================================================================
+A. Kesiapan sumber
+[ LULUS ] Delta: fatality_count terisi dan bisa menjadi angka
+           terisi 9648, bisa jadi angka 9648, diharapkan 9648
+[ LULUS ] Parquet: fatality_count terisi dan bisa menjadi angka
+           terisi 9648, bisa jadi angka 9648, diharapkan 9648
+[ LULUS ] Redis: anggota sorted set
+           diharapkan 9648, didapat 9648
+[ LULUS ] Redis: glc:current = 0 (dimuat dari Delta v0)
+           nilai terbaca: '0'
+======================================================================
+B. Lookup event_id (31 kolom, kosong = NULL = field tidak ada)
+[ LULUS ] Lookup event_id 4924
+           31 kolom sama di 3 storage (26 terisi, 5 kosong)
+[ LULUS ] Lookup event_id 955
+           31 kolom sama di 3 storage (27 terisi, 4 kosong)
+[ LULUS ] Lookup event_id 10979
+           31 kolom sama di 3 storage (19 terisi, 12 kosong)
+[ LULUS ] Lookup event_id 236
+           31 kolom sama di 3 storage (25 terisi, 6 kosong)
+======================================================================
+C. 10 skor fatality_count teratas
+[ LULUS ] Top 10 korban jiwa
+           skor teratas 5000 sampai 312 sama di 3 storage
+           Peringkat (dari Redis): 4924=5000, 6009=2100, 2218=1765, 1078=491, 4652=430, 2989=424, 1538=388, 2990=378, 10790=329, 10029=312
+======================================================================
+KESIMPULAN uji asap: LULUS
