@@ -1,6 +1,6 @@
 # Laporan round-trip: redis
 
-- Waktu: 2026-11-01 10:40:55
+- Waktu: 2026-11-01 15:35:45
 - Sumber: `data/raw/Global_Landslide_Catalog_Export_rows.csv`
 - Ekspor: `exports/redis/glc_redis.csv`
 - Kesimpulan: **LULUS**

@@ -29,7 +29,7 @@ Konfigurasi ditulis dan dipegang Project Lead (`docker-compose.yml`, `docker/`).
 | `redis` | Storage Engineer A | Redis 7, `--appendonly yes`, `--appendfsync everysec` |
 
 Satu perintah `docker compose up -d --build` menyalakan semuanya. Versi image mengikuti `docs/versi.md`.
-Setiap layanan dibatasi 4 GB RAM dan 2 CPU, sama untuk semua (D24).
+Setiap layanan dibatasi 4 GB RAM dan 2 CPU, sama untuk semua (D24). Klien Spark menulis dengan replikasi 1 karena DataNode hanya satu (D25).
 Pemakai utama menguji layanannya di hari 1 dan melapor kalau konfigurasi perlu diubah.
 
 ## 3. Aturan baca CSV (`common/baca_csv.py`, Data Collection Engineer)
@@ -53,7 +53,7 @@ Opsi baca yang wajib:
 | `ignoreLeadingWhiteSpace`, `ignoreTrailingWhiteSpace` | false | Spasi bagian dari data |
 
 Opsi tulis CSV untuk ekspor: `header` true, `quote` dan `escape` `"`, `encoding` UTF-8, dan dua opsi whitespace di atas false
-(bawaan Spark memangkas spasi saat menulis). Ekspor memakai `coalesce(1)` agar hanya ada satu `part-*.csv`.
+(bawaan Spark memangkas spasi saat menulis). Ekspor memakai `coalesce(1)` agar hanya ada satu `part-*.csv`. Kalau ada kolom asli yang hilang di DataFrame, ekspor dibatalkan dengan `ValueError` dan tidak menulis apa pun (D26).
 
 Kolom `tahun`:
 

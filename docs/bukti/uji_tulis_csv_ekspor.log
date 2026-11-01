@@ -1,0 +1,25 @@
+# Uji tulis_csv_ekspor, 2026-11-01 (Project Lead), bukti untuk D26
+# tests/test_tulis_csv_ekspor.py butuh pyspark dan Java, jadi dijalankan di container spark: docker compose exec -T spark python -m unittest tests.test_tulis_csv_ekspor -v
+# BAGIAN 1 dijalankan terhadap kode lama (common/baca_csv.py sebelum D26) dan gagal. BAGIAN 2 dijalankan sesudah perbaikan dan lulus.
+# Keluaran disalin dari terminal. Baris kemajuan Spark dan pesan log dipangkas.
+
+##### BAGIAN 1. Kode lama: kolom asli yang hilang dibuang diam-diam
+test_kolom_hilang_membatalkan_ekspor ... FAIL
+test_kolom_tahun_tidak_ikut_diekspor_dan_urutan_asli ... ok
+======================================================================
+FAIL: test_kolom_hilang_membatalkan_ekspor (tests.test_tulis_csv_ekspor.UjiTulisCsvEkspor.test_kolom_hilang_membatalkan_ekspor)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/app/tests/test_tulis_csv_ekspor.py", line 43, in test_kolom_hilang_membatalkan_ekspor
+    with self.assertRaises(ValueError) as ctx:
+AssertionError: ValueError not raised
+----------------------------------------------------------------------
+Ran 2 tests in 7.793s
+FAILED (failures=1)
+
+##### BAGIAN 2. Kode baru: ekspor dibatalkan dengan ValueError yang menyebut kolom hilang
+test_kolom_hilang_membatalkan_ekspor ... ok
+test_kolom_tahun_tidak_ikut_diekspor_dan_urutan_asli ... ok
+----------------------------------------------------------------------
+Ran 2 tests in 7.920s
+OK

@@ -43,5 +43,8 @@ def tambah_tahun(df: DataFrame) -> DataFrame:
 
 
 def tulis_csv_ekspor(df: DataFrame, jalur_folder: str) -> None:
-    kolom_tersedia = [kolom for kolom in KOLOM_ASLI if kolom in df.columns]
-    df.select(*kolom_tersedia).coalesce(1).write.format("csv").options(**OPSI_TULIS_EKSPOR).mode("overwrite").save(jalur_folder)
+    """Tulis tepat 31 kolom asli (tanpa `tahun`) ke satu part-*.csv. Kolom asli yang hilang membatalkan ekspor (D26)."""
+    hilang = [kolom for kolom in KOLOM_ASLI if kolom not in df.columns]
+    if hilang:
+        raise ValueError(f"Ekspor dibatalkan, kolom asli hilang di DataFrame: {hilang}")
+    df.select(*KOLOM_ASLI).coalesce(1).write.format("csv").options(**OPSI_TULIS_EKSPOR).mode("overwrite").save(jalur_folder)

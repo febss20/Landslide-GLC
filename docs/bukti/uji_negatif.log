@@ -1,0 +1,46 @@
+# Uji negatif pembanding round-trip, 2026-11-01 (Project Lead menjalankan benchmark/uji_negatif.py yang dipindahkan dari plan/reserve, D20 dan D26)
+# Alat mengambil satu ekspor yang benar, merusaknya dengan delapan cara di folder sementara, lalu memastikan cek_roundtrip menyatakan GAGAL untuk tiap kerusakan.
+# Salinan utuh harus LULUS. Ekspor asli tidak diubah. Kode keluar 0 hanya bila semua kerusakan terdeteksi.
+# Angka di dalam kurung siku adalah nomor pemeriksaan round-trip yang menangkap kerusakan itu (0 sampai 7, lihat docs/kontrak-roundtrip.md).
+# Dijalankan pada ekspor yang dibuat dengan kode sesudah D26 (docs/bukti/ekspor_setelah_d26.log). Hasil di ketiga storage sama.
+# Uji otomatis alat ini ada di tests/test_uji_negatif.py, termasuk uji bahwa alat berkode keluar 1 bila pembandingnya terlalu longgar.
+# Pesan Ivy, peringatan NativeCodeLoader, dan pesan level log dipangkas.
+
+### 2026-11-01 15:36:15 UTC docker compose exec -T spark python benchmark/uji_negatif.py --ekspor exports/delta
+[ LULUS ] salinan utuh dinyatakan LULUS (pemeriksaan gagal: tidak ada)
+[ GAGAL, sesuai harapan ] ubah_satu_sel: pemeriksaan gagal ['5', '7']
+[ GAGAL, sesuai harapan ] hapus_satu_baris: pemeriksaan gagal ['2', '3', '7']
+[ GAGAL, sesuai harapan ] tambah_kolom_tahun: pemeriksaan gagal ['0']
+[ GAGAL, sesuai harapan ] hapus_kolom_event_time: pemeriksaan gagal ['0']
+[ GAGAL, sesuai harapan ] ratakan_sel_multiline: pemeriksaan gagal ['5', '6']
+[ GAGAL, sesuai harapan ] kosong_jadi_spasi: pemeriksaan gagal ['5', '7']
+[ GAGAL, sesuai harapan ] kosong_jadi_nol: pemeriksaan gagal ['5', '7']
+[ GAGAL, sesuai harapan ] baris_ganda: pemeriksaan gagal ['2', '4', '5', '7']
+HASIL UJI NEGATIF: LULUS (semua kerusakan terdeteksi)
+kode keluar: 0
+
+### 2026-11-01 15:36:23 UTC docker compose exec -T spark python benchmark/uji_negatif.py --ekspor exports/parquet
+[ LULUS ] salinan utuh dinyatakan LULUS (pemeriksaan gagal: tidak ada)
+[ GAGAL, sesuai harapan ] ubah_satu_sel: pemeriksaan gagal ['5', '7']
+[ GAGAL, sesuai harapan ] hapus_satu_baris: pemeriksaan gagal ['2', '3', '7']
+[ GAGAL, sesuai harapan ] tambah_kolom_tahun: pemeriksaan gagal ['0']
+[ GAGAL, sesuai harapan ] hapus_kolom_event_time: pemeriksaan gagal ['0']
+[ GAGAL, sesuai harapan ] ratakan_sel_multiline: pemeriksaan gagal ['5', '6']
+[ GAGAL, sesuai harapan ] kosong_jadi_spasi: pemeriksaan gagal ['5', '7']
+[ GAGAL, sesuai harapan ] kosong_jadi_nol: pemeriksaan gagal ['5', '7']
+[ GAGAL, sesuai harapan ] baris_ganda: pemeriksaan gagal ['2', '4', '5', '7']
+HASIL UJI NEGATIF: LULUS (semua kerusakan terdeteksi)
+kode keluar: 0
+
+### 2026-11-01 15:36:29 UTC docker compose exec -T spark python benchmark/uji_negatif.py --ekspor exports/redis/glc_redis.csv
+[ LULUS ] salinan utuh dinyatakan LULUS (pemeriksaan gagal: tidak ada)
+[ GAGAL, sesuai harapan ] ubah_satu_sel: pemeriksaan gagal ['5', '7']
+[ GAGAL, sesuai harapan ] hapus_satu_baris: pemeriksaan gagal ['2', '3', '7']
+[ GAGAL, sesuai harapan ] tambah_kolom_tahun: pemeriksaan gagal ['0']
+[ GAGAL, sesuai harapan ] hapus_kolom_event_time: pemeriksaan gagal ['0']
+[ GAGAL, sesuai harapan ] ratakan_sel_multiline: pemeriksaan gagal ['5', '6']
+[ GAGAL, sesuai harapan ] kosong_jadi_spasi: pemeriksaan gagal ['5', '7']
+[ GAGAL, sesuai harapan ] kosong_jadi_nol: pemeriksaan gagal ['5', '7']
+[ GAGAL, sesuai harapan ] baris_ganda: pemeriksaan gagal ['2', '4', '5', '7']
+HASIL UJI NEGATIF: LULUS (semua kerusakan terdeteksi)
+kode keluar: 0

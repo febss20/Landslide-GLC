@@ -19,6 +19,7 @@ Status dokumen: hari 5 (final UTS).
 | Berkas | Fungsi | Pembaca data |
 |---|---|---|
 | `cek_roundtrip.py` | Membandingkan CSV sumber dengan CSV ekspor satu storage. Bukti inti UTS | Pustaka `csv` Python (D13), tanpa Spark |
+| `uji_negatif.py` | Merusak salinan ekspor dengan delapan cara dan memastikan `cek_roundtrip.py` menyatakan GAGAL untuk tiap kerusakan. Salinan utuh harus LULUS. Bukti pembanding tidak longgar | Pustaka standar Python |
 | `uji_asap.py` | Lookup `event_id` dan 10 skor `fatality_count` teratas dari Delta, Parquet, dan Redis. Memeriksa kebenaran jawaban, bukan kecepatan | Spark dan redis-py |
 | `periksa_penutupan.py` | Memeriksa `results/` bersih, isi laporan round-trip, log uji asap, opsi baca Delta dan Parquet, dan kesegaran bukti. Hanya membaca, kecuali dengan `--jalankan-ulang` | Pustaka standar Python |
 
@@ -76,7 +77,15 @@ docker compose exec -T spark python benchmark/cek_roundtrip.py --sumber data/raw
 docker compose exec -T spark python benchmark/cek_roundtrip.py --sumber data/raw/Global_Landslide_Catalog_Export_rows.csv --ekspor exports/redis/glc_redis.csv --nama redis
 ```
 
-### 2. `uji_asap.py`
+### 2. `uji_negatif.py`
+
+```bash
+docker compose exec -T spark python benchmark/uji_negatif.py --ekspor exports/delta
+```
+
+Delapan kerusakan: `ubah_satu_sel`, `hapus_satu_baris`, `tambah_kolom_tahun`, `hapus_kolom_event_time`, `ratakan_sel_multiline`, `kosong_jadi_spasi`, `kosong_jadi_nol`, `baris_ganda`. Hasil yang benar: salinan utuh LULUS, tiap kerusakan `GAGAL, sesuai harapan`, dan penutup `HASIL UJI NEGATIF: LULUS`. Kode keluar 1 berarti ada kerusakan yang lolos, yaitu pembandingnya terlalu longgar. Ekspor aslinya tidak diubah. Bukti `docs/bukti/uji_negatif.log`, uji unit `tests/test_uji_negatif.py`.
+
+### 3. `uji_asap.py`
 
 *Prasyarat:* Delta v0, Parquet, dan Redis sudah dimuat (`glc:current` = 0).
 
@@ -97,7 +106,7 @@ docker compose exec -T spark python benchmark/uji_asap.py --log docs/bukti/uji_a
 
 Hasil yang benar (kode keluar 0): semua `[ LULUS ]`, peringkat teratas `4924=5000, 6009=2100, 2218=1765, ...` dan penutup `KESIMPULAN uji asap: LULUS`.
 
-### 3. `periksa_penutupan.py`
+### 4. `periksa_penutupan.py`
 
 ```bash
 python benchmark/periksa_penutupan.py                    # hanya membaca berkas
