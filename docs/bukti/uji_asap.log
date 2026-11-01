@@ -1,8 +1,3 @@
-# Bukti uji asap baca, hari 4 (Performance Analyst), komit e650048, 2026-11-01
-# Dibuat oleh benchmark/uji_asap.py dengan opsi --log, di container spark, memakai id bawaan 4924, 955, 10979, dan 236.
-# Isi di bawah baris ini adalah keluaran skrip apa adanya. Hanya baris komentar ini yang ditambahkan Project Lead.
-# Kebenaran jawaban diperiksa ulang Project Lead terhadap CSV sumber: top 10 dan jumlah kolom terisi tiap id sama. Lihat docs/bukti/uji_asap_negatif.log.
-# Catatan: pada data ini tidak ada skor seri di batas top 10 (skor ke-10 = 312, ke-11 = 280), jadi aturan seri baru teruji lewat tests/test_uji_asap.py, belum pada data nyata.
 # Uji asap baca: kebenaran jawaban, tanpa catatan waktu
 [*] Delta   : hdfs://namenode:8020/glc/delta/glc (versionAsOf 0)
 [*] Parquet : hdfs://namenode:8020/glc/parquet/glc_raw
