@@ -9,6 +9,9 @@ Tidak ada cleaning: isi sel persis seperti di CSV (kontrak-teknis bagian 7).
 
 Tanpa --muat-ulang, skrip menolak berjalan kalau tabel sudah ada. Menimpa tabel Delta akan membuat commit kedua,
 sedangkan kontrak meminta satu commit. Karena itu muat ulang = hapus folder tabel, lalu tulis dari awal.
+CSV mentah diperiksa ada lebih dulu. Tanpa itu, muat ulang menghapus tabel lalu gagal membaca sumber, dan tabel hilang.
+
+Kode keluar: 0 lulus, 1 gagal (sumber tidak ada atau ada uji yang gagal), 2 ditolak karena tabel sudah ada.
 
 Pemeriksaan di akhir hanya uji cepat angka acuan (docs/angka-acuan.md). Bukti resminya tetap benchmark/cek_roundtrip.py.
 """
@@ -97,6 +100,11 @@ def main() -> int:
 
     spark = buat_spark("muat_raw_delta")
     try:
+        if not jalur_ada(spark, RAW_CSV):
+            print(f"GAGAL: CSV mentah tidak ada di HDFS: {RAW_CSV}. Tabel Delta tidak disentuh.")
+            print("Jalankan python scripts/salin_ke_hdfs.py lebih dulu.")
+            return 1
+
         if jalur_ada(spark, DELTA_V0):
             if not args.muat_ulang:
                 print(f"Tabel sudah ada di {DELTA_V0}. Menimpanya akan membuat commit kedua.")

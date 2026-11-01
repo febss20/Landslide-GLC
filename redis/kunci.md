@@ -3,7 +3,7 @@
 Redis di UTS adalah lapisan sajian di memori. Isinya turunan Delta versionAsOf 0 dan dibaca balik seluruhnya.
 Pemetaan mengikuti `docs/kontrak-teknis.md` bagian 5 dan keputusan D4 sampai D7 dan D22. Nama kunci berasal dari `common/config.py`.
 
-Status dokumen: hari 3 (pemuat final dari Delta dan ekspor). Catatan final dan hasil verifikasi lengkap adalah jatah hari 5.
+Status dokumen: hari 4 (pemuat final, ekspor, dan uji muat ulang). Catatan final dan hasil verifikasi lengkap adalah jatah hari 5.
 
 ## Kunci
 
@@ -71,6 +71,8 @@ Kalau belum ada, pemuat berhenti dengan kode 1 dan tidak menyentuh Redis.
 | Pemeriksaan | Hasil | Bukti |
 |---|---|---|
 | Muat dari Delta `versionAsOf 0`, tiga kali berturut-turut | Tiga kali LULUS. Jumlah akhir tetap: 11.033 HASH, 9.648 anggota, `glc:current` = 0, 11.035 kunci | `docs/bukti/muat_redis.log` bagian 2 dan 3 |
+| Uji muat ulang hari 4: dua kali muat dari Delta yang baru dimuat ulang | Dua kali LULUS dan hitungan tetap: 11.033 HASH, 9.648 anggota, 11.035 kunci. HASH dan anggota sorted set palsu (`event_id` 99999999) hilang, kunci `glc:smoke:uji_h4` di luar awalan `glc:v0:` tetap ada. Ekspor, round-trip, dan hash acuan sesudahnya LULUS | `docs/bukti/muat_ulang_redis.log` bagian 1 sampai 4 |
+| Delta tidak ada saat muat | Pemuat berhenti kode 1, jumlah kunci dan `glc:current` tidak berubah | `muat_ulang_redis.log` bagian 5 |
 | Isi setiap HASH, anggota dan skor sorted set | Sama dengan CSV asli (dibaca pustaka `csv`, bukan Spark) | `docs/bukti/muat_redis.log` bagian 4 |
 | Pemeriksaan bisa gagal | Delapan kerusakan buatan (nilai diubah, field dihapus, `tahun` bocor, skor diubah, anggota dihapus, `glc:current` hilang, `glc:current` salah, HASH ekstra) terdeteksi satu per satu | `docs/bukti/muat_redis.log` bagian 4 |
 | Ekspor menolak tanpa penanda | `ekspor.py` berhenti kode 1 saat `glc:current` tidak ada | `docs/bukti/muat_redis.log` bagian 1 |
@@ -84,7 +86,7 @@ Kalau belum ada, pemuat berhenti dengan kode 1 dan tidak menyentuh Redis.
 
 Belum terbukti dan dikerjakan di hari berikutnya:
 
-- Catatan uji muat ulang resmi hari 4. Tiga kali muat berturut-turut sudah tercatat di `docs/bukti/muat_redis.log`, tetapi belum diberi judul uji hari 4.
+- Muat ulang yang terputus di tengah penulisan (misalnya komputer mati). Penanda `glc:current` ditulis paling akhir sehingga tidak menunjuk data setengah jadi, tetapi kegagalan di tengah penulisan belum disimulasikan.
 - Ketahanan terhadap matinya komputer saat AOF ditulis. Yang diuji hanya `docker compose restart redis`.
 - Muat dari Delta yang sudah punya versi lebih dari 0 (UAS).
 - Semua uji dijalankan hanya di Windows 11 dengan Docker Desktop.

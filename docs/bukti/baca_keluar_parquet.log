@@ -1,0 +1,89 @@
+# Baca balik Parquet baseline, ekspor CSV, dan pembuktian round-trip, hari 3
+# Skrip parquet/baca_keluar.py ditulis Performance Analyst (Helmi Shidqi). Bukti ini dijalankan Project Lead pada 2026-11-01 karena log jalannya skrip belum ada.
+# Sebelum dijalankan, Parquet dimuat ulang dari CSV mentah di HDFS dengan python parquet/muat_raw.py (7 pemeriksaan LULUS), sebab isi HDFS hilang sesudah docker compose stop dan start.
+# Perbaikan kecil Project Lead pada skrip: pesan jelas bila Parquet tidak ada, jalur --keluaran relatif dijadikan mutlak, tepat satu part-*.csv diperiksa, dan pemeriksaan multiline juga mencari karakter CR.
+# Ekspor ditulis ke exports/uji_pl_parquet supaya exports/parquet milik Performance Analyst tidak ditimpa. Laporan round-trip dialihkan ke luar docs/bukti (--laporan) supaya docs/bukti/roundtrip_parquet.md tidak berubah.
+# Pesan Ivy, peringatan NativeCodeLoader, dan pesan level log dipangkas.
+
+##### BAGIAN 1. Parquet tidak ada: skrip berhenti dengan pesan jelas dan kode 1
+$ docker compose exec -T spark python parquet/baca_keluar.py --masukan hdfs://namenode:8020/glc/parquet/tidak_ada --keluaran exports/uji_pl_parquet
+[ GAGAL ] Parquet tidak ada: hdfs://namenode:8020/glc/parquet/tidak_ada
+          Jalankan python parquet/muat_raw.py lebih dulu.
+kode keluar: 1
+
+##### BAGIAN 2. Ekspor sungguhan dari Parquet di HDFS
+$ docker compose exec -T spark python parquet/baca_keluar.py --keluaran exports/uji_pl_parquet
+============================================================
+Masukan          : hdfs://namenode:8020/glc/parquet/glc_raw
+Jumlah baris     : 11033 (diharapkan 11033)
+Kolom hilang     : tidak ada
+Kolom tak dikenal: tidak ada
+Record multiline : 7 (diharapkan 7) ['955', '4713', '7148', '10276', '10568', '10799', '10979']
+============================================================
+Berkas ekspor    : /app/exports/uji_pl_parquet/part-00000-7bf6bde8-a7f7-4221-b0a8-462e5353c470-c000.csv (8479717 byte)
+[ LULUS ] Ekspor 31 kolom asli ditulis ke: /app/exports/uji_pl_parquet
+kode keluar: 0
+
+##### BAGIAN 3. Round-trip ekspor Parquet lawan CSV sumber
+$ docker compose exec -T spark python benchmark/cek_roundtrip.py --sumber data/raw/Global_Landslide_Catalog_Export_rows.csv --ekspor exports/uji_pl_parquet --nama parquet --laporan exports/uji_pl_parquet_laporan.md
+[*] Round-trip parquet
+    Sumber : data/raw/Global_Landslide_Catalog_Export_rows.csv
+    Ekspor : exports/uji_pl_parquet
+======================================================================
+[ LULUS ] 0. Struktur berkas dan header 31 kolom asli
+           Header tepat 31 kolom asli, setiap part sama, tidak ada baris kosong atau kolom salah
+[ LULUS ] 1. Jumlah record sumber sama dengan angka acuan
+           Diharapkan 11033, didapat 11033
+[ LULUS ] 2. Jumlah record ekspor sama dengan sumber
+           Sumber 11033, ekspor 11033
+[ LULUS ] 3. Himpunan event_id sama
+           Himpunan identik
+[ LULUS ] 4. Tidak ada event_id ganda
+           Tidak ada event_id ganda di kedua sisi
+[ LULUS ] 5. SHA-256 per record sama
+           Semua hash identik
+[ LULUS ] 6. Record dengan baris baru di dalam sel sama
+           Sumber 7 record (diharapkan 7), ekspor 7, himpunan sama, hash cocok
+[ LULUS ] 7. Jumlah nilai kosong per kolom sama
+           Jumlah nilai kosong per kolom identik
+======================================================================
+KESIMPULAN parquet: LULUS
+[*] Laporan: /app/exports/uji_pl_parquet_laporan.md
+kode keluar: 0
+
+##### BAGIAN 4. Ekspor rusak buatan: satu record terakhir dibuang dari salinan ekspor, harus GAGAL
+# Hanya pemeriksaan yang gagal yang ditampilkan. Pemeriksaan 5 membandingkan hash record yang ada di kedua sisi, jadi record yang hilang ditangkap pemeriksaan 2, 3, dan 7 serta hash_acuan.
+$ docker compose exec -T spark python benchmark/cek_roundtrip.py --sumber data/raw/Global_Landslide_Catalog_Export_rows.csv --ekspor exports/uji_pl_parquet_rusak --nama parquet --laporan exports/uji_pl_parquet_rusak_laporan.md
+[*] Round-trip parquet
+    Sumber : data/raw/Global_Landslide_Catalog_Export_rows.csv
+    Ekspor : exports/uji_pl_parquet_rusak
+======================================================================
+[ LULUS ] 0. Struktur berkas dan header 31 kolom asli
+[ LULUS ] 1. Jumlah record sumber sama dengan angka acuan
+[ GAGAL ] 2. Jumlah record ekspor sama dengan sumber
+[ GAGAL ] 3. Himpunan event_id sama
+[ LULUS ] 4. Tidak ada event_id ganda
+[ LULUS ] 5. SHA-256 per record sama
+[ LULUS ] 6. Record dengan baris baru di dalam sel sama
+[ GAGAL ] 7. Jumlah nilai kosong per kolom sama
+======================================================================
+KESIMPULAN parquet: GAGAL
+[*] Laporan: /app/exports/uji_pl_parquet_rusak_laporan.md
+kode keluar: 1
+
+$ docker compose exec -T spark python scripts/hash_acuan.py periksa --ekspor exports/uji_pl_parquet_rusak
+ - Hash berbeda   : 0 record
+ - Record hilang   : 1 record
+ - Record ekstra   : 0 record
+ - event_id ganda  : 0 baris
+ - Masalah struktur: 0
+ - Multiline ID   955: Newline=True | Hash=OK
+ - Multiline ID  4713: Newline=True | Hash=OK
+ - Multiline ID  7148: Newline=True | Hash=OK
+ - Multiline ID 10276: Newline=True | Hash=OK
+ - Multiline ID 10568: Newline=True | Hash=OK
+ - Multiline ID 10799: Newline=True | Hash=OK
+ - Multiline ID 10979: Newline=True | Hash=OK
+Verifikasi Record Multiline: 7/7 record sempurna.
+Kesimpulan: GAGAL (Ditemukan selisih pada data ekspor).
+kode keluar: 1

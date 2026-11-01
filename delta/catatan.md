@@ -1,7 +1,7 @@
 # Catatan Delta Lake (Storage Engineer B), UTS
 
 Catatan ini menjelaskan cara memuat CSV mentah GLC menjadi tabel Delta v0, cara membacanya kembali, dan hasil verifikasinya.
-Semua hasil di bawah dijalankan pada 30 Oktober 2026 dan bukti mentahnya ada di `docs/bukti/`.
+Hasil di bawah dijalankan pada 30 Oktober 2026, kecuali uji muat ulang hari 4 yang dijalankan 1 November 2026. Bukti mentahnya ada di `docs/bukti/`.
 
 ## 1. Lingkup UTS
 
@@ -42,6 +42,7 @@ Hal yang perlu diketahui:
 - Tabel Delta ada di HDFS masing-masing laptop dan tidak ikut ter-push ke Git.
 - Run pertama mengunduh jar Delta dari Maven dan butuh internet. Jar tersimpan di volume `ivy_cache`, jadi run berikutnya cepat.
 - Kalau tabel sudah ada, `muat_raw.py` berhenti dengan pesan dan kode keluar 2. Pakai `--muat-ulang` untuk memuat dari awal.
+- Kalau CSV mentah tidak ada di HDFS, `muat_raw.py` berhenti dengan kode keluar 1 sebelum menyentuh tabel. Jalankan `python scripts/salin_ke_hdfs.py` dulu.
 
 ## 4. Cara kerja
 
@@ -53,7 +54,7 @@ Hal yang perlu diketahui:
 
 ### 4.2 `delta/muat_raw.py`
 
-1. Kalau tabel sudah ada dan tidak ada `--muat-ulang`, berhenti (kode keluar 2). Dengan `--muat-ulang`, tabel dihapus dulu.
+1. Periksa CSV mentah ada di HDFS, kalau tidak berhenti (kode keluar 1). Pemeriksaan ini harus lebih dulu dari penghapusan: versi sebelum 1 November 2026 menghapus tabel lebih dulu, sehingga CSV yang hilang membuat tabel ikut hilang (dibuktikan di `docs/bukti/muat_ulang_delta_hari4.log` bagian 6). Lalu, kalau tabel sudah ada dan tidak ada `--muat-ulang`, berhenti (kode keluar 2). Dengan `--muat-ulang`, tabel dihapus dulu.
 2. Baca CSV lewat `baca_csv_mentah` (multiLine, quote dan escape `"`, UTF-8, `FAILFAST`, semua kolom teks) lalu `tambah_tahun`.
 3. Tulis dengan `partitionBy("tahun")` dan `mode("errorifexists")`, sehingga tidak mungkin tanpa sengaja membuat commit kedua.
 4. Baca balik `versionAsOf 0` dan jalankan uji cepat: 11.033 record, 31 kolom asli berurutan ditambah `tahun`, 21 nilai tahun, jumlah nilai kosong 31 kolom sama dengan `docs/angka-acuan.md`, 7 record multiline utuh, dan riwayat tepat `[(0, 'WRITE')]`.
@@ -80,8 +81,12 @@ Menampilkan `DESCRIBE HISTORY`, membaca `versionAsOf 0`, memastikan 11.033 baris
 | Round-trip: header 31 kolom, 11.033 record, `event_id` sama dan tanpa ganda, SHA-256 per record, 7 record multiline, nilai kosong per kolom | Lulus (pemeriksaan 0 sampai 7) | `baca_keluar_delta.log` dan `docs/bukti/roundtrip_delta.md` |
 | Ukuran berkas ekspor | 8.479.717 byte, sama dengan CSV sumber | `baca_keluar_delta.log` |
 | Muat ulang dua kali berturut-turut | Tetap v0 dengan 11.033 baris, kedua kali lulus | `docs/bukti/muat_ulang_delta.log` |
+| Muat tanpa `--muat-ulang` saat tabel sudah ada | Ditolak dengan kode keluar 2. Berkas log Delta di HDFS tetap satu (`00000000000000000000.json`, 67.304 byte) | `docs/bukti/muat_ulang_delta_hari4.log` bagian 2 |
+| Muat ulang saat CSV mentah tidak ada | Berhenti dengan kode keluar 1, tabel tidak disentuh. Versi lama menghapus tabel lalu gagal | `muat_ulang_delta_hari4.log` bagian 3 dan 6 |
+| Sesudah tiap muat ulang: riwayat, ekspor, round-trip, hash acuan | Dua kali LULUS. Riwayat tetap satu commit `WRITE` (v0, 21 file, 11.033 baris). Ekspor identik byte antar-muat ulang (SHA-256 sama) | `muat_ulang_delta_hari4.log` bagian 4 dan 5, `docs/bukti/telusur_ekspor.log` bagian 3 |
+| SHA-256 ekspor berbeda dari CSV sumber | Hanya urutan record yang berbeda. Himpunan byte dan baris fisik sama. Bukan selisih isi | `docs/bukti/telusur_ekspor.log` |
 
-Syarat gate yang dipenuhi bagian ini: nomor 3 (Delta v0) dan separuh nomor 7 (muat ulang aman). Separuh lainnya adalah loader Redis Storage Engineer A.
+Syarat gate yang dipenuhi bagian ini: nomor 3 (Delta v0) dan separuh nomor 7 (muat ulang aman). Separuh lainnya adalah muat ulang Redis (`docs/bukti/muat_ulang_redis.log`).
 
 ## 6. Aturan UTS yang dijaga
 
@@ -93,6 +98,7 @@ Syarat gate yang dipenuhi bagian ini: nomor 3 (Delta v0) dan separuh nomor 7 (mu
 
 - Pada tabel GLC baru ada v0. Time travel baru dibuktikan pada tabel uji kecil. Pada tabel GLC, time travel ke versi sebelum perbaikan diuji di UAS setelah ada v1 sampai v5.
 - Belum diuji: MERGE untuk R1 sampai R5, perbandingan dengan penulisan ulang partisi Parquet, uji gagal tulis (apakah commit yang terputus tidak terlihat), dan skenario S2 sampai S4.
+- Muat ulang tidak atomik: tabel dihapus lalu ditulis. Kalau penulisan terputus sesudah penghapusan, tabel hilang dan harus dimuat dari CSV lagi. Itu aman di UTS karena CSV mentah selalu ada, tetapi belum disimulasikan.
 - Delta berjalan di satu DataNode dengan replikasi 1 dan Spark mode lokal. Ini satu mesin, bukan cluster.
 - Semua kolom bertipe teks di UTS. Konversi tipe (tanggal, bilangan) adalah bagian cleaning di UAS.
 
