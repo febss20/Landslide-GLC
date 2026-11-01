@@ -84,7 +84,17 @@ Yang diharapkan: `KESIMPULAN ... LULUS` pada pemeriksaan 0 sampai 7 untuk ketiga
 Berkas ekspor boleh tidak sama persis dengan CSV asli pada tingkat byte. Yang dijamin sama adalah isi setiap sel. Penyebab SHA-256 berkas berbeda bisa ditelusuri dengan
 `python scripts/telusur_ekspor.py --ekspor exports/delta`.
 
-### 6. Uji unit
+### 6. Uji asap baca
+
+```
+docker compose exec -T spark python benchmark/uji_asap.py
+```
+
+Skrip menanyakan lookup beberapa `event_id` (bawaan 4924, 955, 10979, 236) dan 10 skor `fatality_count` teratas ke Delta, Parquet, dan Redis, lalu memeriksa jawabannya sama.
+Yang diperiksa kebenaran jawaban, bukan kecepatan, dan tidak ada waktu yang dicatat. Harus berakhir dengan `KESIMPULAN uji asap: LULUS`.
+Opsi `--event-id` memilih id lain dan `--log jalur` menyalin keluaran ke berkas (tidak boleh di `results/`). Perlu Redis sudah dimuat dan Delta serta Parquet ada di HDFS.
+
+### 7. Uji unit
 
 ```
 python -m unittest discover -s tests
@@ -127,7 +137,7 @@ data/raw/      CSV sumber (jangan diedit). data/acuan/ berisi hash per baris seb
 delta/         Storage Engineer B: muat_raw.py, baca_keluar.py, catatan.md
 parquet/       Performance Analyst: muat_raw.py, baca_keluar.py
 redis/         Storage Engineer A: loader.py, ekspor.py, kunci.md
-benchmark/     Performance Analyst: cek_roundtrip.py
+benchmark/     Performance Analyst: cek_roundtrip.py, uji_asap.py
 scripts/       Data Collection Engineer: hash_acuan.py, telusur_ekspor.py, profil_csv.py, salin_ke_hdfs.py
 tests/         uji unit tanpa Spark dan tanpa Docker
 exports/       hasil ekspor CSV tiap storage (tidak ikut Git)

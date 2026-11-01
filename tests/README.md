@@ -9,6 +9,7 @@ Uji otomatis tanpa Spark dan tanpa Docker, dijalankan dengan `python -m unittest
 | `test_redis_ekspor.py` | Uji fungsi murni `redis/ekspor.py`: field kosong diisi string kosong, field di luar 31 kolom ditolak, urutan numerik, dan CSV yang ditulis terbaca balik sama (multiline, kutip, UTF-8, akhir baris LF). Tanpa server Redis |
 | `test_redis_loader.py` | Uji aturan pemetaan `redis/loader.py` (kolom kosong, spasi, `tahun`, skor, id ganda atau kosong, hitungan pada CSV asli). Tanpa Spark dan tanpa server Redis |
 | `test_telusur_ekspor.py` | Uji `scripts/telusur_ekspor.py`: identik, hanya urutan record (termasuk sel multiline), nilai sel berubah, kutip berbeda, akhir baris CRLF, record hilang, dan dua uji pada CSV asli |
+| `test_uji_asap.py` | Uji fungsi murni `benchmark/uji_asap.py` milik Performance Analyst: normalisasi (NULL jadi kosong, spasi tetap), perbandingan lookup (kolom beda disebut, spasi beda dari kosong, tidak ditemukan gagal), perbandingan top 10 (skor beda, id di atas batas beda, seri di batas, jumlah kurang), dan penolakan log di `results/`. Tanpa Spark dan tanpa Redis |
 
 Berkas dan laporan uji ditulis ke folder sementara. Uji tidak menulis ke `docs/bukti/`.
 Uji pada CSV asli dilewati kalau `data/raw/Global_Landslide_Catalog_Export_rows.csv` tidak ada.

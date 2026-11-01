@@ -1,0 +1,117 @@
+# Uji asap baca: pemeriksaan bisa gagal dan jawabannya benar, hari 4 (Performance Analyst), dijalankan Project Lead 2026-11-01
+# Skrip: benchmark/uji_asap.py (Performance Analyst). Tiap bagian menjalankan `docker compose exec -T spark python benchmark/uji_asap.py` sesudah satu perusakan Redis lewat redis-cli.
+# Perusakan dibatalkan sebelum bagian berikutnya. Di akhir Redis dipulihkan dengan python redis/loader.py (11.035 kunci, glc:current = 0), lalu uji asap diulang dan LULUS.
+# Keluaran disaring ke baris hasil (LULUS, GAGAL, penyebab, peringkat, kesimpulan). Baris keterangan untuk pemeriksaan yang LULUS ada di docs/bukti/uji_asap.log.
+# Log dari uji ini ditulis ke exports/ (bukan docs/bukti) dan sudah dihapus, supaya docs/bukti/uji_asap.log milik Performance Analyst tidak tertimpa.
+#
+# Jawaban benar menurut CSV sumber, dihitung dengan pustaka csv Python (bukan Spark atau Redis):
+#   top 10 : 4924=5000, 6009=2100, 2218=1765, 1078=491, 4652=430, 2989=424, 1538=388, 2990=378, 10790=329, 10029=312 (9.648 baris terisi, tidak ada seri di batas)
+#   kolom terisi: id 4924 = 26, id 955 = 27, id 10979 = 19, id 236 = 25 (dari 31)
+# Keduanya sama dengan keluaran di bawah dan di docs/bukti/uji_asap.log.
+
+##### 0. Keadaan asli
+[ LULUS ] Delta: fatality_count terisi dan bisa menjadi angka
+[ LULUS ] Parquet: fatality_count terisi dan bisa menjadi angka
+[ LULUS ] Redis: anggota sorted set
+[ LULUS ] Redis: glc:current = 0 (dimuat dari Delta v0)
+[ LULUS ] Lookup event_id 4924
+[ LULUS ] Lookup event_id 955
+[ LULUS ] Lookup event_id 10979
+[ LULUS ] Lookup event_id 236
+[ LULUS ] Top 10 korban jiwa
+           Peringkat (dari Redis): 4924=5000, 6009=2100, 2218=1765, 1078=491, 4652=430, 2989=424, 1538=388, 2990=378, 10790=329, 10029=312
+KESIMPULAN uji asap: LULUS
+kode keluar: 0
+
+##### M1. Judul event 955 di Redis diubah
+[ LULUS ] Delta: fatality_count terisi dan bisa menjadi angka
+[ LULUS ] Parquet: fatality_count terisi dan bisa menjadi angka
+[ LULUS ] Redis: anggota sorted set
+[ LULUS ] Redis: glc:current = 0 (dimuat dari Delta v0)
+[ LULUS ] Lookup event_id 4924
+[ GAGAL ] Lookup event_id 955
+           Redis berbeda dari Delta pada kolom ['event_title']
+[ LULUS ] Lookup event_id 10979
+[ LULUS ] Lookup event_id 236
+[ LULUS ] Top 10 korban jiwa
+           Peringkat (dari Redis): 4924=5000, 6009=2100, 2218=1765, 1078=491, 4652=430, 2989=424, 1538=388, 2990=378, 10790=329, 10029=312
+KESIMPULAN uji asap: GAGAL
+kode keluar: 1
+
+##### M2. fatality_count 4924 di HASH Redis diubah (skor sorted set tetap)
+[ LULUS ] Delta: fatality_count terisi dan bisa menjadi angka
+[ LULUS ] Parquet: fatality_count terisi dan bisa menjadi angka
+[ LULUS ] Redis: anggota sorted set
+[ LULUS ] Redis: glc:current = 0 (dimuat dari Delta v0)
+[ GAGAL ] Lookup event_id 4924
+           Redis berbeda dari Delta pada kolom ['fatality_count']
+[ LULUS ] Lookup event_id 955
+[ LULUS ] Lookup event_id 10979
+[ LULUS ] Lookup event_id 236
+[ LULUS ] Top 10 korban jiwa
+           Peringkat (dari Redis): 4924=5000, 6009=2100, 2218=1765, 1078=491, 4652=430, 2989=424, 1538=388, 2990=378, 10790=329, 10029=312
+KESIMPULAN uji asap: GAGAL
+kode keluar: 1
+
+##### M3. Skor 4924 di sorted set diubah dari 5000 ke 6000 (HASH tetap)
+[ LULUS ] Delta: fatality_count terisi dan bisa menjadi angka
+[ LULUS ] Parquet: fatality_count terisi dan bisa menjadi angka
+[ LULUS ] Redis: anggota sorted set
+[ LULUS ] Redis: glc:current = 0 (dimuat dari Delta v0)
+[ LULUS ] Lookup event_id 4924
+[ LULUS ] Lookup event_id 955
+[ LULUS ] Lookup event_id 10979
+[ LULUS ] Lookup event_id 236
+[ GAGAL ] Top 10 korban jiwa
+           skor Redis [6000.0, 2100.0, 1765.0, 491.0, 430.0, 424.0, 388.0, 378.0, 329.0, 312.0] berbeda dari Delta [5000.0, 2100.0, 1765.0, 491.0, 430.0, 424.0, 388.0, 378.0, 329.0, 312.0]
+           Peringkat (dari Redis): 4924=6000, 6009=2100, 2218=1765, 1078=491, 4652=430, 2989=424, 1538=388, 2990=378, 10790=329, 10029=312
+KESIMPULAN uji asap: GAGAL
+kode keluar: 1
+
+##### M4. Skor 6009 diturunkan dari 2100 ke 100 (urutan 2 teratas bergeser)
+[ LULUS ] Delta: fatality_count terisi dan bisa menjadi angka
+[ LULUS ] Parquet: fatality_count terisi dan bisa menjadi angka
+[ LULUS ] Redis: anggota sorted set
+[ LULUS ] Redis: glc:current = 0 (dimuat dari Delta v0)
+[ LULUS ] Lookup event_id 4924
+[ LULUS ] Lookup event_id 955
+[ LULUS ] Lookup event_id 10979
+[ LULUS ] Lookup event_id 236
+[ GAGAL ] Top 10 korban jiwa
+           skor Redis [5000.0, 1765.0, 491.0, 430.0, 424.0, 388.0, 378.0, 329.0, 312.0, 280.0] berbeda dari Delta [5000.0, 2100.0, 1765.0, 491.0, 430.0, 424.0, 388.0, 378.0, 329.0, 312.0]
+           Peringkat (dari Redis): 4924=5000, 2218=1765, 1078=491, 4652=430, 2989=424, 1538=388, 2990=378, 10790=329, 10029=312, 7343=280
+KESIMPULAN uji asap: GAGAL
+kode keluar: 1
+
+##### M5. HASH event 236 dihapus dari Redis
+[ LULUS ] Delta: fatality_count terisi dan bisa menjadi angka
+[ LULUS ] Parquet: fatality_count terisi dan bisa menjadi angka
+[ LULUS ] Redis: anggota sorted set
+[ LULUS ] Redis: glc:current = 0 (dimuat dari Delta v0)
+[ LULUS ] Lookup event_id 4924
+[ LULUS ] Lookup event_id 955
+[ LULUS ] Lookup event_id 10979
+[ GAGAL ] Lookup event_id 236
+           event_id 236 tidak ditemukan di: Redis
+[ LULUS ] Top 10 korban jiwa
+           Peringkat (dari Redis): 4924=5000, 6009=2100, 2218=1765, 1078=491, 4652=430, 2989=424, 1538=388, 2990=378, 10790=329, 10029=312
+KESIMPULAN uji asap: GAGAL
+kode keluar: 1
+
+##### Pulihkan Redis dengan pemuat resmi
+KESIMPULAN muat Redis: LULUS
+11035
+0
+##### Akhir. Setelah dipulihkan
+[ LULUS ] Delta: fatality_count terisi dan bisa menjadi angka
+[ LULUS ] Parquet: fatality_count terisi dan bisa menjadi angka
+[ LULUS ] Redis: anggota sorted set
+[ LULUS ] Redis: glc:current = 0 (dimuat dari Delta v0)
+[ LULUS ] Lookup event_id 4924
+[ LULUS ] Lookup event_id 955
+[ LULUS ] Lookup event_id 10979
+[ LULUS ] Lookup event_id 236
+[ LULUS ] Top 10 korban jiwa
+           Peringkat (dari Redis): 4924=5000, 6009=2100, 2218=1765, 1078=491, 4652=430, 2989=424, 1538=388, 2990=378, 10790=329, 10029=312
+KESIMPULAN uji asap: LULUS
+kode keluar: 0
