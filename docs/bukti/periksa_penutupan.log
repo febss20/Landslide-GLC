@@ -1,0 +1,88 @@
+# Bukti alat penutupan, hari 5 (Performance Analyst), dijalankan Project Lead 2026-11-01
+# Alat: benchmark/periksa_penutupan.py. Kesegaran bukti dan opsi --jalankan-ulang ditambahkan Project Lead (D20).
+# Kode yang dijalankan sama dengan komit 4d30581 ditambah perubahan hari 5 yang belum dikomit.
+# BAGIAN 1 adalah jalan nyata dengan --jalankan-ulang di layanan Docker yang hidup. Sebelumnya HDFS hanya berisi CSV dan Parquet, jadi Delta dimuat dulu
+# dengan python delta/muat_raw.py, dan Redis sudah berisi data dengan glc:current = 0. Folder sementara exports/uji_penutupan dibuat dan dihapus alat ini.
+# BAGIAN 2 adalah mode --ketat pada repositori yang sama. Hasilnya GAGAL karena satu peringatan kesegaran: docs/bukti/roundtrip_delta.md dibuat sebelum
+# delta/muat_raw.py diperbaiki (muat_raw.py kini memeriksa CSV mentah sebelum menghapus tabel). Itu tidak berarti laporannya salah. Hasil jalan ulang pada
+# kode terbaru (BAGIAN 1) tetap LULUS. Peringatan hilang kalau laporan Delta dijalankan ulang dan dikomit dengan python benchmark/cek_roundtrip.py.
+# Perilaku alat pada kasus yang harus GAGAL diuji di tests/test_periksa_penutupan.py (42 uji).
+
+##### BAGIAN 1. python benchmark/periksa_penutupan.py --jalankan-ulang
+# HDFS sebelum
+/glc/parquet
+/glc/raw
+directory
+# Delta belum ada, dimuat dulu
+HASIL: LULUS
+glc:current = 0
+# alat penutupan --jalankan-ulang
+======================================================================
+[ LULUS ] results/ bersih dari angka kinerja resmi
+           hanya berisi .gitkeep atau README.md
+[ LULUS ] Laporan round-trip delta
+           kesimpulan LULUS, pemeriksaan 0 sampai 7 semuanya LULUS
+[ LULUS ] Laporan round-trip parquet
+           kesimpulan LULUS, pemeriksaan 0 sampai 7 semuanya LULUS
+[ LULUS ] Laporan round-trip redis
+           kesimpulan LULUS, pemeriksaan 0 sampai 7 semuanya LULUS
+[ LULUS ] Log uji asap
+           kesimpulan LULUS, tanpa baris GAGAL, memuat lookup dan top 10
+[ LULUS ] Opsi baca Delta dan Parquet sama
+           delta/muat_raw.py dan parquet/muat_raw.py membaca lewat baca_csv_mentah, multiLine true
+----------------------------------------------------------------------
+[ PERINGATAN ] Kesegaran laporan round-trip delta
+           roundtrip_delta.md bertanggal 2026-11-01 03:53 UTC, lebih tua dari delta/muat_raw.py (2026-11-01 04:39 UTC)
+[ LULUS ] Kesegaran laporan round-trip parquet
+           tidak ada kode penentu yang lebih baru dari 2026-11-01 11:27 UTC
+[ LULUS ] Kesegaran laporan round-trip redis
+           tidak ada kode penentu yang lebih baru dari 2026-11-01 03:53 UTC
+[ LULUS ] Kesegaran log uji asap
+           tidak ada kode penentu yang lebih baru dari 2026-11-01 13:05 UTC
+           Peringatan tidak mengubah kesimpulan. Pakai --ketat untuk menganggapnya GAGAL.
+----------------------------------------------------------------------
+Menjalankan ulang storage (bisa beberapa menit)
+[ LULUS ] Round-trip delta dijalankan ulang
+           kesimpulan LULUS, pemeriksaan 0 sampai 7 semuanya LULUS
+[ LULUS ] Hash acuan delta dijalankan ulang
+           lulus (kode keluar 0)
+[ LULUS ] Round-trip parquet dijalankan ulang
+           kesimpulan LULUS, pemeriksaan 0 sampai 7 semuanya LULUS
+[ LULUS ] Hash acuan parquet dijalankan ulang
+           lulus (kode keluar 0)
+[ LULUS ] Round-trip redis dijalankan ulang
+           kesimpulan LULUS, pemeriksaan 0 sampai 7 semuanya LULUS
+[ LULUS ] Hash acuan redis dijalankan ulang
+           lulus (kode keluar 0)
+[ LULUS ] Uji asap dijalankan ulang
+           lulus (kode keluar 0)
+======================================================================
+KESIMPULAN penutupan UTS (bagian Performance Analyst): LULUS
+kode keluar: 0
+# sisa folder sementara: 0
+
+##### BAGIAN 2. python benchmark/periksa_penutupan.py --ketat
+======================================================================
+[ LULUS ] results/ bersih dari angka kinerja resmi
+           hanya berisi .gitkeep atau README.md
+[ LULUS ] Laporan round-trip delta
+           kesimpulan LULUS, pemeriksaan 0 sampai 7 semuanya LULUS
+[ LULUS ] Laporan round-trip parquet
+           kesimpulan LULUS, pemeriksaan 0 sampai 7 semuanya LULUS
+[ LULUS ] Laporan round-trip redis
+           kesimpulan LULUS, pemeriksaan 0 sampai 7 semuanya LULUS
+[ LULUS ] Log uji asap
+           kesimpulan LULUS, tanpa baris GAGAL, memuat lookup dan top 10
+[ LULUS ] Opsi baca Delta dan Parquet sama
+           delta/muat_raw.py dan parquet/muat_raw.py membaca lewat baca_csv_mentah, multiLine true
+----------------------------------------------------------------------
+[ GAGAL ] Kesegaran laporan round-trip delta
+           roundtrip_delta.md bertanggal 2026-11-01 03:53 UTC, lebih tua dari delta/muat_raw.py (2026-11-01 04:39 UTC)
+[ LULUS ] Kesegaran laporan round-trip parquet
+           tidak ada kode penentu yang lebih baru dari 2026-11-01 11:27 UTC
+[ LULUS ] Kesegaran laporan round-trip redis
+           tidak ada kode penentu yang lebih baru dari 2026-11-01 03:53 UTC
+[ LULUS ] Kesegaran log uji asap
+           tidak ada kode penentu yang lebih baru dari 2026-11-01 13:05 UTC
+======================================================================
+KESIMPULAN penutupan UTS (bagian Performance Analyst): GAGAL

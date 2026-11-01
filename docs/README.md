@@ -10,6 +10,7 @@
 | `keputusan.md` | Keputusan, selisih yang ditemukan, perubahan kontrak | Project Lead |
 | `tinjauan-dce.md` | Catatan tinjauan pekerjaan Data Collection Engineer dan perubahan yang diminta | Project Lead |
 | `gate-uts.md` | 9 syarat lulus UTS | Project Lead |
+| `ringkasan-uts.md` | Ringkasan progres UTS satu halaman | Project Lead |
 | `risiko.md` | Risiko dan cadangan | Project Lead |
 | `pekerjaan-uas.md` | Pekerjaan yang ditunda ke UAS | Project Lead |
 | `progres/` | Checklist dan laporan harian hari 1 sampai 5 | Project Lead dan pemilik tugas |

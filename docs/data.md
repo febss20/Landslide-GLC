@@ -100,9 +100,9 @@ S2 tidak dikerjakan dan tidak dimuat pada tahap UTS (keputusan D16). Skrip di ba
 
 ---
 
-## 5. Draf Bagian Dataset untuk Laporan UTS Kelompok
+## 5. Bagian Dataset untuk Laporan UTS Kelompok
 
-*(Bagian ini disiapkan oleh Data Collection Engineer untuk disalin ke bab Dataset pada laporan progres UTS kelompok)*
+*(Bagian ini disiapkan untuk disalin ke bab Dataset pada laporan progres UTS kelompok. Final untuk UTS pada 1 November 2026. Disusun ulang Project Lead karena Data Collection Engineer belum melapor (D20), pemilik perlu meninjau)*
 
 ### Deskripsi Dataset & Sumber
 Studi kasus ini menggunakan dataset **NASA Global Landslide Catalog (GLC)** yang dihimpun oleh NASA Goddard Space Flight Center (GSFC) dari laporan media daring, artikel ilmiah, dan basis data bencana global sekunder. Berkas ekspor katalog (`Global_Landslide_Catalog_Export_rows.csv`) diunduh secara resmi pada 28 Oktober 2026 dari portal [data.nasa.gov](https://data.nasa.gov/dataset/global-landslide-catalog-export). Dataset berukuran 8.479.717 byte dan memuat 11.033 record kejadian tanah longsor global dalam kurun waktu 1988 hingga 2017 (terbagi ke dalam 21 tahun partisi).
@@ -116,6 +116,11 @@ Berdasarkan hasil profiling menyeluruh pada tahap UTS (Hari 1), dataset memiliki
 
 ### Verifikasi Penyimpanan HDFS
 Dataset mentah disalin ke zona raw HDFS (`/glc/raw/`) dengan `scripts/salin_ke_hdfs.py`, yang membandingkan SHA-256 berkas di HDFS dengan checksum sumber `2c4898899dd4f373c4320e121c5b655ebb5394d431fa42e57ec4828d07d48b04`. Hasilnya identik dan tercatat di `docs/bukti/salin_ke_hdfs.log`. Uji pembacaan Spark dari HDFS (`scripts/uji_baca_csv.py`) lulus: 11.033 baris, 31 kolom, 21 nilai tahun, dan 7 record multiline utuh (`docs/bukti/uji_baca_csv.log`).
+
+### Pembuktian Data Masuk dan Keluar
+
+Data yang sama dimuat tanpa perubahan ke Delta Lake, Parquet, dan Redis, lalu dibaca kembali dan diekspor ke CSV. Ketiga ekspor lulus pembanding round-trip (header 31 kolom asli, 11.033 record, himpunan `event_id`, SHA-256 setiap record, 7 record multiline, dan jumlah nilai kosong di 31 kolom) dan cocok dengan berkas hash acuan untuk semua 11.033 record.
+Berkas ekspor tidak sama byte demi byte dengan CSV asli karena urutan record berbeda: Delta dan Parquet mengelompokkan record per tahun, Redis mengurutkan menurut `event_id`. Himpunan byte dan baris fisiknya sama, sehingga tanda kutip, koma, dan akhir baris tidak berubah. Rincian ada di bagian 6 dan `docs/bukti/telusur_ekspor.log`.
 
 ---
 
@@ -154,3 +159,17 @@ Status gate ditetapkan Project Lead berdasarkan bukti. Tabel ini hanya mencatat 
 | **Gate 2** | Profil data sesuai Rancangan: 11.033 record, 31 kolom, 7 record multiline | [`docs/profil-data.md`](profil-data.md) | Angka dihitung ulang Project Lead dan cocok. Penetapan di `gate-uts.md` |
 | **Pendukung Gate 6** | Berkas acuan hash per baris untuk memeriksa ekspor storage | [`data/acuan/hash_baris_s1.csv`](../data/acuan/hash_baris_s1.csv) | Siap dipakai. 11.033 hash sama dengan hitung ulang independen. Sudah dipakai memeriksa ekspor Delta, Parquet, dan Redis, semuanya cocok (bagian 6) |
 | **Gate 8** | Checksum CSV dan versi perangkat lunak tercatat | `docs/data.md`, `docs/keputusan.md` | Checksum lokal dan HDFS tercatat. Semua versi tercetak di `bukti/versi.log` dan tercatat di `versi.md`. Uji tulis dan baca delta-spark lulus (`bukti/uji_delta_lingkungan.log`) dan uji Redis lulus (`bukti/smoke_redis.log`) |
+
+## 8. Pembekuan Data (hari 5)
+
+Data masukan UTS dibekukan pada 1 November 2026. Perubahan satu byte pada CSV berarti checksum dan seluruh bukti harus diulang.
+
+| Hal | Nilai beku | Cara memeriksa dan bukti |
+|---|---|---|
+| Berkas | `data/raw/Global_Landslide_Catalog_Export_rows.csv`, 8.479.717 byte | `docs/bukti/verifikasi_gate_uts.log` bagian gate 2 dan 8 |
+| SHA-256 | `2c4898899dd4f373c4320e121c5b655ebb5394d431fa42e57ec4828d07d48b04`. Salinan lokal dan salinan di HDFS identik | Dihitung ulang 1 November 2026 (`sha256sum` dan `hdfs dfs -cat \| sha256sum`), sama dengan `docs/keputusan.md` |
+| Struktur | 11.033 record, 31 kolom, 11.060 baris fisik, `event_id` unik, 21 tahun (1988 sampai 2017) | `python scripts/profil_csv.py`: 55 dari 55 pemeriksaan SESUAI. Laporan resmi `docs/profil-data.md` |
+| Record multiline | 7: `event_id` 955, 4713, 7148, 10276, 10568, 10799, 10979 | `docs/profil-data.md`, `docs/bukti/periksa_hash_acuan.log` (7 dari 7 utuh di tiga ekspor) |
+| Hash acuan | `data/acuan/hash_baris_s1.csv`, 11.033 baris, SHA-256 berkas `31d8ac9fe3ec0a1c90bb44c29a9d89b74b437c6878c896221c84d44237569974` | `python scripts/hash_acuan.py periksa` pada tiga ekspor: 11.033 cocok |
+| Nilai kosong | 31 kolom, angka di `docs/angka-acuan.md` (misalnya `event_time` 11.033, `fatality_count` 1.385) | Pemeriksaan 7 pada `docs/bukti/roundtrip_*.md` |
+| Ruang lingkup | Hanya S1. Skenario S2 sampai S4 tidak dimuat di UTS (D16) | Bagian 4 berisi prototipe untuk UAS |
