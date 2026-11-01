@@ -119,12 +119,38 @@ Dataset mentah disalin ke zona raw HDFS (`/glc/raw/`) dengan `scripts/salin_ke_h
 
 ---
 
-## 6. Status Gate UTS
+## 6. Hash Acuan, Hasil Ekspor, dan Penelusuran Selisih
+
+### Berkas hash acuan
+
+`data/acuan/hash_baris_s1.csv` berisi satu baris per record (11.033 baris, kolom `event_id` dan `sha256`, SHA-256 berkas acuan `31d8ac9fe3ec0a1c90bb44c29a9d89b74b437c6878c896221c84d44237569974`).
+Hash satu record adalah SHA-256 dari UTF-8 teks 31 nilai kolom asli (urut `KOLOM_ASLI`) yang digabung dengan pemisah `\x1f`. Nilai kosong ikut sebagai string kosong. Pemisah itu tidak muncul di data, jadi dua record berbeda tidak bisa menghasilkan teks gabungan yang sama.
+Mode `periksa` pada `scripts/hash_acuan.py` membandingkan ekspor dengan berkas ini dan GAGAL bila header bukan tepat 31 kolom asli, ada baris kosong, jumlah kolom salah, `event_id` ganda, record hilang atau ekstra, atau ada hash yang berbeda. Urutan kolom dan urutan record boleh berbeda.
+
+### Hasil pemeriksaan ketiga ekspor
+
+| Pemeriksaan | Delta | Parquet | Redis | Bukti |
+|---|---|---|---|---|
+| Hash acuan cocok | 11.033 dari 11.033 | 11.033 dari 11.033 | 11.033 dari 11.033 | `docs/bukti/periksa_hash_acuan.log` |
+| Record multiline utuh (955, 4713, 7148, 10276, 10568, 10799, 10979) | 7 dari 7 | 7 dari 7 | 7 dari 7 | `periksa_hash_acuan.log` |
+| Jumlah nilai kosong per kolom sama dengan CSV asli (pemeriksaan 7) | Sama | Sama | Sama | `docs/bukti/roundtrip_delta.md`, `roundtrip_parquet.md`, `roundtrip_redis.md` |
+| Ekspor lawan CSV sumber pada tingkat byte | Hanya urutan record | Hanya urutan record | Hanya urutan record | `docs/bukti/telusur_ekspor.log` |
+
+Nilai kosong pada data mentah (acuan di `docs/angka-acuan.md`): `event_time` kosong di semua 11.033 record, `fatality_count` 1.385, `injury_count` 5.674, `country_name` 1.562, `notes` 10.716, `storm_name` 10.456, dan `photo_link` 9.537. Angka tiap kolom identik di ketiga ekspor.
+
+### Mengapa SHA-256 ekspor berbeda dari CSV sumber
+
+Ukuran ekspor sama persis dengan CSV sumber (8.479.717 byte), tetapi SHA-256-nya berbeda. Penelusuran dengan `scripts/telusur_ekspor.py` menunjukkan penyebab tunggal: urutan record.
+Himpunan byte dan himpunan baris fisik sama dengan CSV sumber, sehingga tanda kutip, koma, akhir baris, dan isi sel tidak berubah.
+Delta dan Parquet dipartisi per tahun, jadi hasil ekspornya mengelompokkan record per tahun (21 kelompok). Redis tidak punya urutan bawaan, jadi `redis/ekspor.py` mengurutkan menurut `event_id`.
+Karena itu bukti sama isi tidak memakai SHA-256 berkas. Buktinya `benchmark/cek_roundtrip.py` dan `scripts/hash_acuan.py periksa`, yang membandingkan record satu per satu dan tidak peduli urutan.
+
+## 7. Status Gate UTS
 
 Status gate ditetapkan Project Lead berdasarkan bukti. Tabel ini hanya mencatat berkas bukti dari Data Collection Engineer.
 
 | Gate | Deskripsi | Berkas Bukti | Status |
 |:---:|---|---|:---:|
 | **Gate 2** | Profil data sesuai Rancangan: 11.033 record, 31 kolom, 7 record multiline | [`docs/profil-data.md`](profil-data.md) | Angka dihitung ulang Project Lead dan cocok. Penetapan di `gate-uts.md` |
-| **Pendukung Gate 6** | Berkas acuan hash per baris untuk memeriksa ekspor storage | [`data/acuan/hash_baris_s1.csv`](../data/acuan/hash_baris_s1.csv) | Siap dipakai. 11.033 hash sama dengan hitung ulang independen |
-| **Gate 8** | Checksum CSV dan versi perangkat lunak tercatat | `docs/data.md`, `docs/keputusan.md` | Checksum lokal dan HDFS tercatat. Semua versi tercetak di `bukti/versi.log` dan tercatat di `versi.md`. Uji tulis dan baca delta-spark dan Redis masih menunggu peran pemiliknya |
+| **Pendukung Gate 6** | Berkas acuan hash per baris untuk memeriksa ekspor storage | [`data/acuan/hash_baris_s1.csv`](../data/acuan/hash_baris_s1.csv) | Siap dipakai. 11.033 hash sama dengan hitung ulang independen. Sudah dipakai memeriksa ekspor Delta, Parquet, dan Redis, semuanya cocok (bagian 6) |
+| **Gate 8** | Checksum CSV dan versi perangkat lunak tercatat | `docs/data.md`, `docs/keputusan.md` | Checksum lokal dan HDFS tercatat. Semua versi tercetak di `bukti/versi.log` dan tercatat di `versi.md`. Uji tulis dan baca delta-spark lulus (`bukti/uji_delta_lingkungan.log`) dan uji Redis lulus (`bukti/smoke_redis.log`) |

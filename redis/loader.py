@@ -1,14 +1,12 @@
-"""Prototipe pemuat Redis dari Parquet baseline (Storage Engineer A, hari 2).
+"""Pemuat Redis dari tabel Delta versionAsOf 0 (Storage Engineer A, hari 3).
 
 Pemetaan (docs/kontrak-teknis.md bagian 5, rincian di redis/kunci.md):
 - HASH `glc:v0:event:{event_id}` berisi semua kolom asli yang tidak kosong, nilai teks persis.
 - Sorted set `glc:v0:z:fatality`: anggota event_id, skor fatality_count (hanya yang terisi).
-- `glc:current` TIDAK ditulis di prototipe ini. Penanda itu berarti "versi Delta yang aktif",
-  sedangkan sumber prototipe adalah Parquet. Pemuat final (hari 3) membaca Delta versionAsOf 0
-  dan menulis `glc:current` = 0 paling akhir.
+- `glc:current` = 0, ditulis paling akhir dan hanya kalau verifikasi data lulus (D22).
 
 Muat ulang aman: semua kunci berawalan `glc:v0:` dan `glc:current` dihapus dengan UNLINK sebelum menulis.
-Redis hanya turunan sumbernya. Kalau datanya salah, jalankan ulang skrip ini, jangan perbaiki langsung di Redis.
+Redis hanya turunan Delta. Kalau datanya salah, jalankan ulang skrip ini, jangan perbaiki langsung di Redis.
 
 Jalankan dari akar repositori di container spark (jangan dengan `python -m`, lihat D11):
     python redis/loader.py
@@ -18,7 +16,7 @@ Kode keluar 0 kalau semua pemeriksaan lulus, 1 kalau ada yang gagal.
 import math
 import sys
 
-from common.config import KUNCI_VERSI, KUNCI_ZSET_KORBAN, PARQUET_RAW, PREFIX_EVENT, REDIS_HOST, REDIS_PORT
+from common.config import DELTA_V0, KUNCI_VERSI, KUNCI_ZSET_KORBAN, PREFIX_EVENT, REDIS_HOST, REDIS_PORT
 from common.kolom import (
     JUMLAH_ANGGOTA_ZSET_DIHARAPKAN,
     JUMLAH_RECORD_DIHARAPKAN,
@@ -28,6 +26,7 @@ from common.kolom import (
 )
 
 AWALAN_V0 = "glc:v0:"
+VERSI_DELTA = 0
 UKURAN_BATCH = 500
 
 
@@ -69,12 +68,12 @@ def siapkan(daftar_baris):
     return hash_per_id, zset
 
 
-def baca_parquet(spark):
-    """Baca 31 kolom asli dari Parquet baseline. Kolom partisi `tahun` tidak ikut."""
-    df = spark.read.parquet(PARQUET_RAW)
+def baca_delta(spark):
+    """Baca 31 kolom asli dari Delta versionAsOf 0. Kolom partisi `tahun` tidak ikut."""
+    df = spark.read.format("delta").option("versionAsOf", VERSI_DELTA).load(DELTA_V0)
     hilang = [k for k in KOLOM_ASLI if k not in df.columns]
     if hilang:
-        raise ValueError(f"kolom asli hilang di Parquet: {hilang}")
+        raise ValueError(f"kolom asli hilang di Delta: {hilang}")
     return [r.asDict() for r in df.select(*KOLOM_ASLI).collect()]
 
 
@@ -153,10 +152,20 @@ def verifikasi(r, daftar_baris) -> list:
     hasil.append(("Anggota dan skor sorted set sama dengan sumber", zset_redis == harapan_zset,
                   f"{len(zset_redis)} anggota, {len(harapan_zset)} dari sumber"))
 
-    ada_versi = r.exists(KUNCI_VERSI)
-    hasil.append((f"{KUNCI_VERSI} tidak ditulis (sumber Parquet, bukan Delta)", not ada_versi,
-                  "tidak ada" if not ada_versi else "ada"))
     return hasil
+
+
+def verifikasi_versi(r) -> list:
+    """Periksa penanda versi. Dipanggil setelah glc:current ditulis."""
+    versi = r.get(KUNCI_VERSI)
+    return [(f"{KUNCI_VERSI} bernilai {VERSI_DELTA}", versi == str(VERSI_DELTA),
+             f"diharapkan {VERSI_DELTA}, didapat {versi!r}")]
+
+
+def cetak_hasil(hasil) -> bool:
+    for nama, ok, ket in hasil:
+        print(f"[ {'LULUS' if ok else 'GAGAL'} ] {nama}: {ket}")
+    return all(ok for _, ok, _ in hasil)
 
 
 def main() -> int:
@@ -165,19 +174,19 @@ def main() -> int:
 
     from common.spark import buat_spark, jalur_ada
 
-    print(f"[*] Sumber sementara : {PARQUET_RAW}")
-    print(f"[*] Tujuan           : {REDIS_HOST}:{REDIS_PORT}")
+    print(f"[*] Sumber : Delta versionAsOf {VERSI_DELTA} di {DELTA_V0}")
+    print(f"[*] Tujuan : {REDIS_HOST}:{REDIS_PORT}")
 
-    spark = buat_spark("redis_loader_prototipe", delta=False)
+    spark = buat_spark("redis_loader")
     try:
-        if not jalur_ada(spark, PARQUET_RAW):
-            print(f"[ GAGAL ] Parquet tidak ada di HDFS: {PARQUET_RAW}", file=sys.stderr)
-            print("          Jalankan python parquet/muat_raw.py lebih dulu.", file=sys.stderr)
+        if not jalur_ada(spark, DELTA_V0):
+            print(f"[ GAGAL ] Tabel Delta tidak ada di HDFS: {DELTA_V0}", file=sys.stderr)
+            print("          Jalankan python delta/muat_raw.py lebih dulu.", file=sys.stderr)
             return 1
-        daftar_baris = baca_parquet(spark)
+        daftar_baris = baca_delta(spark)
     finally:
         spark.stop()
-    print(f"[*] Dibaca dari Parquet: {len(daftar_baris)} baris")
+    print(f"[*] Dibaca dari Delta versionAsOf {VERSI_DELTA}: {len(daftar_baris)} baris")
 
     hash_per_id, zset = siapkan(daftar_baris)
 
@@ -189,14 +198,19 @@ def main() -> int:
     print(f"[*] Ditulis: {len(hash_per_id)} HASH dan {len(zset)} anggota sorted set")
 
     print("[*] Verifikasi baca balik")
-    hasil = verifikasi(r, daftar_baris)
     print("=" * 70)
-    for nama, ok, ket in hasil:
-        print(f"[ {'LULUS' if ok else 'GAGAL'} ] {nama}: {ket}")
+    data_lulus = cetak_hasil(verifikasi(r, daftar_baris))
+    if not data_lulus:
+        print("=" * 70)
+        print(f"[ GAGAL ] {KUNCI_VERSI} tidak ditulis karena verifikasi data gagal")
+        print("KESIMPULAN muat Redis: GAGAL")
+        return 1
+
+    r.set(KUNCI_VERSI, VERSI_DELTA)  # paling akhir
+    versi_lulus = cetak_hasil(verifikasi_versi(r))
     print("=" * 70)
-    lulus = all(ok for _, ok, _ in hasil)
-    print(f"KESIMPULAN muat Redis (prototipe): {'LULUS' if lulus else 'GAGAL'}")
-    return 0 if lulus else 1
+    print(f"KESIMPULAN muat Redis: {'LULUS' if versi_lulus else 'GAGAL'}")
+    return 0 if versi_lulus else 1
 
 
 if __name__ == "__main__":

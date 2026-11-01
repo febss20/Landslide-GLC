@@ -1,0 +1,229 @@
+# Uji muat ulang Delta v0, hari 4 (syarat gate 7), dijalankan Project Lead 2026-11-01 atas hasil Storage Engineer B
+# Melengkapi docs/bukti/muat_ulang_delta.log (Storage Engineer B, 2026-10-30) dengan empat hal yang belum ada di sana:
+# (1) muat tanpa --muat-ulang saat tabel ada ditolak dan tabel tidak berubah, (2) CSV mentah tidak ada: skrip berhenti sebelum menghapus tabel,
+# (3) sesudah tiap muat ulang, tabel dibaca balik, diekspor, dan dibuktikan sama dengan CSV asli, (4) berkas log Delta dilihat langsung di HDFS.
+# Perbaikan skrip pada bagian (2): delta/muat_raw.py kini memeriksa CSV mentah lebih dulu. Sebelumnya muat ulang menghapus tabel lebih dulu lalu gagal membaca sumber.
+# BAGIAN 6 membuktikan cacat versi lama itu nyata: dengan sumber hilang, versi lama menghapus tabel lalu gagal, dan tabel dipulihkan dengan skrip baru.
+# Ekspor ditulis ke exports/uji_h41 dan exports/uji_h42 lewat EXPORT_DIR, dan laporan round-trip lewat --laporan ke luar docs/bukti, supaya berkas milik anggota lain tidak ditimpa.
+# Pesan Ivy, peringatan NativeCodeLoader, dan pesan level log dipangkas.
+
+##### BAGIAN 1. Keadaan awal tabel Delta
+$ hdfs dfs -ls /glc/delta/glc/_delta_log | berkas .json
+/glc/delta/glc/_delta_log/00000000000000000000.json 67304 byte
+
+##### BAGIAN 2. Muat tanpa --muat-ulang saat tabel sudah ada: ditolak, tabel tidak berubah
+$ docker compose exec -T  spark python delta/muat_raw.py
+Tabel sudah ada di hdfs://namenode:8020/glc/delta/glc. Menimpanya akan membuat commit kedua.
+Jalankan lagi dengan --muat-ulang kalau memang ingin memuat dari awal.
+kode keluar: 2
+
+$ hdfs dfs -ls /glc/delta/glc/_delta_log | berkas .json
+/glc/delta/glc/_delta_log/00000000000000000000.json 67304 byte
+
+##### BAGIAN 3. Sumber CSV tidak ada saat --muat-ulang: berhenti sebelum menghapus tabel
+$ docker compose exec -T -e RAW_CSV=hdfs://namenode:8020/glc/raw/tidak_ada.csv spark python delta/muat_raw.py --muat-ulang
+GAGAL: CSV mentah tidak ada di HDFS: hdfs://namenode:8020/glc/raw/tidak_ada.csv. Tabel Delta tidak disentuh.
+Jalankan python scripts/salin_ke_hdfs.py lebih dulu.
+kode keluar: 1
+
+$ hdfs dfs -ls /glc/delta/glc/_delta_log | berkas .json
+/glc/delta/glc/_delta_log/00000000000000000000.json 67304 byte
+
+##### BAGIAN 4. Muat ulang ke-1 lalu baca balik dan bukti sama dengan CSV asli
+$ docker compose exec -T  spark python delta/muat_raw.py --muat-ulang
+--muat-ulang: menghapus hdfs://namenode:8020/glc/delta/glc
+Membaca  : hdfs://namenode:8020/glc/raw/Global_Landslide_Catalog_Export_rows.csv
+Menulis  : hdfs://namenode:8020/glc/delta/glc (partisi tahun, satu commit)
+Hasil uji cepat:
+[ LULUS ] Jumlah record 11.033 (terbaca 11033)
+[ LULUS ] 31 kolom asli sama urutannya, ditambah `tahun` (32 kolom total)
+[ LULUS ] 21 nilai tahun (jumlah partisi) (terbaca 21)
+[ LULUS ] Nilai kosong per kolom sama dengan acuan (31 kolom) (semua cocok)
+[ LULUS ] 7 record multiline utuh (terbaca ['955', '4713', '7148', '10276', '10568', '10799', '10979'])
+[ LULUS ] Riwayat tepat satu commit WRITE (v0) ([(0, 'WRITE')])
+HASIL: LULUS
+Langkah berikut: python delta/baca_keluar.py, lalu benchmark/cek_roundtrip.py pada exports/delta.
+kode keluar: 0
+
+$ hdfs dfs -ls /glc/delta/glc/_delta_log | berkas .json
+/glc/delta/glc/_delta_log/00000000000000000000.json 67304 byte
+
+$ docker compose exec -T -e EXPORT_DIR=/app/exports/uji_h41 spark python delta/baca_keluar.py
+DESCRIBE HISTORY hdfs://namenode:8020/glc/delta/glc
++-------+-----------------------+---------+-------------------------------------------------------------------+
+|version|timestamp              |operation|operationMetrics                                                   |
++-------+-----------------------+---------+-------------------------------------------------------------------+
+|0      |2026-11-01 04:27:11.774|WRITE    |{numFiles -> 21, numOutputRows -> 11033, numOutputBytes -> 4327853}|
++-------+-----------------------+---------+-------------------------------------------------------------------+
+versionAsOf 0: 11033 baris (diharapkan 11033)
+Mengekspor ke file:///app/exports/uji_h41/delta
+Ekspor selesai: /app/exports/uji_h41/delta/part-00000-d9d09d23-68cd-4482-94de-2672e8da2236-c000.csv (8479717 byte)
+Langkah berikut, pembuktian round-trip:
+  python benchmark/cek_roundtrip.py --sumber data/raw/Global_Landslide_Catalog_Export_rows.csv --ekspor exports/delta --nama delta
+kode keluar: 0
+
+$ docker compose exec -T  spark python benchmark/cek_roundtrip.py --sumber data/raw/Global_Landslide_Catalog_Export_rows.csv --ekspor exports/uji_h41/delta --nama delta --laporan exports/uji_h4_laporan_delta1.md
+[*] Round-trip delta
+    Sumber : data/raw/Global_Landslide_Catalog_Export_rows.csv
+    Ekspor : exports/uji_h41/delta
+======================================================================
+[ LULUS ] 0. Struktur berkas dan header 31 kolom asli
+           Header tepat 31 kolom asli, setiap part sama, tidak ada baris kosong atau kolom salah
+[ LULUS ] 1. Jumlah record sumber sama dengan angka acuan
+           Diharapkan 11033, didapat 11033
+[ LULUS ] 2. Jumlah record ekspor sama dengan sumber
+           Sumber 11033, ekspor 11033
+[ LULUS ] 3. Himpunan event_id sama
+           Himpunan identik
+[ LULUS ] 4. Tidak ada event_id ganda
+           Tidak ada event_id ganda di kedua sisi
+[ LULUS ] 5. SHA-256 per record sama
+           Semua hash identik
+[ LULUS ] 6. Record dengan baris baru di dalam sel sama
+           Sumber 7 record (diharapkan 7), ekspor 7, himpunan sama, hash cocok
+[ LULUS ] 7. Jumlah nilai kosong per kolom sama
+           Jumlah nilai kosong per kolom identik
+======================================================================
+KESIMPULAN delta: LULUS
+[*] Laporan: /app/exports/uji_h4_laporan_delta1.md
+kode keluar: 0
+
+$ docker compose exec -T  spark python scripts/hash_acuan.py periksa --ekspor exports/uji_h41/delta
+1. Memuat hash acuan dari: /app/data/acuan/hash_baris_s1.csv
+2. Membaca data ekspor dari: exports/uji_h41/delta
+Jumlah baris: Ekspor=11,033 vs Acuan=11,033
+Hasil Pemeriksaan Hash:
+ - Cocok sempurna : 11,033 record
+ - Hash berbeda   : 0 record
+ - Record hilang   : 0 record
+ - Record ekstra   : 0 record
+ - event_id ganda  : 0 baris
+ - Masalah struktur: 0
+ - Multiline ID   955: Newline=True | Hash=OK
+ - Multiline ID  4713: Newline=True | Hash=OK
+ - Multiline ID  7148: Newline=True | Hash=OK
+ - Multiline ID 10276: Newline=True | Hash=OK
+ - Multiline ID 10568: Newline=True | Hash=OK
+ - Multiline ID 10799: Newline=True | Hash=OK
+ - Multiline ID 10979: Newline=True | Hash=OK
+Verifikasi Record Multiline: 7/7 record sempurna.
+Kesimpulan: LULUS (Semua baris dan record multiline identik).
+kode keluar: 0
+
+##### BAGIAN 5. Muat ulang ke-2 lalu baca balik dan bukti sama dengan CSV asli
+$ docker compose exec -T  spark python delta/muat_raw.py --muat-ulang
+--muat-ulang: menghapus hdfs://namenode:8020/glc/delta/glc
+Membaca  : hdfs://namenode:8020/glc/raw/Global_Landslide_Catalog_Export_rows.csv
+Menulis  : hdfs://namenode:8020/glc/delta/glc (partisi tahun, satu commit)
+Hasil uji cepat:
+[ LULUS ] Jumlah record 11.033 (terbaca 11033)
+[ LULUS ] 31 kolom asli sama urutannya, ditambah `tahun` (32 kolom total)
+[ LULUS ] 21 nilai tahun (jumlah partisi) (terbaca 21)
+[ LULUS ] Nilai kosong per kolom sama dengan acuan (31 kolom) (semua cocok)
+[ LULUS ] 7 record multiline utuh (terbaca ['955', '4713', '7148', '10276', '10568', '10799', '10979'])
+[ LULUS ] Riwayat tepat satu commit WRITE (v0) ([(0, 'WRITE')])
+HASIL: LULUS
+Langkah berikut: python delta/baca_keluar.py, lalu benchmark/cek_roundtrip.py pada exports/delta.
+kode keluar: 0
+
+$ hdfs dfs -ls /glc/delta/glc/_delta_log | berkas .json
+/glc/delta/glc/_delta_log/00000000000000000000.json 67304 byte
+
+$ docker compose exec -T -e EXPORT_DIR=/app/exports/uji_h42 spark python delta/baca_keluar.py
+DESCRIBE HISTORY hdfs://namenode:8020/glc/delta/glc
++-------+-----------------------+---------+-------------------------------------------------------------------+
+|version|timestamp              |operation|operationMetrics                                                   |
++-------+-----------------------+---------+-------------------------------------------------------------------+
+|0      |2026-11-01 04:27:53.835|WRITE    |{numFiles -> 21, numOutputRows -> 11033, numOutputBytes -> 4327853}|
++-------+-----------------------+---------+-------------------------------------------------------------------+
+versionAsOf 0: 11033 baris (diharapkan 11033)
+Mengekspor ke file:///app/exports/uji_h42/delta
+Ekspor selesai: /app/exports/uji_h42/delta/part-00000-35fbcc3f-29f2-4692-8dd5-9198f0f1af86-c000.csv (8479717 byte)
+Langkah berikut, pembuktian round-trip:
+  python benchmark/cek_roundtrip.py --sumber data/raw/Global_Landslide_Catalog_Export_rows.csv --ekspor exports/delta --nama delta
+kode keluar: 0
+
+$ docker compose exec -T  spark python benchmark/cek_roundtrip.py --sumber data/raw/Global_Landslide_Catalog_Export_rows.csv --ekspor exports/uji_h42/delta --nama delta --laporan exports/uji_h4_laporan_delta2.md
+[*] Round-trip delta
+    Sumber : data/raw/Global_Landslide_Catalog_Export_rows.csv
+    Ekspor : exports/uji_h42/delta
+======================================================================
+[ LULUS ] 0. Struktur berkas dan header 31 kolom asli
+           Header tepat 31 kolom asli, setiap part sama, tidak ada baris kosong atau kolom salah
+[ LULUS ] 1. Jumlah record sumber sama dengan angka acuan
+           Diharapkan 11033, didapat 11033
+[ LULUS ] 2. Jumlah record ekspor sama dengan sumber
+           Sumber 11033, ekspor 11033
+[ LULUS ] 3. Himpunan event_id sama
+           Himpunan identik
+[ LULUS ] 4. Tidak ada event_id ganda
+           Tidak ada event_id ganda di kedua sisi
+[ LULUS ] 5. SHA-256 per record sama
+           Semua hash identik
+[ LULUS ] 6. Record dengan baris baru di dalam sel sama
+           Sumber 7 record (diharapkan 7), ekspor 7, himpunan sama, hash cocok
+[ LULUS ] 7. Jumlah nilai kosong per kolom sama
+           Jumlah nilai kosong per kolom identik
+======================================================================
+KESIMPULAN delta: LULUS
+[*] Laporan: /app/exports/uji_h4_laporan_delta2.md
+kode keluar: 0
+
+$ docker compose exec -T  spark python scripts/hash_acuan.py periksa --ekspor exports/uji_h42/delta
+1. Memuat hash acuan dari: /app/data/acuan/hash_baris_s1.csv
+2. Membaca data ekspor dari: exports/uji_h42/delta
+Jumlah baris: Ekspor=11,033 vs Acuan=11,033
+Hasil Pemeriksaan Hash:
+ - Cocok sempurna : 11,033 record
+ - Hash berbeda   : 0 record
+ - Record hilang   : 0 record
+ - Record ekstra   : 0 record
+ - event_id ganda  : 0 baris
+ - Masalah struktur: 0
+ - Multiline ID   955: Newline=True | Hash=OK
+ - Multiline ID  4713: Newline=True | Hash=OK
+ - Multiline ID  7148: Newline=True | Hash=OK
+ - Multiline ID 10276: Newline=True | Hash=OK
+ - Multiline ID 10568: Newline=True | Hash=OK
+ - Multiline ID 10799: Newline=True | Hash=OK
+ - Multiline ID 10979: Newline=True | Hash=OK
+Verifikasi Record Multiline: 7/7 record sempurna.
+Kesimpulan: LULUS (Semua baris dan record multiline identik).
+kode keluar: 0
+
+##### BAGIAN 6. Bukti cacat versi lama (sebelum perbaikan): sumber hilang menghapus tabel, lalu pemulihan
+# Di bagian ini, daftar berkas .json yang kosong berarti tabel tidak ada.
+# delta/_muat_raw_lama.py = isi delta/muat_raw.py pada komit HEAD sebelum perbaikan (git show HEAD:delta/muat_raw.py). Berkas sementara ini dihapus sesudah uji.
+$ hdfs dfs -ls /glc/delta/glc/_delta_log | berkas .json
+/glc/delta/glc/_delta_log/00000000000000000000.json 67304 byte
+
+$ docker compose exec -T -e RAW_CSV=hdfs://namenode:8020/glc/raw/tidak_ada.csv spark python delta/_muat_raw_lama.py --muat-ulang   # versi LAMA
+The jars for the packages stored in: /root/.ivy2/jars
+io.delta#delta-spark_2.12 added as a dependency
+--muat-ulang: menghapus hdfs://namenode:8020/glc/delta/glc
+Membaca  : hdfs://namenode:8020/glc/raw/tidak_ada.csv
+Traceback (most recent call last):
+pyspark.errors.exceptions.captured.AnalysisException: [PATH_NOT_FOUND] Path does not exist: hdfs://namenode:8020/glc/raw/tidak_ada.csv.
+kode keluar: 1
+
+$ hdfs dfs -ls /glc/delta/glc/_delta_log | berkas .json
+
+# Pemulihan dengan skrip baru (tabel dimuat dari awal)
+$ docker compose exec -T spark python delta/muat_raw.py
+io.delta#delta-spark_2.12 added as a dependency
+Membaca  : hdfs://namenode:8020/glc/raw/Global_Landslide_Catalog_Export_rows.csv
+Menulis  : hdfs://namenode:8020/glc/delta/glc (partisi tahun, satu commit)
+Hasil uji cepat:
+[ LULUS ] Jumlah record 11.033 (terbaca 11033)
+[ LULUS ] 31 kolom asli sama urutannya, ditambah `tahun` (32 kolom total)
+[ LULUS ] 21 nilai tahun (jumlah partisi) (terbaca 21)
+[ LULUS ] Nilai kosong per kolom sama dengan acuan (31 kolom) (semua cocok)
+[ LULUS ] 7 record multiline utuh (terbaca ['955', '4713', '7148', '10276', '10568', '10799', '10979'])
+[ LULUS ] Riwayat tepat satu commit WRITE (v0) ([(0, 'WRITE')])
+HASIL: LULUS
+Langkah berikut: python delta/baca_keluar.py, lalu benchmark/cek_roundtrip.py pada exports/delta.
+kode keluar: 0
+
+$ hdfs dfs -ls /glc/delta/glc/_delta_log | berkas .json
+/glc/delta/glc/_delta_log/00000000000000000000.json 67304 byte
+

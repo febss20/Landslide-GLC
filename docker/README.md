@@ -18,7 +18,7 @@ Konfigurasi lingkungan UTS. Dipegang Project Lead. Berkas utamanya `docker-compo
 | `spark` | dibangun dari `spark/Dockerfile` | 4040 (web Spark) | Seluruh repo terpasang di `/app`. Semua skrip Python dijalankan di sini |
 
 Spark berjalan mode lokal (`local[*]`) di dalam container `spark`, bukan sebagai cluster. HDFS tidak memakai volume,
-jadi data HDFS hilang kalau container dihapus (`docker compose down`). Muat ulang dari CSV memakai skrip hari 2.
+jadi data HDFS hilang kalau container dihapus (`docker compose down`) dan juga kalau dinyalakan ulang dengan `docker compose stop` lalu `start`. NameNode memformat ulang direktorinya setiap kali dinyalakan (log: `-format -force`). DataNode lama lalu keluar dengan `Incompatible clusterIDs` dan statusnya `Exited (0)`. Muat ulang dari CSV memakai skrip hari 2. Yang diuji Project Lead pada 1 November 2026 (Windows 11, Docker Desktop) adalah `stop` lalu `start`. Memulai ulang Docker Desktop atau komputer menyalakan container dengan cara yang sama, tetapi belum diuji langsung.
 
 ## Perintah dasar (jalankan dari akar repositori)
 
@@ -27,6 +27,7 @@ docker compose up -d --build     # nyalakan semuanya (pertama kali lama karena m
 docker compose ps                # status layanan
 docker compose logs -f namenode  # log satu layanan
 docker compose down              # matikan dan hapus container (data HDFS hilang)
+docker compose stop / start      # TIDAK menjaga data HDFS dan membuat DataNode keluar. Jangan dipakai, lihat tabel masalah
 docker compose down -v           # sekaligus hapus volume Redis dan cache jar
 ```
 
@@ -56,6 +57,7 @@ Hasil ekspor muncul di folder `exports/` di komputer karena repo terpasang ke `/
 | Gejala | Kemungkinan penyebab | Tindakan |
 |---|---|---|
 | `namenode` keluar dengan `chmod: changing permissions of '/data': Read-only file system`, DataNode terus mencoba menghubungi `namenode:8020` | Skrip start image `apache/hadoop` mengubah izin `/data`, jadi `/data` tidak boleh dipasang baca-saja | Pasang folder CSV di jalur lain (`/input`), lalu `docker compose down` dan `up -d` lagi |
+| `datanode` berstatus `Exited (0)` dan `/glc` kosong setelah `stop` lalu `start` (kemungkinan sama setelah Docker atau komputer dimulai ulang) | NameNode memformat ulang direktorinya setiap dinyalakan, clusterID DataNode lama tidak cocok lagi (`Incompatible clusterIDs`) | `docker compose down`, lalu `docker compose up -d`, tunggu NameNode healthy, jalankan `python scripts/salin_ke_hdfs.py`, lalu muat ulang Delta, Parquet, dan Redis |
 | `namenode` keluar sendiri | Direktori NameNode gagal diformat atau izin | `docker compose logs namenode`. Coba `docker compose down` lalu `up` lagi |
 | DataNode tidak muncul di `dfsadmin -report` | DataNode belum mendaftar | Tunggu sekitar satu menit, lalu cek `docker compose logs datanode` |
 | `spark` gagal menulis ke HDFS dengan kesalahan izin | Pengaturan izin tidak terbaca | Pastikan `hadoop.env` terpakai dan `dfs.permissions.enabled=false` |

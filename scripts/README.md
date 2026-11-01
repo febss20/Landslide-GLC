@@ -11,6 +11,7 @@ Penjaga data masukan: profil, checksum, hash acuan, dan penyalinan ke HDFS.
 | 2 | Salin CSV ke `/glc/raw/` di HDFS dan catat SHA-256 | Salinan harus sama dengan checksum di `docs/keputusan.md`. Catat di `docs/data.md` |
 | 2 | `common/baca_csv.py` | Memenuhi `docs/kontrak-teknis.md` bagian 3. Dipakai Storage Engineer B dan Performance Analyst |
 | 3 | Hash per baris dari CSV sumber | Sebagai acuan perbandingan. Periksa juga 7 record multiline pada hasil ekspor |
+| 4 | `scripts/telusur_ekspor.py`, `docs/data.md` | Jelaskan mengapa SHA-256 berkas ekspor berbeda dari CSV sumber (hanya urutan record, bukan isi), dan lengkapi `docs/data.md`. Catatan penelusuran ada di `docs/keputusan.md`, bukti `docs/bukti/telusur_ekspor.log`. Dikerjakan Project Lead karena Data Collection Engineer belum melapor (D20) |
 | 5 | `docs/data.md` final | Sumber, tanggal unduh, dan checksum (termasuk salinan di HDFS) |
 
 ## Catatan untuk UAS: S2 ditunda (keputusan D16)

@@ -1,0 +1,122 @@
+# Penelusuran selisih tingkat byte antara CSV sumber dan ekspor tiga storage, hari 4 (Data Collection Engineer), dijalankan Project Lead 2026-11-01 (D20)
+# Alat: scripts/telusur_ekspor.py. Pertanyaannya: SHA-256 berkas ekspor tidak sama dengan CSV sumber (2c4898...8b04) padahal ukuran sama 8.479.717 byte. Apa yang berbeda.
+# Jawabannya ada di BAGIAN 1 sampai 3: hanya urutan record. Himpunan byte dan himpunan baris fisik sama persis, jadi kutip, koma, akhir baris, dan isi sel tidak berubah.
+# Isi sel dibuktikan sama oleh benchmark/cek_roundtrip.py dan scripts/hash_acuan.py periksa (docs/bukti/roundtrip_*.md dan periksa_hash_acuan.log). Ini bukan selisih (docs/keputusan.md).
+# Urutan itu wajar: Delta dan Parquet dipartisi per tahun sehingga record dikelompokkan per tahun, dan ekspor Redis diurutkan menurut event_id oleh redis/ekspor.py.
+# BAGIAN 4 membuktikan alat ini bisa gagal.
+
+##### BAGIAN 1. Tiga ekspor hari 3 lawan CSV sumber
+$ python scripts/telusur_ekspor.py --ekspor exports/delta
+Ukuran sumber / ekspor      : 8479717 / 8479717 byte
+SHA-256 sumber              : 2c4898899dd4f373c4320e121c5b655ebb5394d431fa42e57ec4828d07d48b04
+SHA-256 ekspor              : 47a0058c5564b90f3b57520c33d96ad79b1b754f9291a040c12764f0cff59c1b
+Berkas identik              : tidak
+Himpunan byte sama          : ya
+Himpunan baris fisik sama   : ya
+Himpunan event_id sama      : ya
+Urutan record sama          : tidak
+Ekspor terurut event_id     : tidak
+Kesimpulan                  : hanya urutan record
+kode keluar: 0
+
+$ python scripts/telusur_ekspor.py --ekspor exports/parquet
+Ukuran sumber / ekspor      : 8479717 / 8479717 byte
+SHA-256 sumber              : 2c4898899dd4f373c4320e121c5b655ebb5394d431fa42e57ec4828d07d48b04
+SHA-256 ekspor              : 47a0058c5564b90f3b57520c33d96ad79b1b754f9291a040c12764f0cff59c1b
+Berkas identik              : tidak
+Himpunan byte sama          : ya
+Himpunan baris fisik sama   : ya
+Himpunan event_id sama      : ya
+Urutan record sama          : tidak
+Ekspor terurut event_id     : tidak
+Kesimpulan                  : hanya urutan record
+kode keluar: 0
+
+$ python scripts/telusur_ekspor.py --ekspor exports/redis/glc_redis.csv
+Ukuran sumber / ekspor      : 8479717 / 8479717 byte
+SHA-256 sumber              : 2c4898899dd4f373c4320e121c5b655ebb5394d431fa42e57ec4828d07d48b04
+SHA-256 ekspor              : fa48dba3e8ca617a95956bbac002d8918a231ad6b445089276c553c72a0b1518
+Berkas identik              : tidak
+Himpunan byte sama          : ya
+Himpunan baris fisik sama   : ya
+Himpunan event_id sama      : ya
+Urutan record sama          : tidak
+Ekspor terurut event_id     : ya
+Kesimpulan                  : hanya urutan record
+kode keluar: 0
+
+##### BAGIAN 2. Ekspor sesudah Delta dimuat ulang dua kali dan Redis dimuat ulang dua kali (docs/bukti/muat_ulang_delta_hari4.log dan muat_ulang_redis.log)
+$ python scripts/telusur_ekspor.py --ekspor exports/uji_h41/delta
+Ukuran sumber / ekspor      : 8479717 / 8479717 byte
+SHA-256 sumber              : 2c4898899dd4f373c4320e121c5b655ebb5394d431fa42e57ec4828d07d48b04
+SHA-256 ekspor              : 47a0058c5564b90f3b57520c33d96ad79b1b754f9291a040c12764f0cff59c1b
+Berkas identik              : tidak
+Himpunan byte sama          : ya
+Himpunan baris fisik sama   : ya
+Himpunan event_id sama      : ya
+Urutan record sama          : tidak
+Ekspor terurut event_id     : tidak
+Kesimpulan                  : hanya urutan record
+kode keluar: 0
+
+$ python scripts/telusur_ekspor.py --ekspor exports/uji_h42/delta
+Ukuran sumber / ekspor      : 8479717 / 8479717 byte
+SHA-256 sumber              : 2c4898899dd4f373c4320e121c5b655ebb5394d431fa42e57ec4828d07d48b04
+SHA-256 ekspor              : 47a0058c5564b90f3b57520c33d96ad79b1b754f9291a040c12764f0cff59c1b
+Berkas identik              : tidak
+Himpunan byte sama          : ya
+Himpunan baris fisik sama   : ya
+Himpunan event_id sama      : ya
+Urutan record sama          : tidak
+Ekspor terurut event_id     : tidak
+Kesimpulan                  : hanya urutan record
+kode keluar: 0
+
+$ python scripts/telusur_ekspor.py --ekspor exports/uji_h4R/redis/glc_redis.csv
+Ukuran sumber / ekspor      : 8479717 / 8479717 byte
+SHA-256 sumber              : 2c4898899dd4f373c4320e121c5b655ebb5394d431fa42e57ec4828d07d48b04
+SHA-256 ekspor              : fa48dba3e8ca617a95956bbac002d8918a231ad6b445089276c553c72a0b1518
+Berkas identik              : tidak
+Himpunan byte sama          : ya
+Himpunan baris fisik sama   : ya
+Himpunan event_id sama      : ya
+Urutan record sama          : tidak
+Ekspor terurut event_id     : ya
+Kesimpulan                  : hanya urutan record
+kode keluar: 0
+
+##### BAGIAN 3. SHA-256 berkas ekspor, untuk membandingkan antar-ekspor
+$ sha256sum <ekspor>
+47a0058c5564b90f3b57520c33d96ad79b1b754f9291a040c12764f0cff59c1b  exports/delta/part-...-c000.csv
+47a0058c5564b90f3b57520c33d96ad79b1b754f9291a040c12764f0cff59c1b  exports/parquet/part-...-c000.csv
+47a0058c5564b90f3b57520c33d96ad79b1b754f9291a040c12764f0cff59c1b  exports/uji_h41/delta/part-...-c000.csv
+47a0058c5564b90f3b57520c33d96ad79b1b754f9291a040c12764f0cff59c1b  exports/uji_h42/delta/part-...-c000.csv
+fa48dba3e8ca617a95956bbac002d8918a231ad6b445089276c553c72a0b1518  exports/redis/glc_redis.csv
+fa48dba3e8ca617a95956bbac002d8918a231ad6b445089276c553c72a0b1518  exports/uji_h4R/redis/glc_redis.csv
+
+##### BAGIAN 4. Ekspor rusak buatan: satu sel diubah, dan akhir baris diganti CRLF. Keduanya harus berbeda
+$ python scripts/telusur_ekspor.py --ekspor exports/uji_h4_rusak/sel_diubah.csv
+Ukuran sumber / ekspor      : 8479717 / 8479717 byte
+SHA-256 sumber              : 2c4898899dd4f373c4320e121c5b655ebb5394d431fa42e57ec4828d07d48b04
+SHA-256 ekspor              : 8dd0144dec5b6ea9c6f895546eaef152dd83e999b226ea709801eef2f9857483
+Berkas identik              : tidak
+Himpunan byte sama          : tidak
+Himpunan baris fisik sama   : tidak
+Himpunan event_id sama      : ya
+Urutan record sama          : tidak
+Ekspor terurut event_id     : tidak
+Kesimpulan                  : berbeda
+kode keluar: 1
+
+$ python scripts/telusur_ekspor.py --ekspor exports/uji_h4_rusak/crlf.csv
+Ukuran sumber / ekspor      : 8479717 / 8490777 byte
+SHA-256 sumber              : 2c4898899dd4f373c4320e121c5b655ebb5394d431fa42e57ec4828d07d48b04
+SHA-256 ekspor              : df69d1e2d6b944e23944ca145f99b2e970caa0254f0c2ead9c27f6b31f941b9a
+Berkas identik              : tidak
+Himpunan byte sama          : tidak
+Himpunan baris fisik sama   : tidak
+Himpunan event_id sama      : ya
+Urutan record sama          : tidak
+Ekspor terurut event_id     : tidak
+Kesimpulan                  : berbeda
+kode keluar: 1
