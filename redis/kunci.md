@@ -1,9 +1,9 @@
 # Kunci Redis (UTS)
 
-Redis di UTS adalah lapisan sajian di memori. Isinya turunan satu versi data mentah dan dibaca balik seluruhnya.
-Pemetaan mengikuti `docs/kontrak-teknis.md` bagian 5 dan keputusan D4 sampai D7. Nama kunci berasal dari `common/config.py`.
+Redis di UTS adalah lapisan sajian di memori. Isinya turunan Delta versionAsOf 0 dan dibaca balik seluruhnya.
+Pemetaan mengikuti `docs/kontrak-teknis.md` bagian 5 dan keputusan D4 sampai D7 dan D22. Nama kunci berasal dari `common/config.py`.
 
-Status dokumen: hari 2 (prototipe). Sumber muat sementara adalah Parquet baseline. Bagian yang menunggu hari 3 sampai 5 ditandai.
+Status dokumen: hari 3 (pemuat final dari Delta dan ekspor). Catatan final dan hasil verifikasi lengkap adalah jatah hari 5.
 
 ## Kunci
 
@@ -11,15 +11,15 @@ Status dokumen: hari 2 (prototipe). Sumber muat sementara adalah Parquet baselin
 |---|---|---|---|
 | `glc:v0:event:{event_id}` | HASH | Semua kolom asli yang tidak kosong. Nilai berupa teks persis seperti di CSV | 11.033 |
 | `glc:v0:z:fatality` | Sorted set | Anggota `event_id`, skor `fatality_count` sebagai angka | 9.648 |
-| `glc:current` | STRING | Nomor versi Delta yang aktif, bernilai `0`. Ditulis pemuat final (hari 3), tidak oleh prototipe | 1 (setelah hari 3) |
+| `glc:current` | STRING | Nomor versi Delta yang aktif, bernilai `0`. Ditulis paling akhir, hanya kalau verifikasi data lulus | 1 |
 
-Jumlah kunci di database setelah prototipe dimuat: 11.034 (11.033 HASH dan 1 sorted set).
-Setelah pemuat final (hari 3) menulis `glc:current`: 11.035.
+Jumlah kunci di database setelah muat: 11.035 (11.033 HASH, 1 sorted set, 1 penanda versi).
 
 Contoh isi (nilai nyata dari data, dibaca dengan `redis-cli`):
 
 | Perintah | Hasil |
 |---|---|
+| `GET glc:current` | `0` |
 | `HLEN glc:v0:event:955` | 27 (31 kolom dikurangi `event_time`, `storm_name`, `photo_link`, dan `notes` yang kosong) |
 | `HEXISTS glc:v0:event:955 event_time` | 0 (kolom kosong tidak disimpan) |
 | `HEXISTS glc:v0:event:955 tahun` | 0 (kolom partisi bukan bagian dari HASH) |
@@ -31,7 +31,7 @@ Contoh isi (nilai nyata dari data, dibaca dengan `redis-cli`):
 - Kolom kosong atau NULL tidak disimpan di HASH. Saat ekspor, field yang tidak ada diisi string kosong (D4).
   Kosong berarti NULL atau string kosong. Nilai berisi spasi saja dan nilai `0` bukan kosong, jadi disimpan.
 - Isi sel tidak diubah: tidak ada trim, tidak ada penyeragaman huruf, tidak ada pengubahan format. Teks multiline dan non-ASCII disimpan apa adanya.
-- Kolom `tahun` tidak masuk HASH. Itu kolom partisi dan bukan bagian dari 31 kolom asli (D3).
+- Kolom `tahun` tidak masuk HASH. Itu kolom partisi dan bukan bagian dari 31 kolom asli (D3). Ekspor menolak field di luar 31 kolom asli.
 - Sorted set hanya berisi baris yang `fatality_count`-nya terisi. 11.033 dikurangi 1.385 kosong sama dengan 9.648 (D6).
   Skor `0` tetap anggota.
 - Skor sorted set berupa angka (D7). Nilai `fatality_count` di HASH tetap teks. Pemuat berhenti dengan pesan galat yang menyebut `event_id` kalau ada nilai yang tidak bisa menjadi bilangan terhingga.
@@ -39,45 +39,52 @@ Contoh isi (nilai nyata dari data, dibaca dengan `redis-cli`):
 - `event_id` yang kosong atau ganda di sumber membuat pemuat berhenti. Dua baris dengan id sama tidak boleh saling menimpa tanpa terlihat.
 - Muat ulang aman: pemuat menghapus dengan `UNLINK` semua kunci berawalan `glc:v0:` dan juga `glc:current`, lalu menulis ulang (D22).
   Kunci di luar awalan itu, seperti `glc:smoke:*` milik `smoke_test.py`, tidak disentuh.
-- `glc:current` ditulis paling akhir, hanya oleh pemuat yang membaca Delta `versionAsOf 0`. Kalau muat gagal di tengah jalan, penanda tidak ada, sehingga data setengah jadi tidak terlihat seperti versi yang aktif (D22).
-- Redis hanya turunan satu sumber. Kalau datanya rusak, bangun ulang dengan menjalankan `redis/loader.py`. Jangan perbaiki langsung di Redis.
+- `glc:current` ditulis paling akhir, setelah verifikasi data lulus. Kalau muat gagal di tengah jalan atau verifikasi gagal, penanda tidak ada, sehingga data setengah jadi tidak terlihat seperti versi yang aktif (D22).
+- `redis/ekspor.py` menolak berjalan kalau `glc:current` tidak bernilai `0`.
+- Redis hanya turunan Delta. Kalau datanya rusak, bangun ulang dengan menjalankan `redis/loader.py`. Jangan perbaiki langsung di Redis.
 
 ## Muat dan baca balik
 
 ```
 docker compose exec -T spark python redis/loader.py
+docker compose exec -T spark python redis/ekspor.py
+docker compose exec -T spark python benchmark/cek_roundtrip.py --sumber data/raw/Global_Landslide_Catalog_Export_rows.csv --ekspor exports/redis/glc_redis.csv --nama redis
 ```
 
-Jalankan dari akar repositori dan jangan dengan `python -m` (D11). Prasyarat: Parquet sudah ada di HDFS (`python parquet/muat_raw.py`). Kalau belum ada, pemuat berhenti dengan kode 1 dan tidak menyentuh Redis.
+Jalankan dari akar repositori dan jangan dengan `python -m` (D11). Prasyarat: tabel Delta v0 sudah ada di HDFS (`python delta/muat_raw.py`).
+Kalau belum ada, pemuat berhenti dengan kode 1 dan tidak menyentuh Redis.
 
-Prototipe hari 2 (`redis/loader.py`):
+`redis/loader.py`:
 
-1. Membaca 31 kolom asli dari Parquet baseline dengan Spark (kolom `tahun` tidak ikut).
+1. Membaca 31 kolom asli dari Delta `versionAsOf 0` dengan Spark (kolom `tahun` tidak ikut).
 2. Menyiapkan HASH dan anggota sorted set di memori, dan berhenti kalau ada `event_id` kosong, `event_id` ganda, atau skor yang bukan angka.
 3. `UNLINK` semua kunci `glc:v0:*` dan `glc:current`.
 4. Menulis HASH lewat pipeline per 500 baris, lalu sorted set per 500 anggota.
-5. Membaca balik Redis dan membandingkannya dengan baris sumber (tujuh pemeriksaan di bawah). Kode keluar 1 kalau ada yang gagal.
+5. Membaca balik Redis dan membandingkannya dengan baris sumber (enam pemeriksaan data). Kalau ada yang gagal, berhenti dengan kode 1 tanpa menulis `glc:current`.
+6. Menulis `glc:current` = 0 paling akhir dan memeriksanya.
 
-`glc:current` tidak ditulis di prototipe karena penanda itu berarti versi Delta yang aktif, sedangkan sumber prototipe adalah Parquet.
+`redis/ekspor.py` membaca semua HASH `glc:v0:event:*`, mengisi field yang tidak ada dengan string kosong, dan menulis `exports/redis/glc_redis.csv`
+(31 kolom asli, urut `event_id`) dengan pustaka `csv`, UTF-8, `newline=""`, dan akhir baris LF.
 
-Yang berubah di pemuat final (hari 3): sumbernya Delta `versionAsOf 0` dan `glc:current` = 0 ditulis paling akhir. Pemetaan dan pemeriksaan tidak berubah.
-`redis/ekspor.py` (hari 3) membaca semua HASH `glc:v0:event:*` dan menulis `exports/redis/glc_redis.csv`.
-
-## Hasil verifikasi (hari 2)
+## Hasil verifikasi (hari 3)
 
 | Pemeriksaan | Hasil | Bukti |
 |---|---|---|
-| Muat tiga kali berturut-turut | Tiga kali LULUS. Jumlah akhir tetap sama: 11.033 HASH dan 9.648 anggota. Run pertama men-`UNLINK` 11.035 kunci lama, run berikutnya 11.034 | `docs/bukti/muat_redis_prototipe.log` bagian 1 |
-| Isi setiap HASH sama dengan sumber | Semua 11.033 HASH cocok dengan CSV asli (dibaca pustaka `csv`, bukan Spark) | `docs/bukti/muat_redis_prototipe.log` bagian 2 |
-| Anggota dan skor sorted set | 9.648 anggota dan skornya sama dengan baris sumber yang `fatality_count`-nya terisi | `docs/bukti/muat_redis_prototipe.log` bagian 2 |
-| Pemeriksaan bisa gagal | Tujuh kerusakan buatan (nilai diubah, field dihapus, `tahun` bocor, skor diubah, anggota dihapus, `glc:current` ditulis, HASH ekstra) terdeteksi satu per satu | `docs/bukti/muat_redis_prototipe.log` bagian 2 |
-| Pemetaan aturan | Uji unit tanpa Spark dan tanpa Redis: kosong, spasi, `0`, `tahun`, skor, id ganda, id kosong, hitungan pada CSV asli | `tests/test_redis_loader.py` |
-| AOF | `appendonly` yes dan `appendfsync` everysec | `docs/bukti/smoke_redis.log` dan `docs/bukti/muat_redis_prototipe.log` bagian 3 |
+| Muat dari Delta `versionAsOf 0`, tiga kali berturut-turut | Tiga kali LULUS. Jumlah akhir tetap: 11.033 HASH, 9.648 anggota, `glc:current` = 0, 11.035 kunci | `docs/bukti/muat_redis.log` bagian 2 dan 3 |
+| Isi setiap HASH, anggota dan skor sorted set | Sama dengan CSV asli (dibaca pustaka `csv`, bukan Spark) | `docs/bukti/muat_redis.log` bagian 4 |
+| Pemeriksaan bisa gagal | Delapan kerusakan buatan (nilai diubah, field dihapus, `tahun` bocor, skor diubah, anggota dihapus, `glc:current` hilang, `glc:current` salah, HASH ekstra) terdeteksi satu per satu | `docs/bukti/muat_redis.log` bagian 4 |
+| Ekspor menolak tanpa penanda | `ekspor.py` berhenti kode 1 saat `glc:current` tidak ada | `docs/bukti/muat_redis.log` bagian 1 |
+| Ekspor ke CSV | 11.033 record, 31 kolom | `docs/bukti/ekspor_redis.log` |
+| Round-trip Redis dengan `cek_roundtrip.py` | LULUS, pemeriksaan 0 sampai 7 | `docs/bukti/roundtrip_redis.md` |
+| Hash acuan Data Collection Engineer | 11.033 cocok, 0 selisih, 7 dari 7 record multiline utuh | `docs/bukti/periksa_hash_acuan.log` |
+| Redis dirusak lalu diekspor | `cek_roundtrip.py` dan `hash_acuan.py` sama-sama GAGAL | `docs/bukti/ekspor_redis.log` bagian 2 |
+| Container Redis dimulai ulang | 11.035 kunci, `glc:current` = 0, ekspor dan round-trip tetap LULUS | `docs/bukti/muat_redis.log` bagian 5 |
+| Pemetaan aturan dan ekspor | Uji unit tanpa Spark dan tanpa Redis | `tests/test_redis_loader.py` dan `tests/test_redis_ekspor.py` |
+| AOF | `appendonly` yes dan `appendfsync` everysec | `docs/bukti/smoke_redis.log` dan `docs/bukti/muat_redis.log` bagian 3 |
 
 Belum terbukti dan dikerjakan di hari berikutnya:
 
-- Muat dari Delta `versionAsOf 0` dan `glc:current` = 0 (hari 3).
-- Ekspor Redis ke CSV dan round-trip dengan `benchmark/cek_roundtrip.py` (hari 3).
-- Muat ulang dari Delta dua kali tidak mengubah hasil (hari 4).
-- Ketahanan data setelah container Redis dimulai ulang (AOF dibaca ulang). Belum diuji.
+- Catatan uji muat ulang resmi hari 4. Tiga kali muat berturut-turut sudah tercatat di `docs/bukti/muat_redis.log`, tetapi belum diberi judul uji hari 4.
+- Ketahanan terhadap matinya komputer saat AOF ditulis. Yang diuji hanya `docker compose restart redis`.
+- Muat dari Delta yang sudah punya versi lebih dari 0 (UAS).
 - Semua uji dijalankan hanya di Windows 11 dengan Docker Desktop.

@@ -1,0 +1,109 @@
+# Pemuat Redis final dari Delta versionAsOf 0, hari 3 (Storage Engineer A), dijalankan Project Lead, 2026-11-01
+# Tujuan: bukti untuk redis/loader.py dan redis/ekspor.py (D20). Storage Engineer A belum melapor.
+# Prasyarat: Compose dinyalakan dari nol (docker compose down lalu up -d), scripts/salin_ke_hdfs.py dan delta/muat_raw.py LULUS. Tabel Delta v0 satu commit.
+# Redis masih berisi hasil prototipe hari 2 (11.034 kunci, tanpa glc:current), jadi run pertama menguji UNLINK kunci lama dan penanda.
+# Catatan: pesan Ivy, peringatan NativeCodeLoader, pesan level log, dan peringatan SparkStringUtils dipangkas. Sisanya apa adanya dari terminal.
+
+##### BAGIAN 1. ekspor.py menolak bila glc:current tidak ada (Redis masih hasil prototipe)
+
+$ docker compose exec -T spark python redis/ekspor.py
+[*] glc:current: None
+[ GAGAL ] glc:current tidak bernilai 0. Muat Redis belum selesai atau gagal.
+          Jalankan python redis/loader.py lebih dulu.
+(kode keluar 1)
+
+##### BAGIAN 2. Muat tiga kali berturut-turut dari Delta versionAsOf 0
+
+$ docker compose exec -T spark python redis/loader.py
+[*] Sumber : Delta versionAsOf 0 di hdfs://namenode:8020/glc/delta/glc
+[*] Tujuan : redis:6379
+[*] Dibaca dari Delta versionAsOf 0: 11033 baris
+[*] UNLINK kunci lama (glc:v0:* dan glc:current): 11034
+[*] Ditulis: 11033 HASH dan 9648 anggota sorted set
+[*] Verifikasi baca balik
+======================================================================
+[ LULUS ] Jumlah baris sumber: diharapkan 11033, didapat 11033
+[ LULUS ] Jumlah HASH: diharapkan 11033, didapat 11033
+[ LULUS ] Anggota sorted set: diharapkan 9648, didapat 9648
+[ LULUS ] Kunci berawalan glc:v0: hanya HASH dan sorted set: diharapkan 11034, didapat 11034
+[ LULUS ] Isi setiap HASH sama dengan sumber (31 kolom, kosong tidak disimpan): semua cocok
+[ LULUS ] Anggota dan skor sorted set sama dengan sumber: 9648 anggota, 9648 dari sumber
+[ LULUS ] glc:current bernilai 0: diharapkan 0, didapat '0'
+======================================================================
+KESIMPULAN muat Redis: LULUS
+(kode keluar 0)
+
+$ docker compose exec -T spark python redis/loader.py
+[*] Sumber : Delta versionAsOf 0 di hdfs://namenode:8020/glc/delta/glc
+[*] Tujuan : redis:6379
+[*] Dibaca dari Delta versionAsOf 0: 11033 baris
+[*] UNLINK kunci lama (glc:v0:* dan glc:current): 11035
+[*] Ditulis: 11033 HASH dan 9648 anggota sorted set
+[*] Verifikasi baca balik
+======================================================================
+[ LULUS ] Jumlah baris sumber: diharapkan 11033, didapat 11033
+[ LULUS ] Jumlah HASH: diharapkan 11033, didapat 11033
+[ LULUS ] Anggota sorted set: diharapkan 9648, didapat 9648
+[ LULUS ] Kunci berawalan glc:v0: hanya HASH dan sorted set: diharapkan 11034, didapat 11034
+[ LULUS ] Isi setiap HASH sama dengan sumber (31 kolom, kosong tidak disimpan): semua cocok
+[ LULUS ] Anggota dan skor sorted set sama dengan sumber: 9648 anggota, 9648 dari sumber
+[ LULUS ] glc:current bernilai 0: diharapkan 0, didapat '0'
+======================================================================
+KESIMPULAN muat Redis: LULUS
+(kode keluar 0)
+
+$ docker compose exec -T spark python redis/loader.py
+[*] Sumber : Delta versionAsOf 0 di hdfs://namenode:8020/glc/delta/glc
+[*] Tujuan : redis:6379
+[*] Dibaca dari Delta versionAsOf 0: 11033 baris
+[*] UNLINK kunci lama (glc:v0:* dan glc:current): 11035
+[*] Ditulis: 11033 HASH dan 9648 anggota sorted set
+[*] Verifikasi baca balik
+======================================================================
+[ LULUS ] Jumlah baris sumber: diharapkan 11033, didapat 11033
+[ LULUS ] Jumlah HASH: diharapkan 11033, didapat 11033
+[ LULUS ] Anggota sorted set: diharapkan 9648, didapat 9648
+[ LULUS ] Kunci berawalan glc:v0: hanya HASH dan sorted set: diharapkan 11034, didapat 11034
+[ LULUS ] Isi setiap HASH sama dengan sumber (31 kolom, kosong tidak disimpan): semua cocok
+[ LULUS ] Anggota dan skor sorted set sama dengan sumber: 9648 anggota, 9648 dari sumber
+[ LULUS ] glc:current bernilai 0: diharapkan 0, didapat '0'
+======================================================================
+KESIMPULAN muat Redis: LULUS
+(kode keluar 0)
+
+##### BAGIAN 3. Cuplikan redis-cli setelah muat
+$ redis-cli dbsize                          # 11033 HASH + 1 sorted set + glc:current
+11035
+$ redis-cli get glc:current
+0
+$ redis-cli zcard glc:v0:z:fatality
+9648
+$ redis-cli type glc:current
+string
+$ redis-cli config get appendonly
+appendonly
+yes
+$ redis-cli config get appendfsync
+appendfsync
+everysec
+
+##### BAGIAN 4. Pembanding independen dan probe negatif
+# Redis dibandingkan dengan CSV asli yang dibaca pustaka csv Python (bukan lewat Delta atau Spark), memakai verifikasi() dan verifikasi_versi() milik loader.
+# Setiap probe merusak satu hal di Redis, memeriksa, lalu memulihkannya sebelum probe berikutnya.
+
+$ docker compose exec -T spark python - < probe.py
+utuh (dibanding CSV asli): 7/7 lulus
+1 nilai HASH diubah: 6/7 lulus, GAGAL di: ['Isi setiap HASH sama dengan sumber (31 kolom, kosong tidak disimpan)']
+2 field HASH dihapus: 6/7 lulus, GAGAL di: ['Isi setiap HASH sama dengan sumber (31 kolom, kosong tidak disimpan)']
+3 field tahun bocor: 6/7 lulus, GAGAL di: ['Isi setiap HASH sama dengan sumber (31 kolom, kosong tidak disimpan)']
+4 skor sorted set diubah: 6/7 lulus, GAGAL di: ['Anggota dan skor sorted set sama dengan sumber']
+5 anggota sorted set dihapus: 5/7 lulus, GAGAL di: ['Anggota sorted set', 'Anggota dan skor sorted set sama dengan sumber']
+6 glc:current hilang: 6/7 lulus, GAGAL di: ['glc:current bernilai 0']
+7 glc:current bernilai 1: 6/7 lulus, GAGAL di: ['glc:current bernilai 0']
+8 HASH ekstra: 5/7 lulus, GAGAL di: ['Jumlah HASH', 'Kunci berawalan glc:v0: hanya HASH dan sorted set']
+setelah semua dipulihkan: 7/7 lulus
+
+##### BAGIAN 5. Data bertahan setelah container Redis dimulai ulang (AOF)
+# Hanya container redis yang dimulai ulang (docker compose restart redis). HDFS tidak disentuh.
+# Sebelum: dbsize 11035, glc:current 0, zcard 9648
+# Sesudah: dbsize 11035, glc:current 0, zcard 9648, hlen glc:v0:event:955 = 27, ekspor dan round-trip Redis kembali LULUS
