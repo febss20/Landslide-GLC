@@ -45,6 +45,18 @@ Checksum salinan di HDFS dicatat Data Collection Engineer di `docs/data.md` pada
 | 1 Nov 2026 | Redis | Tidak ada. `cek_roundtrip.py` LULUS pemeriksaan 0 sampai 7 dan `hash_acuan.py periksa` mencocokkan 11.033 record dengan 7 dari 7 record multiline utuh | Tidak ada | Tidak ada. Bukti `docs/bukti/roundtrip_redis.md`, `docs/bukti/ekspor_redis.log`, dan `docs/bukti/periksa_hash_acuan.log` | Tidak |
 | 1 Nov 2026 | Parquet | Tidak ada. `cek_roundtrip.py` LULUS pemeriksaan 0 sampai 7 dan `hash_acuan.py periksa` mencocokkan 11.033 record dengan 7 dari 7 record multiline utuh | Tidak ada | Tidak ada. Bukti `docs/bukti/roundtrip_parquet.md` (Performance Analyst), `docs/bukti/baca_keluar_parquet.log`, dan `docs/bukti/periksa_hash_acuan.log` bagian 4 | Tidak |
 
+## Penelusuran selisih round-trip (hari 4)
+
+Dicatat Project Lead untuk tugas Data Collection Engineer hari 4 (D20). Alatnya `scripts/telusur_ekspor.py`, bukti `docs/bukti/telusur_ekspor.log`.
+
+| Tanggal | Pertanyaan | Temuan | Tindakan | Bukti |
+|---|---|---|---|---|
+| 1 Nov 2026 | Apakah ada selisih hari 3 yang berkaitan dengan data (hash acuan, 7 record multiline, nilai kosong) | Tidak ada pada ketiga storage. 11.033 hash cocok, 7 dari 7 record multiline utuh, jumlah nilai kosong 31 kolom identik (pemeriksaan 7) | Tidak ada | `docs/bukti/roundtrip_delta.md`, `roundtrip_parquet.md`, `roundtrip_redis.md`, `docs/bukti/periksa_hash_acuan.log` |
+| 1 Nov 2026 | SHA-256 berkas ekspor berbeda dari CSV sumber padahal ukuran sama (8.479.717 byte) | Hanya urutan record yang berbeda. Himpunan byte dan himpunan baris fisik sama persis, jadi kutip, koma, akhir baris, dan isi sel tidak berubah. Delta dan Parquet mengelompokkan record per partisi tahun (21 kelompok), Redis mengurutkan menurut `event_id`. Ekspor Delta dan Parquet identik byte (SHA-256 `47a00582...`), dan tetap sama sesudah Delta dimuat ulang dua kali. Ekspor Redis tetap `fa48dba3...` sesudah dua kali muat ulang | Bukan selisih isi, jadi pengabaian CRLF tidak dipakai (D10). Tidak ada tindakan | `docs/bukti/telusur_ekspor.log` bagian 1 sampai 3 |
+| 1 Nov 2026 | Apakah alat penelusuran bisa gagal | Ya. Satu sel diubah dan akhir baris CRLF sama-sama dinyatakan berbeda (kode keluar 1) | Tidak ada | `telusur_ekspor.log` bagian 4, `tests/test_telusur_ekspor.py` |
+| 1 Nov 2026 | Koreksi catatan hari 3 yang menyebut ekspor Redis berbeda pada "penulisan kutip" | Salah. Penulisan kutip tidak berbeda, hanya urutan record. Klaim itu ditulis tanpa diperiksa pada tingkat byte | `docs/progres/hari-3.md` dikoreksi | `telusur_ekspor.log` bagian 1 |
+| 1 Nov 2026 | Cacat jalur kode Delta (bukan selisih data): `delta/muat_raw.py --muat-ulang` menghapus tabel sebelum memeriksa CSV mentah | Dengan CSV mentah hilang, versi lama menghapus tabel lalu gagal | `delta/muat_raw.py` kini memeriksa CSV lebih dulu dan berhenti dengan kode 1 | `docs/bukti/muat_ulang_delta_hari4.log` bagian 3 dan 6 |
+
 ## Perubahan kontrak
 
 | Tanggal | Bagian | Perubahan | Alasan | Disetujui oleh |
