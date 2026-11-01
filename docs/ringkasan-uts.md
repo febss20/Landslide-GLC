@@ -41,7 +41,7 @@ Tanpa cleaning dan semua kolom bertipe teks (D1, D2). `tahun` hanya untuk partis
 
 ## Batas dan yang belum selesai
 
-- **Gate 1 dan tag.** Tag `uts-siap-uji` belum diberikan. Tugas hari 5 mensyaratkan seluruh gate terpenuhi.
+- **Gate 1 dan tag.** Tag `uts-siap-uji` belum diberikan. Tugas hari 5 mensyaratkan seluruh gate terpenuhi, dan tag harus menunjuk komit akhir di `main`. Sesudah gate 1 terpenuhi dan semua perubahan digabung, jalankan `git checkout main`, `git pull`, dan `python benchmark/periksa_penutupan.py --ketat` (harus LULUS tanpa peringatan), lalu `git tag -a uts-siap-uji -m "UTS siap uji"` dan `git push origin uts-siap-uji`.
 - **Pekerjaan peran lain ditulis Project Lead (D20), pemilik belum meninjau.** Storage Engineer A tidak melapor: `redis/loader.py`, `redis/ekspor.py`, `redis/kunci.md`. Data Collection Engineer tidak melapor hari 4 dan 5: perbaikan `scripts/hash_acuan.py`, `scripts/telusur_ekspor.py`, `docs/data.md`. Perbaikan di `delta/muat_raw.py`, `parquet/baca_keluar.py`, `parquet/README.md`, dan `benchmark/periksa_penutupan.py` juga belum dibaca pemiliknya.
 - **Performance Analyst.** Dokumentasi baseline Parquet dan `benchmark/` masuk (komit `4d30581`) lalu diperbaiki Project Lead: petunjuk HDFS yang salah, pemeriksa penutupan yang terlalu longgar, dan klaim `multiLine` yang belum diuji. PA perlu membaca perubahan itu.
 - **Terbukti hanya di satu komputer** (Windows 11, Docker Desktop). Unduhan image dan jar dari internet pada mesin bersih belum teruji.

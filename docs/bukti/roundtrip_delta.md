@@ -1,6 +1,6 @@
 # Laporan round-trip: delta
 
-- Waktu: 2026-11-01 10:18:45
+- Waktu: 2026-11-01 14:26:20
 - Sumber: `data/raw/Global_Landslide_Catalog_Export_rows.csv`
 - Ekspor: `exports/delta`
 - Kesimpulan: **LULUS**

@@ -74,3 +74,23 @@ Diperiksa Project Lead pada 2026-10-28 dengan skrip pemeriksaan sementara yang t
 | (kosong) | 1.563 |
 | test | 90 |
 | Included as a subset of an article. more information may be found somewhere else | 1 |
+
+## Sebaran location_accuracy dan perbedaan dengan Rancangan
+
+Dihitung ulang pada 1 November 2026 dengan pustaka csv Python.
+
+| Nilai | Jumlah |
+|---|---|
+| 5km | 3.178 |
+| 1km | 2.185 |
+| 25km | 1.470 |
+| 10km | 1.435 |
+| exact | 1.386 |
+| 50km | 794 |
+| unknown | 542 |
+| 100km | 25 |
+| 250km | 16 |
+| (kosong) | 2 |
+
+Rancangan Tabel 4 menulis `location_accuracy` 25 km atau lebih kasar sebanyak 2.289 baris (20,7%). Angka itu adalah 25km, 50km, dan 100km (1.470 + 794 + 25). Bila 250km (16 baris) ikut dihitung, jumlahnya 2.305 baris (20,9%).
+Angka `exact` 1.386 sama dengan Rancangan. Selisih ini hanya memengaruhi dasar putaran R3 di UAS. Tabel 4 di GDocs belum diubah, jadi UAS memakai definisi yang dipilih saat R3 ditulis dan mencatatnya.

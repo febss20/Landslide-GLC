@@ -70,16 +70,17 @@ Hasilnya ada di `exports/delta`, `exports/parquet`, dan `exports/redis/glc_redis
 ### 5. Buktikan ekspor sama dengan CSV asli
 
 ```
-docker compose exec -T spark python benchmark/cek_roundtrip.py --sumber data/raw/Global_Landslide_Catalog_Export_rows.csv --ekspor exports/delta --nama delta
-docker compose exec -T spark python benchmark/cek_roundtrip.py --sumber data/raw/Global_Landslide_Catalog_Export_rows.csv --ekspor exports/parquet --nama parquet
-docker compose exec -T spark python benchmark/cek_roundtrip.py --sumber data/raw/Global_Landslide_Catalog_Export_rows.csv --ekspor exports/redis/glc_redis.csv --nama redis
+docker compose exec -T spark python benchmark/cek_roundtrip.py --sumber data/raw/Global_Landslide_Catalog_Export_rows.csv --ekspor exports/delta --nama delta --laporan exports/laporan_delta.md
+docker compose exec -T spark python benchmark/cek_roundtrip.py --sumber data/raw/Global_Landslide_Catalog_Export_rows.csv --ekspor exports/parquet --nama parquet --laporan exports/laporan_parquet.md
+docker compose exec -T spark python benchmark/cek_roundtrip.py --sumber data/raw/Global_Landslide_Catalog_Export_rows.csv --ekspor exports/redis/glc_redis.csv --nama redis --laporan exports/laporan_redis.md
 docker compose exec -T spark python scripts/hash_acuan.py periksa --ekspor exports/delta
 docker compose exec -T spark python scripts/hash_acuan.py periksa --ekspor exports/parquet
 docker compose exec -T spark python scripts/hash_acuan.py periksa --ekspor exports/redis/glc_redis.csv
 ```
 
 Yang diharapkan: `KESIMPULAN ... LULUS` pada pemeriksaan 0 sampai 7 untuk ketiganya, dan pada hash acuan 11.033 record cocok serta 7 dari 7 record multiline utuh.
-`cek_roundtrip.py` menulis laporan ke `docs/bukti/roundtrip_<nama>.md` dan menimpa berkas bukti yang sudah ada. Tambahkan `--laporan jalur/lain.md` kalau tidak ingin menimpanya.
+Laporan ditulis ke `exports/laporan_<nama>.md` (tidak ikut Git), sehingga berkas bukti di `docs/bukti/` tidak berubah.
+Untuk memperbarui laporan resmi `docs/bukti/roundtrip_<nama>.md`, misalnya sesudah kode muat atau ekspor berubah, jalankan perintah `cek_roundtrip.py` yang sama tanpa `--laporan`, lalu komit hasilnya.
 
 Berkas ekspor boleh tidak sama persis dengan CSV asli pada tingkat byte. Yang dijamin sama adalah isi setiap sel. Penyebab SHA-256 berkas berbeda bisa ditelusuri dengan
 `python scripts/telusur_ekspor.py --ekspor exports/delta`.
