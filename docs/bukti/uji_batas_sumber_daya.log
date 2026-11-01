@@ -1,0 +1,303 @@
+# Uji batas sumber daya dan perbaikan temuan audit, 2026-11-01 (Project Lead)
+# Bukti untuk D24 (batas 4 GB RAM dan 2 CPU per layanan) dan untuk laporan round-trip Delta yang dijalankan ulang.
+# Stack dinyalakan dari docker-compose.yml yang baru. BAGIAN 1 menunjukkan batas terpasang pada keempat container (4.294.967.296 byte dan 2 CPU).
+# BAGIAN 2 memuat data dari nol ke tiga storage. Isi HDFS hilang sebelumnya karena Docker Desktop restart, jadi data dimuat ulang.
+# BAGIAN 3 menjalankan ulang ekspor Delta dan round-trip pada kode terbaru. Ini menimpa exports/delta dan docs/bukti/roundtrip_delta.md. Penimpaan exports/delta atas persetujuan pemilik lingkungan.
+# BAGIAN 4 menjalankan tiga perintah round-trip dari README langkah 5 yang baru (dengan --laporan). Berkas docs/bukti/roundtrip_parquet.md dan roundtrip_redis.md tidak berubah.
+# BAGIAN 5 menjalankan ulang seluruh alur lewat benchmark/periksa_penutupan.py --jalankan-ulang di bawah batas, dan mencatat pemakaian memori sesudahnya.
+# BAGIAN 6 menjalankan uji unit.
+# Pemakaian memori di BAGIAN 5 diambil sesudah job selesai, jadi bukan puncak pemakaian. Angka itu hanya menunjukkan batas 4 GiB terpasang, bukan ukuran kinerja.
+# Pesan Ivy, peringatan NativeCodeLoader, dan pesan level log dipangkas.
+
+##### BAGIAN 1. Menyalakan layanan dengan batas baru
+$ docker compose up -d --build
+ Container glc-uts-namenode-1  Recreate
+ Container glc-uts-redis-1  Recreate
+ Container glc-uts-namenode-1  Recreated
+ Container glc-uts-datanode-1  Recreate
+ Container glc-uts-redis-1  Recreated
+ Container glc-uts-datanode-1  Recreated
+ Container glc-uts-spark-1  Recreate
+ Container glc-uts-spark-1  Recreated
+ Container glc-uts-namenode-1  Starting
+ Container glc-uts-redis-1  Starting
+ Container glc-uts-redis-1  Started
+ Container glc-uts-namenode-1  Started
+ Container glc-uts-datanode-1  Starting
+ Container glc-uts-datanode-1  Started
+ Container glc-uts-redis-1  Waiting
+ Container glc-uts-redis-1  Healthy
+ Container glc-uts-spark-1  Starting
+ Container glc-uts-spark-1  Started
+kode keluar: 0
+
+$ docker inspect (batas yang terpasang pada container)
+/glc-uts-namenode-1 mem=4294967296 byte, nanocpus=2000000000
+/glc-uts-datanode-1 mem=4294967296 byte, nanocpus=2000000000
+/glc-uts-redis-1 mem=4294967296 byte, nanocpus=2000000000
+/glc-uts-spark-1 mem=4294967296 byte, nanocpus=2000000000
+
+##### BAGIAN 2. Muat data
+$ python scripts/salin_ke_hdfs.py
+1. Membuat direktori /glc/raw di HDFS...
+2. Menyalin /input/raw/Global_Landslide_Catalog_Export_rows.csv ke /glc/raw/Global_Landslide_Catalog_Export_rows.csv...
+3. Memeriksa keberadaan berkas di HDFS...
+-rw-r--r--   1 hadoop supergroup    8479717 2026-11-01 14:24 /glc/raw/Global_Landslide_Catalog_Export_rows.csv
+4. Menghitung checksum SHA-256 dari HDFS...
+SHA-256 HDFS : 2c4898899dd4f373c4320e121c5b655ebb5394d431fa42e57ec4828d07d48b04
+SHA-256 Acuan: 2c4898899dd4f373c4320e121c5b655ebb5394d431fa42e57ec4828d07d48b04
+Verifikasi berhasil: Berkas di HDFS identik dengan CSV sumber.
+kode keluar: 0
+
+$ docker compose exec -T spark python delta/muat_raw.py
+Membaca  : hdfs://namenode:8020/glc/raw/Global_Landslide_Catalog_Export_rows.csv
+Menulis  : hdfs://namenode:8020/glc/delta/glc (partisi tahun, satu commit)
+Hasil uji cepat:
+[ LULUS ] Jumlah record 11.033 (terbaca 11033)
+[ LULUS ] 31 kolom asli sama urutannya, ditambah `tahun` (32 kolom total)
+[ LULUS ] 21 nilai tahun (jumlah partisi) (terbaca 21)
+[ LULUS ] Nilai kosong per kolom sama dengan acuan (31 kolom) (semua cocok)
+[ LULUS ] 7 record multiline utuh (terbaca ['955', '4713', '7148', '10276', '10568', '10799', '10979'])
+[ LULUS ] Riwayat tepat satu commit WRITE (v0) ([(0, 'WRITE')])
+HASIL: LULUS
+Langkah berikut: python delta/baca_keluar.py, lalu benchmark/cek_roundtrip.py pada exports/delta.
+kode keluar: 0
+
+$ docker compose exec -T spark python parquet/muat_raw.py
+[*] Sumber CSV : hdfs://namenode:8020/glc/raw/Global_Landslide_Catalog_Export_rows.csv
+[*] Tujuan     : hdfs://namenode:8020/glc/parquet/glc_raw
+[*] Menulis Parquet (Snappy, partisi tahun) ...
+[*] Verifikasi baca balik
+======================================================================
+[ LULUS ] Jumlah baris: diharapkan 11033, didapat 11033
+[ LULUS ] Kolom: 32 kolom (31 asli + tahun)
+[ LULUS ] event_id unik: diharapkan 11033, didapat 11033
+[ LULUS ] Jumlah partisi tahun: diharapkan 21, didapat 21
+[ LULUS ] Tahun tidak_diketahui: diharapkan 0, didapat 0
+[ LULUS ] Record multiline: diharapkan 7, didapat 7
+[ LULUS ] fatality_count terisi: diharapkan 9648, didapat 9648
+======================================================================
+KESIMPULAN muat Parquet: LULUS
+kode keluar: 0
+
+$ docker compose exec -T spark python redis/loader.py
+[*] Sumber : Delta versionAsOf 0 di hdfs://namenode:8020/glc/delta/glc
+[*] Tujuan : redis:6379
+[*] Dibaca dari Delta versionAsOf 0: 11033 baris
+[*] UNLINK kunci lama (glc:v0:* dan glc:current): 11035
+[*] Ditulis: 11033 HASH dan 9648 anggota sorted set
+[*] Verifikasi baca balik
+======================================================================
+[ LULUS ] Jumlah baris sumber: diharapkan 11033, didapat 11033
+[ LULUS ] Jumlah HASH: diharapkan 11033, didapat 11033
+[ LULUS ] Anggota sorted set: diharapkan 9648, didapat 9648
+[ LULUS ] Kunci berawalan glc:v0: hanya HASH dan sorted set: diharapkan 11034, didapat 11034
+[ LULUS ] Isi setiap HASH sama dengan sumber (31 kolom, kosong tidak disimpan): semua cocok
+[ LULUS ] Anggota dan skor sorted set sama dengan sumber: 9648 anggota, 9648 dari sumber
+[ LULUS ] glc:current bernilai 0: diharapkan 0, didapat '0'
+======================================================================
+KESIMPULAN muat Redis: LULUS
+kode keluar: 0
+
+##### BAGIAN 3. Laporan Delta dijalankan ulang pada kode terbaru (menimpa exports/delta dan docs/bukti/roundtrip_delta.md)
+$ docker compose exec -T spark python delta/baca_keluar.py
+DESCRIBE HISTORY hdfs://namenode:8020/glc/delta/glc
++-------+-----------------------+---------+-------------------------------------------------------------------+
+|version|timestamp              |operation|operationMetrics                                                   |
++-------+-----------------------+---------+-------------------------------------------------------------------+
+|0      |2026-11-01 14:25:14.528|WRITE    |{numFiles -> 21, numOutputRows -> 11033, numOutputBytes -> 4327853}|
++-------+-----------------------+---------+-------------------------------------------------------------------+
+versionAsOf 0: 11033 baris (diharapkan 11033)
+Mengekspor ke file:///app/exports/delta
+Ekspor selesai: /app/exports/delta/part-00000-44f57323-5c8f-4d4f-af9c-e685f3fbfde0-c000.csv (8479717 byte)
+Langkah berikut, pembuktian round-trip:
+  python benchmark/cek_roundtrip.py --sumber data/raw/Global_Landslide_Catalog_Export_rows.csv --ekspor exports/delta --nama delta
+kode keluar: 0
+
+$ docker compose exec -T spark python benchmark/cek_roundtrip.py --sumber data/raw/Global_Landslide_Catalog_Export_rows.csv --ekspor exports/delta --nama delta
+[*] Round-trip delta
+    Sumber : data/raw/Global_Landslide_Catalog_Export_rows.csv
+    Ekspor : exports/delta
+======================================================================
+[ LULUS ] 0. Struktur berkas dan header 31 kolom asli
+           Header tepat 31 kolom asli, setiap part sama, tidak ada baris kosong atau kolom salah
+[ LULUS ] 1. Jumlah record sumber sama dengan angka acuan
+           Diharapkan 11033, didapat 11033
+[ LULUS ] 2. Jumlah record ekspor sama dengan sumber
+           Sumber 11033, ekspor 11033
+[ LULUS ] 3. Himpunan event_id sama
+           Himpunan identik
+[ LULUS ] 4. Tidak ada event_id ganda
+           Tidak ada event_id ganda di kedua sisi
+[ LULUS ] 5. SHA-256 per record sama
+           Semua hash identik
+[ LULUS ] 6. Record dengan baris baru di dalam sel sama
+           Sumber 7 record (diharapkan 7), ekspor 7, himpunan sama, hash cocok
+[ LULUS ] 7. Jumlah nilai kosong per kolom sama
+           Jumlah nilai kosong per kolom identik
+======================================================================
+KESIMPULAN delta: LULUS
+[*] Laporan: /app/docs/bukti/roundtrip_delta.md
+kode keluar: 0
+
+$ docker compose exec -T spark python scripts/hash_acuan.py periksa --ekspor exports/delta
+1. Memuat hash acuan dari: /app/data/acuan/hash_baris_s1.csv
+2. Membaca data ekspor dari: exports/delta
+Jumlah baris: Ekspor=11,033 vs Acuan=11,033
+Hasil Pemeriksaan Hash:
+ - Cocok sempurna : 11,033 record
+ - Hash berbeda   : 0 record
+ - Record hilang   : 0 record
+ - Record ekstra   : 0 record
+ - event_id ganda  : 0 baris
+ - Masalah struktur: 0
+ - Multiline ID   955: Newline=True | Hash=OK
+ - Multiline ID  4713: Newline=True | Hash=OK
+ - Multiline ID  7148: Newline=True | Hash=OK
+ - Multiline ID 10276: Newline=True | Hash=OK
+ - Multiline ID 10568: Newline=True | Hash=OK
+ - Multiline ID 10799: Newline=True | Hash=OK
+ - Multiline ID 10979: Newline=True | Hash=OK
+Verifikasi Record Multiline: 7/7 record sempurna.
+Kesimpulan: LULUS (Semua baris dan record multiline identik).
+kode keluar: 0
+
+##### BAGIAN 4. Perintah README langkah 5 yang baru tidak mengubah docs/bukti
+$ docker compose exec -T spark python benchmark/cek_roundtrip.py --sumber data/raw/Global_Landslide_Catalog_Export_rows.csv --ekspor exports/delta --nama delta --laporan exports/laporan_delta.md
+[*] Round-trip delta
+    Sumber : data/raw/Global_Landslide_Catalog_Export_rows.csv
+    Ekspor : exports/delta
+======================================================================
+[ LULUS ] 0. Struktur berkas dan header 31 kolom asli
+           Header tepat 31 kolom asli, setiap part sama, tidak ada baris kosong atau kolom salah
+[ LULUS ] 1. Jumlah record sumber sama dengan angka acuan
+           Diharapkan 11033, didapat 11033
+[ LULUS ] 2. Jumlah record ekspor sama dengan sumber
+           Sumber 11033, ekspor 11033
+[ LULUS ] 3. Himpunan event_id sama
+           Himpunan identik
+[ LULUS ] 4. Tidak ada event_id ganda
+           Tidak ada event_id ganda di kedua sisi
+[ LULUS ] 5. SHA-256 per record sama
+           Semua hash identik
+[ LULUS ] 6. Record dengan baris baru di dalam sel sama
+           Sumber 7 record (diharapkan 7), ekspor 7, himpunan sama, hash cocok
+[ LULUS ] 7. Jumlah nilai kosong per kolom sama
+           Jumlah nilai kosong per kolom identik
+======================================================================
+KESIMPULAN delta: LULUS
+[*] Laporan: /app/exports/laporan_delta.md
+kode keluar: 0
+
+$ docker compose exec -T spark python benchmark/cek_roundtrip.py --sumber data/raw/Global_Landslide_Catalog_Export_rows.csv --ekspor exports/parquet --nama parquet --laporan exports/laporan_parquet.md
+[*] Round-trip parquet
+    Sumber : data/raw/Global_Landslide_Catalog_Export_rows.csv
+    Ekspor : exports/parquet
+======================================================================
+[ LULUS ] 0. Struktur berkas dan header 31 kolom asli
+           Header tepat 31 kolom asli, setiap part sama, tidak ada baris kosong atau kolom salah
+[ LULUS ] 1. Jumlah record sumber sama dengan angka acuan
+           Diharapkan 11033, didapat 11033
+[ LULUS ] 2. Jumlah record ekspor sama dengan sumber
+           Sumber 11033, ekspor 11033
+[ LULUS ] 3. Himpunan event_id sama
+           Himpunan identik
+[ LULUS ] 4. Tidak ada event_id ganda
+           Tidak ada event_id ganda di kedua sisi
+[ LULUS ] 5. SHA-256 per record sama
+           Semua hash identik
+[ LULUS ] 6. Record dengan baris baru di dalam sel sama
+           Sumber 7 record (diharapkan 7), ekspor 7, himpunan sama, hash cocok
+[ LULUS ] 7. Jumlah nilai kosong per kolom sama
+           Jumlah nilai kosong per kolom identik
+======================================================================
+KESIMPULAN parquet: LULUS
+[*] Laporan: /app/exports/laporan_parquet.md
+kode keluar: 0
+
+$ docker compose exec -T spark python benchmark/cek_roundtrip.py --sumber data/raw/Global_Landslide_Catalog_Export_rows.csv --ekspor exports/redis/glc_redis.csv --nama redis --laporan exports/laporan_redis.md
+[*] Round-trip redis
+    Sumber : data/raw/Global_Landslide_Catalog_Export_rows.csv
+    Ekspor : exports/redis/glc_redis.csv
+======================================================================
+[ LULUS ] 0. Struktur berkas dan header 31 kolom asli
+           Header tepat 31 kolom asli, setiap part sama, tidak ada baris kosong atau kolom salah
+[ LULUS ] 1. Jumlah record sumber sama dengan angka acuan
+           Diharapkan 11033, didapat 11033
+[ LULUS ] 2. Jumlah record ekspor sama dengan sumber
+           Sumber 11033, ekspor 11033
+[ LULUS ] 3. Himpunan event_id sama
+           Himpunan identik
+[ LULUS ] 4. Tidak ada event_id ganda
+           Tidak ada event_id ganda di kedua sisi
+[ LULUS ] 5. SHA-256 per record sama
+           Semua hash identik
+[ LULUS ] 6. Record dengan baris baru di dalam sel sama
+           Sumber 7 record (diharapkan 7), ekspor 7, himpunan sama, hash cocok
+[ LULUS ] 7. Jumlah nilai kosong per kolom sama
+           Jumlah nilai kosong per kolom identik
+======================================================================
+KESIMPULAN redis: LULUS
+[*] Laporan: /app/exports/laporan_redis.md
+kode keluar: 0
+
+roundtrip_parquet.md tidak berubah: ya
+roundtrip_redis.md tidak berubah: ya
+berkas laporan di exports/: 3
+
+##### BAGIAN 5. Seluruh alur dijalankan ulang di bawah batas (periksa_penutupan --jalankan-ulang)
+$ python benchmark/periksa_penutupan.py --jalankan-ulang
+======================================================================
+[ LULUS ] results/ bersih dari angka kinerja resmi
+           hanya berisi .gitkeep atau README.md
+[ LULUS ] Laporan round-trip delta
+           kesimpulan LULUS, pemeriksaan 0 sampai 7 semuanya LULUS
+[ LULUS ] Laporan round-trip parquet
+           kesimpulan LULUS, pemeriksaan 0 sampai 7 semuanya LULUS
+[ LULUS ] Laporan round-trip redis
+           kesimpulan LULUS, pemeriksaan 0 sampai 7 semuanya LULUS
+[ LULUS ] Log uji asap
+           kesimpulan LULUS, tanpa baris GAGAL, memuat lookup dan top 10
+[ LULUS ] Opsi baca Delta dan Parquet sama
+           delta/muat_raw.py dan parquet/muat_raw.py membaca lewat baca_csv_mentah, multiLine true
+----------------------------------------------------------------------
+[ LULUS ] Kesegaran laporan round-trip delta
+           tidak ada kode penentu yang lebih baru dari 2026-11-01 14:26 UTC
+[ LULUS ] Kesegaran laporan round-trip parquet
+           tidak ada kode penentu yang lebih baru dari 2026-11-01 11:27 UTC
+[ LULUS ] Kesegaran laporan round-trip redis
+           tidak ada kode penentu yang lebih baru dari 2026-11-01 03:53 UTC
+[ LULUS ] Kesegaran log uji asap
+           tidak ada kode penentu yang lebih baru dari 2026-11-01 13:33 UTC
+----------------------------------------------------------------------
+Menjalankan ulang storage (bisa beberapa menit)
+[ LULUS ] Round-trip delta dijalankan ulang
+           kesimpulan LULUS, pemeriksaan 0 sampai 7 semuanya LULUS
+[ LULUS ] Hash acuan delta dijalankan ulang
+           lulus (kode keluar 0)
+[ LULUS ] Round-trip parquet dijalankan ulang
+           kesimpulan LULUS, pemeriksaan 0 sampai 7 semuanya LULUS
+[ LULUS ] Hash acuan parquet dijalankan ulang
+           lulus (kode keluar 0)
+[ LULUS ] Round-trip redis dijalankan ulang
+           kesimpulan LULUS, pemeriksaan 0 sampai 7 semuanya LULUS
+[ LULUS ] Hash acuan redis dijalankan ulang
+           lulus (kode keluar 0)
+[ LULUS ] Uji asap dijalankan ulang
+           lulus (kode keluar 0)
+======================================================================
+KESIMPULAN penutupan UTS (bagian Performance Analyst): LULUS
+kode keluar: 0
+
+$ docker stats --no-stream
+glc-uts-spark-1 134.2MiB / 4GiB 0.00%
+glc-uts-datanode-1 405.7MiB / 4GiB 0.23%
+glc-uts-namenode-1 338.8MiB / 4GiB 0.25%
+glc-uts-redis-1 32.82MiB / 4GiB 0.23%
+
+##### BAGIAN 6. Uji unit
+$ python -m unittest discover -s tests
+----------------------------------------------------------------------
+Ran 123 tests in 21.053s
+
+OK

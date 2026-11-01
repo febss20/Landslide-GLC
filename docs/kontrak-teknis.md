@@ -29,6 +29,7 @@ Konfigurasi ditulis dan dipegang Project Lead (`docker-compose.yml`, `docker/`).
 | `redis` | Storage Engineer A | Redis 7, `--appendonly yes`, `--appendfsync everysec` |
 
 Satu perintah `docker compose up -d --build` menyalakan semuanya. Versi image mengikuti `docs/versi.md`.
+Setiap layanan dibatasi 4 GB RAM dan 2 CPU, sama untuk semua (D24).
 Pemakai utama menguji layanannya di hari 1 dan melapor kalau konfigurasi perlu diubah.
 
 ## 3. Aturan baca CSV (`common/baca_csv.py`, Data Collection Engineer)
@@ -83,6 +84,7 @@ Kolom `tahun`:
   Jumlah anggota yang diharapkan 9.648 (11.033 - 1.385).
 - Muat ulang aman: hapus semua kunci berawalan `glc:v0:` dan juga `glc:current` dengan `UNLINK`, tulis ulang, lalu tulis `glc:current` paling akhir (D22).
 - Untuk UTS semua 31 kolom masuk HASH agar ekspor bisa dibandingkan baris demi baris. Pemetaan ringkas ditentukan ulang di UAS (lihat D5).
+- Nama kunci di bagian 1 berlaku di UTS. Tabel 9 di Rancangan (`glc:v{n}:ev:`, `top:fatal`, kunci per negara) berlaku di UAS (lihat D23).
 
 ## 6. Skenario S2 (ditunda ke UAS)
 

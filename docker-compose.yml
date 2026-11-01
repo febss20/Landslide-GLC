@@ -2,8 +2,14 @@
 # Dipegang Project Lead. Perubahan lewat pull request. Versi mengikuti docs/versi.md.
 name: glc-uts
 
+# Batas sumber daya yang sama untuk semua layanan (D24). Ubah lewat BATAS_RAM dan BATAS_CPU di lingkungan atau berkas .env.
+x-batas: &batas
+  mem_limit: ${BATAS_RAM:-4g}
+  cpus: ${BATAS_CPU:-2}
+
 services:
   namenode:
+    <<: *batas
     image: apache/hadoop:3.3.6
     hostname: namenode
     command: ["hdfs", "namenode"]
@@ -22,6 +28,7 @@ services:
       start_period: 40s
 
   datanode:
+    <<: *batas
     image: apache/hadoop:3.3.6
     hostname: datanode
     command: ["hdfs", "datanode"]
@@ -31,6 +38,7 @@ services:
         condition: service_started
 
   redis:
+    <<: *batas
     image: redis:7
     command: ["redis-server", "--appendonly", "yes", "--appendfsync", "everysec"]
     ports:
@@ -44,6 +52,7 @@ services:
       retries: 10
 
   spark:
+    <<: *batas
     build:
       context: .
       dockerfile: docker/spark/Dockerfile

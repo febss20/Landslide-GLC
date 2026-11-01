@@ -20,6 +20,12 @@ Konfigurasi lingkungan UTS. Dipegang Project Lead. Berkas utamanya `docker-compo
 Spark berjalan mode lokal (`local[*]`) di dalam container `spark`, bukan sebagai cluster. HDFS tidak memakai volume,
 jadi data HDFS hilang kalau container dihapus (`docker compose down`) dan juga kalau dinyalakan ulang dengan `docker compose stop` lalu `start`. NameNode memformat ulang direktorinya setiap kali dinyalakan (log: `-format -force`). DataNode lama lalu keluar dengan `Incompatible clusterIDs` dan statusnya `Exited (0)`. Muat ulang dari CSV memakai skrip hari 2. Yang diuji Project Lead pada 1 November 2026 (Windows 11, Docker Desktop) adalah `stop` lalu `start`. Memulai ulang Docker Desktop atau komputer menyalakan container dengan cara yang sama, tetapi belum diuji langsung.
 
+## Batas sumber daya
+
+Setiap layanan (`namenode`, `datanode`, `redis`, `spark`) dibatasi 4 GB RAM dan 2 CPU dengan `mem_limit` dan `cpus`, nilainya sama supaya tidak ada storage yang diuntungkan (D24).
+Ubah lewat variabel lingkungan atau berkas `.env` di akar repositori, misalnya `BATAS_RAM=6g` dan `BATAS_CPU=3`. Nilai harus sama untuk semua layanan, jadi jangan menimpa satu layanan saja.
+Batas ini tidak mengubah hasil UTS. Spesifikasi mesin dan nilai batas untuk pengujian resmi dicatat di UAS.
+
 ## Perintah dasar (jalankan dari akar repositori)
 
 ```
@@ -63,7 +69,7 @@ Hasil ekspor muncul di folder `exports/` di komputer karena repo terpasang ke `/
 | `spark` gagal menulis ke HDFS dengan kesalahan izin | Pengaturan izin tidak terbaca | Pastikan `hadoop.env` terpakai dan `dfs.permissions.enabled=false` |
 | Pembacaan HDFS dari Spark gagal dengan nama host DataNode | Host `datanode` tidak terselesaikan | Pastikan semua layanan di jaringan compose yang sama |
 | Unduhan jar Delta gagal saat Spark pertama kali jalan | Tidak ada internet atau proxy | Jalankan lagi dengan internet. Jar tersimpan di volume `ivy_cache` |
-| Job Spark mati karena kehabisan memori | Memori Docker terlalu kecil | Naikkan memori Docker Desktop ke 6 GB atau lebih, turunkan `SPARK_DRIVER_MEMORY` dan `SHUFFLE_PARTITIONS` di compose |
+| Container berhenti dengan kode keluar 137 atau job Spark mati karena kehabisan memori | Melewati `mem_limit` (4 GB bawaan), atau memori Docker terlalu kecil | Naikkan memori Docker Desktop ke 6 GB atau lebih, turunkan `SPARK_DRIVER_MEMORY` dan `SHUFFLE_PARTITIONS` di compose |
 | Berkas `.sh` gagal jalan di Linux | Akhir baris CRLF dari Windows | `.gitattributes` memaksa LF. Clone ulang setelah berkas itu ada |
 
 Status verifikasi konfigurasi ini dicatat di `docs/versi.md`. Semua komponen di tabel itu sudah terverifikasi pada 29 dan 30 Oktober 2026.

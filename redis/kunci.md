@@ -1,7 +1,8 @@
 # Kunci Redis (UTS)
 
 Redis di UTS adalah lapisan sajian di memori. Isinya turunan Delta versionAsOf 0 dan dibaca balik seluruhnya.
-Pemetaan mengikuti `docs/kontrak-teknis.md` bagian 5 dan keputusan D4 sampai D7 dan D22. Nama kunci berasal dari `common/config.py`.
+Pemetaan mengikuti `docs/kontrak-teknis.md` bagian 5 dan keputusan D4 sampai D7, D22, dan D23. Nama kunci berasal dari `common/config.py`.
+Nama kunci di sini berlaku di UTS dan berbeda dari Tabel 9 di Rancangan, yang berlaku di UAS (D23).
 
 Status dokumen: final untuk UTS (1 November 2026). Ditulis Project Lead karena Storage Engineer A belum melapor (D20). Pemilik perlu meninjau.
 

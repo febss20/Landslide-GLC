@@ -2,7 +2,7 @@
 
 Baseline HDFS + Parquet: dasar pembanding untuk Delta Lake di UAS. Di UTS folder ini hanya membuktikan satu hal: CSV mentah GLC bisa masuk ke Parquet di HDFS lalu keluar lagi dengan isi sel yang sama persis.
 
-Status dokumen: hari 5 (final UTS). Pemilik: Performance Analyst (keputusan D8). Tab Pembagian Peran di GDocs masih menaruh Parquet di Storage Engineer B dan belum diselaraskan.
+Status dokumen: hari 5 (final UTS). Pemilik: Performance Analyst (keputusan D8). Tab Pembagian Peran dan tab Rencana UTS Baru di GDocs sama-sama menaruh Parquet di Performance Analyst.
 
 ## Yang harus kamu tulis
 
