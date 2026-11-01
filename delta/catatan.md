@@ -12,7 +12,7 @@ Tidak ada cleaning, tidak ada revisi R1 sampai R5, dan tidak ada angka kinerja r
 
 | Berkas | Fungsi | Ditulis oleh |
 |---|---|---|
-| `common/spark.py` | `buat_spark()` (SparkSession dengan Delta), `jalur_ada()`, `hapus_jalur()` | Project Lead (D20), ditinjau Storage B |
+| `common/spark.py` | `buat_spark()` (SparkSession dengan Delta), `jalur_ada()`, `hapus_jalur()` | Project Lead (D20), dijalankan ulang Storage B |
 | `delta/uji_lingkungan.py` | Uji tulis dan baca tabel Delta kecil di HDFS | Project Lead (D20), dijalankan ulang Storage B |
 | `delta/muat_raw.py` | CSV di HDFS menjadi tabel Delta v0 | Storage B |
 | `delta/baca_keluar.py` | Baca `versionAsOf 0`, tampilkan riwayat, ekspor CSV | Storage B |
@@ -38,7 +38,7 @@ docker compose exec -T spark python benchmark/cek_roundtrip.py --sumber data/raw
 ```
 
 Hal yang perlu diketahui:
-- HDFS tidak memakai volume (D15). Setelah container dibuat ulang, jalankan `scripts/salin_ke_hdfs.py` lagi. Tabel Delta juga hilang dan harus dimuat ulang. Pakai `docker compose stop` dan `start`, bukan `down`.
+- HDFS tidak memakai volume (D15). Isi HDFS juga hilang setelah `docker compose stop` lalu `start` (diuji Project Lead, kemungkinan sama setelah Docker atau komputer dimulai ulang), karena NameNode memformat ulang direktorinya setiap dinyalakan dan DataNode lama keluar dengan `Incompatible clusterIDs`. Pemulihannya: `docker compose down`, `docker compose up -d`, jalankan `scripts/salin_ke_hdfs.py` lagi, lalu muat ulang tabel Delta (lihat `docker/README.md`).
 - Tabel Delta ada di HDFS masing-masing laptop dan tidak ikut ter-push ke Git.
 - Run pertama mengunduh jar Delta dari Maven dan butuh internet. Jar tersimpan di volume `ivy_cache`, jadi run berikutnya cepat.
 - Kalau tabel sudah ada, `muat_raw.py` berhenti dengan pesan dan kode keluar 2. Pakai `--muat-ulang` untuk memuat dari awal.

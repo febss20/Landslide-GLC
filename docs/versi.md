@@ -14,7 +14,7 @@ Dikunci Project Lead pada hari 1. Versi hanya boleh berubah lewat pull request d
 
 Catatan: percobaan `docker compose up -d` pada 29 Oktober 2026 pertama gagal karena Docker Desktop belum berjalan. Setelah Docker menyala, keempat layanan naik tanpa perubahan konfigurasi.
 
-Catatan hari 1 untuk Storage Engineer B: uji lingkungan Delta (`delta/uji_lingkungan.py`) dan `common/spark.py` ditulis dan dijalankan Project Lead pada 30 Oktober 2026 karena Storage Engineer B belum melapor. Storage Engineer B tetap pemilik berkas dan perlu menjalankan ulang serta meninjaunya. `common/spark.py` mengatur `spark.hadoop.dfs.replication=1` karena klien Spark di container tidak membaca `hdfs-site` milik NameNode dan meminta replikasi 3, padahal kontrak menyebut replikasi 1 dengan satu DataNode. Storage Engineer B sudah menjalankan ulang dan meninjau kedua berkas pada 30 Oktober 2026.
+Catatan hari 1 untuk Storage Engineer B: uji lingkungan Delta (`delta/uji_lingkungan.py`) dan `common/spark.py` ditulis dan dijalankan Project Lead pada 30 Oktober 2026 karena Storage Engineer B belum melapor. Storage Engineer B tetap pemilik berkas dan perlu menjalankan ulang serta meninjaunya. `common/spark.py` mengatur `spark.hadoop.dfs.replication=1` karena klien Spark di container tidak membaca `hdfs-site` milik NameNode dan meminta replikasi 3, padahal kontrak menyebut replikasi 1 dengan satu DataNode. Storage Engineer B sudah menjalankan ulang uji lingkungan Delta pada 30 Oktober 2026 (`docs/bukti/uji_delta_lingkungan_b.log`). Tinjauan tertulis atas kodenya belum ada.
 
 Hasil `docker compose up -d` pertama (28 Oktober 2026): keempat layanan menyala, `redis` dan `namenode` berstatus healthy,
 dan `hadoop.env` terbukti terbaca karena DataNode berhasil mendaftar ke NameNode.

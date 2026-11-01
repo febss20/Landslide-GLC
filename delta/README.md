@@ -10,7 +10,7 @@ Tabel Delta v0 di HDFS: data mentah masuk dalam satu commit, lalu dibaca balik d
 | 2 | `delta/muat_raw.py` | CSV di HDFS jadi tabel Delta di `DELTA_V0`, partisi `tahun`, 11.033 baris, **tepat satu commit**. Pakai `common/baca_csv.py` |
 | 3 | `delta/baca_keluar.py` | Baca `versionAsOf 0`, tampilkan `DESCRIBE HISTORY`, ekspor 31 kolom asli ke `exports/delta` |
 | 4 | Perbaikan selisih | Perbaiki hanya jalur kodenya, jangan mengubah data |
-| 5 | Catatan Delta final | Cara muat Delta v0 dan hasil verifikasinya, ditulis di folder ini |
+| 5 | Catatan Delta final | Cara muat Delta v0 dan hasil verifikasinya, ditulis di folder ini (`delta/catatan.md`) |
 
 Ketentuan lengkap ada di `docs/kontrak-teknis.md` bagian 1 sampai 4.
 
