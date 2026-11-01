@@ -4,21 +4,17 @@ Baseline HDFS + Parquet: dasar pembanding untuk Delta Lake di UAS. Di UTS folder
 
 Status dokumen: hari 5 (final UTS). Pemilik: Performance Analyst (keputusan D8). Tab Pembagian Peran di GDocs masih menaruh Parquet di Storage Engineer B dan belum diselaraskan.
 
----
-
-## Yang Harus Kamu Tulis (Riwayat Tugas Harian)
+## Yang harus kamu tulis
 
 | Hari | Berkas | Kontrak |
 |---|---|---|
-| **2** | `parquet/muat_raw.py` | CSV di HDFS jadi Parquet di `PARQUET_RAW`, kompresi Snappy, partisi `tahun`, 11.033 baris. Opsi baca **identik** dengan Delta karena memakai `common/baca_csv.py`. Ada opsi muat ulang (`--muat-ulang`). |
-| **3** | `parquet/baca_keluar.py` | Baca Parquet dan ekspor 31 kolom asli ke `exports/parquet`. |
-| **5** | `parquet/README.md` | Dokumentasi baseline (alasan memilih Snappy dan partisi tahun, serta cara muat ulang) ditulis di folder ini pada hari 5. |
+| 2 | `parquet/muat_raw.py` | CSV di HDFS jadi Parquet di `PARQUET_RAW`, kompresi Snappy, partisi `tahun`, 11.033 baris. Opsi baca identik dengan Delta karena memakai `common/baca_csv.py`. Ada opsi muat ulang (`--muat-ulang`). |
+| 3 | `parquet/baca_keluar.py` | Baca Parquet dan ekspor 31 kolom asli ke `exports/parquet`. |
+| 5 | `parquet/README.md` | Dokumentasi baseline (alasan memilih Snappy dan partisi tahun, serta cara muat ulang) ditulis di folder ini pada hari 5. |
 
- Pembanding dan uji asap ada di `benchmark/README.md`.
+Pembanding dan uji asap ada di `benchmark/README.md`.
 
----
-
-## Ringkasan Berkas
+## Ringkasan berkas
 
 | Berkas | Fungsi | Masukan | Keluaran |
 |---|---|---|---|
@@ -27,41 +23,38 @@ Status dokumen: hari 5 (final UTS). Pemilik: Performance Analyst (keputusan D8).
 
 Semua jalur berasal dari `common/config.py`. Semua pembacaan CSV lewat `common/baca_csv.py` (`baca_csv_mentah`, `tambah_tahun`, `tulis_csv_ekspor`). SparkSession dibuat oleh `common/spark.py` dengan `delta=False`.
 
-| Nama Konfigurasi | Nilai Jalur / Path |
+| Nama konfigurasi | Nilai |
 |---|---|
 | `RAW_CSV` | `hdfs://namenode:8020/glc/raw/Global_Landslide_Catalog_Export_rows.csv` |
 | `PARQUET_RAW` | `hdfs://namenode:8020/glc/parquet/glc_raw` |
 | `EXPORT_PARQUET` | `/app/exports/parquet` di container, `./exports/parquet` di komputer |
 
----
+## Keputusan desain
 
-## Keputusan Desain & Arsitektur
-
-| Keputusan | Alasan / Keterangan |
+| Keputusan | Alasan |
 |---|---|
-| **Konsistensi Opsi Baca** | Parquet dan Delta harus dimuat dari opsi baca yang sama (`common/baca_csv.py`: `multiLine`, `quote` dan `escape` `"`, UTF-8, `FAILFAST`, tanpa trim). Kalau opsi baca berbeda, perbandingan Delta dan Parquet di UAS menjadi tidak adil. Tanpa `multiLine`, 7 record bernilai baris baru terpecah. |
-| **Tipe Data String/Teks** | Semua 31 kolom bertipe teks. Konversi tipe termasuk cleaning dan bisa mengubah nilai (D2). |
-| **Kompresi Snappy** | Kompresi Snappy ditetapkan eksplisit lewat `option("compression", "snappy")`. Rancangan menetapkan Parquet Snappy sebagai baseline. Snappy juga kompresi bawaan Spark untuk Parquet. Bahwa berkas tabel Delta juga `.snappy.parquet` dibuktikan ulang di UAS saat ukuran disk dibandingkan. |
-| **Partisi Tahun** | Partisi `tahun` (21 folder `tahun=YYYY`). Sama dengan partisi tabel Delta, supaya selisih hasil di UAS berasal dari transaction log, bukan dari tata letak berkas. Kolom `tahun` hanya untuk partisi dan tidak diekspor (D3). |
-| **Proteksi Penulisan** | Menggunakan `mode("errorifexists")`. Tidak mungkin menimpa tujuan tanpa sengaja. Muat ulang harus eksplisit menggunakan parameter. |
-| **Penanganan Kosong (NULL)** | Nilai kosong menjadi NULL di Parquet dan kembali menjadi string kosong saat ekspor (D4). Perbandingan memakai nilai sel. |
+| Konsistensi opsi baca | Parquet dan Delta harus dimuat dari opsi baca yang sama (`common/baca_csv.py`: `multiLine`, `quote` dan `escape` `"`, UTF-8, `FAILFAST`, tanpa trim). Kalau opsi baca berbeda, perbandingan Delta dan Parquet di UAS menjadi tidak adil. Tanpa `multiLine`, record bernilai baris baru terpecah. Diuji: Spark membaca 11.041 baris (bukan 11.033) dan 8 baris punya `event_id` rusak, tanpa galat walau mode `FAILFAST` (`docs/bukti/uji_tanpa_multiline.log`). Jadi `FAILFAST` tidak melindungi dari kesalahan ini. |
+| Tipe data teks | Semua 31 kolom bertipe teks. Konversi tipe termasuk cleaning dan bisa mengubah nilai (D2). |
+| Kompresi Snappy | Kompresi Snappy ditetapkan eksplisit lewat `option("compression", "snappy")`. Snappy dipilih sebagai baseline (rujukan: tab Rancangan di GDocs, tidak bisa diperiksa dari repositori). Snappy juga kompresi bawaan Spark untuk Parquet. Bahwa berkas tabel Delta juga `.snappy.parquet` dibuktikan ulang di UAS saat ukuran disk dibandingkan. |
+| Partisi tahun | Partisi `tahun` (21 folder `tahun=YYYY`). Sama dengan partisi tabel Delta, supaya selisih hasil di UAS berasal dari transaction log, bukan dari tata letak berkas. Kolom `tahun` hanya untuk partisi dan tidak diekspor (D3). |
+| Proteksi penulisan | Menggunakan `mode("errorifexists")`. Tidak mungkin menimpa tujuan tanpa sengaja. Muat ulang harus eksplisit menggunakan parameter. |
+| Penanganan nilai kosong | Nilai kosong menjadi NULL di Parquet dan kembali menjadi string kosong saat ekspor (D4). Perbandingan memakai nilai sel. |
 
----
-
-## Cara Menjalankan (Prosedur Eksekusi CLI)
+## Cara menjalankan
 
 Dari akar repositori. Di PowerShell, tulis setiap perintah dalam satu baris.
 
-> **Prasyarat:** Layanan menyala dan CSV sudah ada di HDFS (`python scripts/salin_ke_hdfs.py`).  
-> *Catatan:* Isi HDFS hilang kalau container dibuat ulang (`docker compose down`, D15). Pakai `stop` dan `start`, dan itu pun bukan jaminan, jadi muat ulang dari CSV bila perlu.
+> Prasyarat: layanan menyala dan CSV sudah ada di HDFS (`python scripts/salin_ke_hdfs.py`).
+>
+> Catatan: isi HDFS hilang kalau container dibuat ulang (`docker compose down`, D15) dan juga kalau memakai `docker compose stop` lalu `start`, karena NameNode memformat ulang direktorinya setiap dinyalakan. Jangan memakai `stop` dan `start`. Pemulihannya: `docker compose down`, `docker compose up -d`, `python scripts/salin_ke_hdfs.py`, lalu muat ulang (`docker/README.md`).
 
-### 1. Muat Data (`muat_raw.py`)
+### 1. Muat data (`muat_raw.py`)
 
 ```bash
 docker compose exec -T spark python parquet/muat_raw.py
 ```
 
-**Hasil yang benar (kode keluar 0):**
+Hasil yang benar (kode keluar 0):
 
 ```text
 [*] Sumber CSV : hdfs://namenode:8020/glc/raw/Global_Landslide_Catalog_Export_rows.csv
@@ -86,13 +79,13 @@ Cek di HDFS: Ada 21 folder `tahun=`, berkas berakhiran `.snappy.parquet`, dan uk
 docker compose exec -T namenode hdfs dfs -du -s -h /glc/parquet/glc_raw
 ```
 
-### 2. Opsi Muat Ulang (`--muat-ulang`)
+### 2. Muat ulang (`--muat-ulang`)
 
 ```bash
 docker compose exec -T spark python parquet/muat_raw.py --muat-ulang
 ```
 
-| Situasi | Perilaku | Kode Keluar |
+| Situasi | Perilaku | Kode keluar |
 |---|---|---|
 | Tujuan belum ada | Menulis dan memverifikasi | `0` kalau lulus, `1` kalau ada pemeriksaan gagal |
 | Tujuan sudah ada, tanpa `--muat-ulang` | Berhenti, tidak menimpa, mencetak `Tujuan sudah ada ... Pakai --muat-ulang` | `1` |
@@ -101,13 +94,13 @@ docker compose exec -T spark python parquet/muat_raw.py --muat-ulang
 
 Muat ulang aman dijalankan berkali-kali: hasil akhir tetap 11.033 baris, 21 partisi (`docs/bukti/muat_parquet.log`).
 
-### 3. Baca Keluar (`baca_keluar.py`)
+### 3. Baca keluar (`baca_keluar.py`)
 
 ```bash
 docker compose exec -T spark python parquet/baca_keluar.py
 ```
 
-Skrip memeriksa lebih dulu dan tidak menulis CSV bila ada yang tidak sesuai. **Hasil yang benar (kode keluar 0):**
+Skrip memeriksa lebih dulu dan tidak menulis CSV bila ada yang tidak sesuai. Hasil yang benar (kode keluar 0):
 
 ```text
 ============================================================
@@ -123,7 +116,7 @@ Berkas ekspor    : /app/exports/parquet/part-....csv (8479717 byte)
 
 Ekspor memakai `coalesce(1)`, jadi harus ada tepat satu `part-*.csv`. Kolom `tahun` dibuang oleh `tulis_csv_ekspor`, sehingga ekspor berisi tepat 31 kolom asli.
 
-### 4. Bukti Sama Persis (Cek Round-trip)
+### 4. Bukti sama persis (round-trip)
 
 ```bash
 docker compose exec -T spark python benchmark/cek_roundtrip.py --sumber data/raw/Global_Landslide_Catalog_Export_rows.csv --ekspor exports/parquet --nama parquet
@@ -131,18 +124,23 @@ docker compose exec -T spark python benchmark/cek_roundtrip.py --sumber data/raw
 
 Harus mencetak `[ LULUS ]` untuk pemeriksaan 0 sampai 7 dan `KESIMPULAN parquet: LULUS`. Laporan tertulis ke `docs/bukti/roundtrip_parquet.md`. Rincian pemeriksaan ada di `benchmark/README.md`.
 
----
+### 5. Pemeriksa penutupan
 
-## Keterbatasan Operasional
+```bash
+python benchmark/periksa_penutupan.py
+```
+
+Dijalankan dari komputer, tanpa Spark. Skrip membaca berkas bukti dan kode: `results/` bersih, tiga laporan round-trip berkesimpulan LULUS dengan pemeriksaan 0 sampai 7 semuanya LULUS, log uji asap LULUS tanpa baris GAGAL, dan `delta/muat_raw.py` serta `parquet/muat_raw.py` sama-sama membaca CSV lewat `baca_csv_mentah` dengan `multiLine` true. Bukti yang lebih tua dari kodenya diberi peringatan, dan dianggap GAGAL kalau memakai `--ketat`. Opsi `--jalankan-ulang` menjalankan ulang ekspor, round-trip, hash acuan, dan uji asap di container. Rincian di `benchmark/README.md`.
+
+## Keterbatasan
 
 - Pemeriksaan di `muat_raw.py` memeriksa jumlah, bukan jumlah nilai kosong per kolom seperti `delta/muat_raw.py`. Celah itu ditutup oleh pemeriksaan 7 di `cek_roundtrip.py`.
+- Tanpa `--jalankan-ulang`, pemeriksa penutupan hanya membaca berkas bukti. Kesegaran laporan dinilai dari waktu komit dan hanya berupa peringatan kecuali memakai `--ketat`.
 - Spark berjalan mode lokal dan HDFS satu DataNode dengan replikasi 1. Ini satu mesin, bukan cluster.
 - Semua uji dijalankan di satu komputer (Windows 11 dengan Docker Desktop).
 - Belum ada: penulisan ulang partisi untuk revisi, Q1 sampai Q6, dan angka kinerja. Semuanya milik UAS.
 
----
-
-## Hal yang Dilarang di UTS
+## Hal yang dilarang di UTS
 
 1. Mengubah isi sel.
 2. Memangkas spasi (*trimming*).
