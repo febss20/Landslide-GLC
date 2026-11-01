@@ -1,0 +1,57 @@
+# Uji membaca CSV tanpa multiLine, hari 5 (Performance Analyst), dijalankan Project Lead 2026-11-01
+# Pertanyaan: apa yang terjadi kalau opsi multiLine dimatikan. parquet/README.md menyebut 7 record terpecah, dan klaim itu belum punya bukti.
+# Hasil: Spark TIDAK gagal walau mode FAILFAST. Ia membaca 11.041 baris (bukan 11.033) dan 8 baris punya event_id rusak, yaitu potongan teks dari sel multiline.
+# Jadi FAILFAST tidak melindungi dari kesalahan ini. Yang menangkapnya adalah multiLine true di common/baca_csv.py dan pemeriksaan jumlah 11.033 serta 7 record multiline.
+# Angka 8 bukan 7 karena satu record multiline memuat lebih dari satu baris baru. Penyebab pastinya tidak ditelusuri lebih jauh.
+# Skrip di bawah dijalankan lewat stdin: docker compose exec -T spark python - < skrip. Skrip tidak disimpan di repositori. Sumbernya CSV mentah di HDFS (RAW_CSV).
+# Pesan Ivy, peringatan NativeCodeLoader, dan pesan level log dipangkas.
+
+##### SKRIP
+from pyspark.sql import functions as F
+
+from common.baca_csv import OPSI_BACA, SKEMA_MENTAH
+from common.config import RAW_CSV
+from common.kolom import KOLOM_ASLI
+from common.spark import buat_spark
+
+spark = buat_spark("uji_tanpa_multiline", delta=False)
+spark.sparkContext.setLogLevel("OFF")
+
+
+def baca(**ubah):
+    o = dict(OPSI_BACA)
+    o.update(ubah)
+    return spark.read.format("csv").options(**o).schema(SKEMA_MENTAH).load(RAW_CSV)
+
+
+def paksa(df):
+    # Menggabungkan semua kolom memaksa semua kolom diurai, jadi tidak ada pemangkasan kolom yang menyembunyikan galat
+    return df.select(F.concat_ws("\x1f", *[F.col(k) for k in KOLOM_ASLI]).alias("gabung"))
+
+
+print("A. Opsi resmi (multiLine=true, FAILFAST)")
+a = baca()
+print("   jumlah baris:", paksa(a).count(), "| event_id bukan angka:", a.filter(~F.col("event_id").rlike(r"^\d+$")).count())
+
+print("B. multiLine=false, mode FAILFAST (opsi lain sama)")
+try:
+    n = paksa(baca(multiLine="false")).count()
+    print("   berhasil dibaca, jumlah baris:", n)
+except Exception as e:
+    print("   GALAT:", type(e).__name__, "|", str(e).splitlines()[0][:160])
+
+print("C. multiLine=false, mode PERMISSIVE (agar bisa dihitung)")
+c = baca(multiLine="false", mode="PERMISSIVE")
+print("   jumlah baris:", paksa(c).count(), "| event_id bukan angka:", c.filter(~F.col("event_id").rlike(r"^\d+$") | F.col("event_id").isNull()).count())
+rusak = [r["event_id"] for r in c.filter(F.col("event_id").isNull() | ~F.col("event_id").rlike(r"^\d+$")).select("event_id").limit(3).collect()]
+print("   contoh nilai event_id yang rusak:", rusak)
+spark.stop()
+
+##### KELUARAN
+A. Opsi resmi (multiLine=true, FAILFAST)
+   jumlah baris: 11033 | event_id bukan angka: 0
+B. multiLine=false, mode FAILFAST (opsi lain sama)
+   berhasil dibaca, jumlah baris: 11041
+C. multiLine=false, mode PERMISSIVE (agar bisa dihitung)
+   jumlah baris: 11041 | event_id bukan angka: 8
+   contoh nilai event_id yang rusak: ['Gadgaron village of Matnog town, Sorsogon ', ' located in the subdistrict of Megamendung', 'Muzaffarabad-Chakothi Road near Chinari']

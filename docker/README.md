@@ -66,4 +66,4 @@ Hasil ekspor muncul di folder `exports/` di komputer karena repo terpasang ke `/
 | Job Spark mati karena kehabisan memori | Memori Docker terlalu kecil | Naikkan memori Docker Desktop ke 6 GB atau lebih, turunkan `SPARK_DRIVER_MEMORY` dan `SHUFFLE_PARTITIONS` di compose |
 | Berkas `.sh` gagal jalan di Linux | Akhir baris CRLF dari Windows | `.gitattributes` memaksa LF. Clone ulang setelah berkas itu ada |
 
-Status verifikasi konfigurasi ini dicatat di `docs/versi.md`. Sampai tabelnya diisi, anggap konfigurasi belum terbukti jalan.
+Status verifikasi konfigurasi ini dicatat di `docs/versi.md`. Semua komponen di tabel itu sudah terverifikasi pada 29 dan 30 Oktober 2026.

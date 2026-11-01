@@ -1,6 +1,6 @@
 # Laporan round-trip: parquet
 
-- Waktu: 2026-11-01 03:07:29
+- Waktu: 2026-11-01 11:14:37
 - Sumber: `data/raw/Global_Landslide_Catalog_Export_rows.csv`
 - Ekspor: `exports/parquet`
 - Kesimpulan: **LULUS**

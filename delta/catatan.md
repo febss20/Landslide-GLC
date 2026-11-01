@@ -1,6 +1,7 @@
 # Catatan Delta Lake (Storage Engineer B), UTS
 
 Catatan ini menjelaskan cara memuat CSV mentah GLC menjadi tabel Delta v0, cara membacanya kembali, dan hasil verifikasinya.
+Status dokumen: final untuk UTS (1 November 2026). Perubahan sesudah ini hanya lewat pull request.
 Hasil di bawah dijalankan pada 30 Oktober 2026, kecuali uji muat ulang hari 4 yang dijalankan 1 November 2026. Bukti mentahnya ada di `docs/bukti/`.
 
 ## 1. Lingkup UTS
@@ -14,7 +15,7 @@ Tidak ada cleaning, tidak ada revisi R1 sampai R5, dan tidak ada angka kinerja r
 |---|---|---|
 | `common/spark.py` | `buat_spark()` (SparkSession dengan Delta), `jalur_ada()`, `hapus_jalur()` | Project Lead (D20), dijalankan ulang Storage B |
 | `delta/uji_lingkungan.py` | Uji tulis dan baca tabel Delta kecil di HDFS | Project Lead (D20), dijalankan ulang Storage B |
-| `delta/muat_raw.py` | CSV di HDFS menjadi tabel Delta v0 | Storage B |
+| `delta/muat_raw.py` | CSV di HDFS menjadi tabel Delta v0 | Storage B, diperbaiki Project Lead pada 1 November 2026 (D20): CSV mentah diperiksa sebelum tabel dihapus |
 | `delta/baca_keluar.py` | Baca `versionAsOf 0`, tampilkan riwayat, ekspor CSV | Storage B |
 | `common/baca_csv.py` | Opsi baca dan tulis CSV yang dipakai semua skrip | Data Collection Engineer |
 | `benchmark/cek_roundtrip.py` | Pembanding ekspor terhadap CSV asli | Performance Analyst, dengan perbaikan Project Lead (D20) |
@@ -84,6 +85,7 @@ Menampilkan `DESCRIBE HISTORY`, membaca `versionAsOf 0`, memastikan 11.033 baris
 | Muat tanpa `--muat-ulang` saat tabel sudah ada | Ditolak dengan kode keluar 2. Berkas log Delta di HDFS tetap satu (`00000000000000000000.json`, 67.304 byte) | `docs/bukti/muat_ulang_delta_hari4.log` bagian 2 |
 | Muat ulang saat CSV mentah tidak ada | Berhenti dengan kode keluar 1, tabel tidak disentuh. Versi lama menghapus tabel lalu gagal | `muat_ulang_delta_hari4.log` bagian 3 dan 6 |
 | Sesudah tiap muat ulang: riwayat, ekspor, round-trip, hash acuan | Dua kali LULUS. Riwayat tetap satu commit `WRITE` (v0, 21 file, 11.033 baris). Ekspor identik byte antar-muat ulang (SHA-256 sama) | `muat_ulang_delta_hari4.log` bagian 4 dan 5, `docs/bukti/telusur_ekspor.log` bagian 3 |
+| Uji asap baca: lookup `event_id` dan top 10 korban jiwa | Jawaban Delta sama dengan Parquet dan Redis, dan sama dengan hitungan langsung dari CSV | `docs/bukti/uji_asap.log` dan `uji_asap_negatif.log` |
 | SHA-256 ekspor berbeda dari CSV sumber | Hanya urutan record yang berbeda. Himpunan byte dan baris fisik sama. Bukan selisih isi | `docs/bukti/telusur_ekspor.log` |
 
 Syarat gate yang dipenuhi bagian ini: nomor 3 (Delta v0) dan separuh nomor 7 (muat ulang aman). Separuh lainnya adalah muat ulang Redis (`docs/bukti/muat_ulang_redis.log`).
@@ -108,6 +110,6 @@ Delta Lake dipilih sebagai tempat riwayat dan perbaikan katalog. Secara fisik ia
 
 Pada tahap UTS, kami memuat berkas mentah `Global_Landslide_Catalog_Export_rows.csv` (11.033 record, 31 kolom) ke tabel Delta di HDFS tanpa mengubah isi sel. Pembacaan memakai opsi bersama dari `common/baca_csv.py` yang menangani 7 record dengan baris baru di dalam sel, tanda kutip, dan karakter non-ASCII. Tabel dipartisi per tahun (21 nilai) dan terbentuk dalam tepat satu commit, yaitu versi 0.
 
-Pembuktiannya adalah round-trip: tabel dibaca kembali dengan `versionAsOf 0`, diekspor ke CSV, lalu dibandingkan dengan CSV asli. Jumlah record, himpunan `event_id`, SHA-256 setiap record, 7 record multiline, dan jumlah nilai kosong di 31 kolom semuanya identik. Muat ulang yang dijalankan dua kali berturut-turut juga tetap menghasilkan satu commit dengan 11.033 baris, karena tabel dihapus lalu ditulis dari awal, bukan ditimpa.
+Pembuktiannya adalah round-trip: tabel dibaca kembali dengan `versionAsOf 0`, diekspor ke CSV, lalu dibandingkan dengan CSV asli. Jumlah record, himpunan `event_id`, SHA-256 setiap record, 7 record multiline, dan jumlah nilai kosong di 31 kolom semuanya identik. Muat ulang yang dijalankan dua kali berturut-turut juga tetap menghasilkan satu commit dengan 11.033 baris, karena tabel dihapus lalu ditulis dari awal, bukan ditimpa. Pemuat menolak berjalan kalau tabel sudah ada tanpa opsi muat ulang, dan berhenti sebelum menghapus tabel kalau CSV mentah tidak ada di HDFS. Hasil ekspor tidak harus sama byte demi byte dengan CSV asli: SHA-256 berkasnya berbeda karena record dikelompokkan per tahun, sedangkan byte dan baris fisiknya sama. Kesamaan isi dibuktikan per record oleh round-trip dan hash acuan.
 
 Hasil ini baru membuktikan jalur masuk dan keluar yang benar. Kemampuan utama Delta untuk rancangan kami, yaitu perbaikan baris lewat MERGE, pembacaan versi sebelum perbaikan, dan perilaku saat penulisan terputus, diuji pada UAS.

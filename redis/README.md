@@ -10,7 +10,7 @@ Lapisan sajian di memori. Di UTS Redis dimuat dari Delta v0 lalu dibaca balik se
 | 2 | `redis/kunci.md`, prototipe `redis/loader.py` | Dokumentasikan pemetaan kunci. Boleh memakai sumber sementara (Parquet) sebelum Delta siap. Ditulis Project Lead karena Storage Engineer A belum melapor (D20), bukti `docs/bukti/muat_redis_prototipe.log` |
 | 3 | `redis/loader.py` final, `redis/ekspor.py` | Muat dari Delta `versionAsOf 0`: 11.033 HASH, 9.648 anggota sorted set, `glc:current` = 0. Ekspor semua HASH ke `exports/redis/glc_redis.csv`. Ditulis Project Lead karena Storage Engineer A belum melapor (D20), bukti `docs/bukti/muat_redis.log`, `docs/bukti/ekspor_redis.log`, dan `docs/bukti/roundtrip_redis.md` |
 | 4 | Perbaikan selisih dan uji muat ulang | Muat ulang dua kali tidak mengubah hasil. Hasil: tidak ada selisih Redis, hitungan kunci tetap, kunci sisa v0 hilang, kunci di luar `glc:v0:` tidak disentuh. Ditulis Project Lead karena Storage Engineer A belum melapor (D20), bukti `docs/bukti/muat_ulang_redis.log` |
-| 5 | `redis/kunci.md` final | Kunci, aturan, dan hasil verifikasi |
+| 5 | `redis/kunci.md` final | Kunci, aturan, dan hasil verifikasi. Status: final untuk UTS, dengan bagian Redis untuk laporan di bagian akhir. Ditulis Project Lead karena Storage Engineer A belum melapor (D20), pemilik perlu meninjau |
 
 Pemetaan kunci dan aturannya ada di `docs/kontrak-teknis.md` bagian 5.
 
