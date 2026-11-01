@@ -1,0 +1,169 @@
+# Uji muat ulang Redis, hari 4 (syarat gate 7), dijalankan Project Lead 2026-11-01 menggantikan Storage Engineer A (D20)
+# Pemuat dijalankan dua kali berturut-turut dari Delta versionAsOf 0 yang baru dimuat ulang dua kali (docs/bukti/muat_ulang_delta_hari4.log).
+# Sebelum muat disisipkan tiga kunci pancingan: HASH dan anggota sorted set milik event_id palsu 99999999 (harus hilang) dan glc:smoke:uji_h4 di luar awalan glc:v0: (harus tetap ada).
+# Hitungan kunci tetap 11.035 untuk data GLC. Angka 11.036 di bawah adalah 11.035 ditambah satu kunci glc:smoke:uji_h4. Kunci itu dihapus di akhir uji.
+# Catatan uji lain ada di docs/bukti/muat_redis.log: tiga kali muat, delapan kerusakan buatan yang terdeteksi, dan Redis dimulai ulang.
+# Ekspor ditulis ke exports/uji_h4R lewat EXPORT_DIR dan laporan round-trip lewat --laporan ke luar docs/bukti.
+
+##### BAGIAN 1. Keadaan awal Redis dan kunci pancingan
+$ redis-cli dbsize
+11035
+$ redis-cli get glc:current
+0
+$ redis-cli zcard glc:v0:z:fatality
+9648
+# Tiga kunci pancingan: sisa v0 yang salah (HASH id palsu, anggota sorted set palsu) dan satu kunci di luar awalan yang harus tetap ada
+$ redis-cli hset glc:v0:event:99999999 event_id 99999999
+1
+$ redis-cli zadd glc:v0:z:fatality 5 99999999
+1
+$ redis-cli set glc:smoke:uji_h4 aman
+OK
+$ redis-cli dbsize
+11037
+$ redis-cli zcard glc:v0:z:fatality
+9649
+
+##### BAGIAN 2. Muat ulang Redis ke-1 dari Delta versionAsOf 0
+$ docker compose exec -T  spark python redis/loader.py
+[*] Sumber : Delta versionAsOf 0 di hdfs://namenode:8020/glc/delta/glc
+[*] Tujuan : redis:6379
+[*] Dibaca dari Delta versionAsOf 0: 11033 baris
+[*] UNLINK kunci lama (glc:v0:* dan glc:current): 11036
+[*] Ditulis: 11033 HASH dan 9648 anggota sorted set
+[*] Verifikasi baca balik
+======================================================================
+[ LULUS ] Jumlah baris sumber: diharapkan 11033, didapat 11033
+[ LULUS ] Jumlah HASH: diharapkan 11033, didapat 11033
+[ LULUS ] Anggota sorted set: diharapkan 9648, didapat 9648
+[ LULUS ] Kunci berawalan glc:v0: hanya HASH dan sorted set: diharapkan 11034, didapat 11034
+[ LULUS ] Isi setiap HASH sama dengan sumber (31 kolom, kosong tidak disimpan): semua cocok
+[ LULUS ] Anggota dan skor sorted set sama dengan sumber: 9648 anggota, 9648 dari sumber
+[ LULUS ] glc:current bernilai 0: diharapkan 0, didapat '0'
+======================================================================
+KESIMPULAN muat Redis: LULUS
+kode keluar: 0
+
+$ redis-cli dbsize
+11036
+$ redis-cli get glc:current
+0
+$ redis-cli zcard glc:v0:z:fatality
+9648
+$ redis-cli exists glc:v0:event:99999999
+0
+$ redis-cli zscore glc:v0:z:fatality 99999999
+
+$ redis-cli get glc:smoke:uji_h4
+aman
+
+##### BAGIAN 3. Muat ulang Redis ke-2 dari Delta versionAsOf 0
+$ docker compose exec -T  spark python redis/loader.py
+[*] Sumber : Delta versionAsOf 0 di hdfs://namenode:8020/glc/delta/glc
+[*] Tujuan : redis:6379
+[*] Dibaca dari Delta versionAsOf 0: 11033 baris
+[*] UNLINK kunci lama (glc:v0:* dan glc:current): 11035
+[*] Ditulis: 11033 HASH dan 9648 anggota sorted set
+[*] Verifikasi baca balik
+======================================================================
+[ LULUS ] Jumlah baris sumber: diharapkan 11033, didapat 11033
+[ LULUS ] Jumlah HASH: diharapkan 11033, didapat 11033
+[ LULUS ] Anggota sorted set: diharapkan 9648, didapat 9648
+[ LULUS ] Kunci berawalan glc:v0: hanya HASH dan sorted set: diharapkan 11034, didapat 11034
+[ LULUS ] Isi setiap HASH sama dengan sumber (31 kolom, kosong tidak disimpan): semua cocok
+[ LULUS ] Anggota dan skor sorted set sama dengan sumber: 9648 anggota, 9648 dari sumber
+[ LULUS ] glc:current bernilai 0: diharapkan 0, didapat '0'
+======================================================================
+KESIMPULAN muat Redis: LULUS
+kode keluar: 0
+
+$ redis-cli dbsize
+11036
+$ redis-cli get glc:current
+0
+$ redis-cli zcard glc:v0:z:fatality
+9648
+$ redis-cli exists glc:v0:event:99999999
+0
+$ redis-cli zscore glc:v0:z:fatality 99999999
+
+$ redis-cli get glc:smoke:uji_h4
+aman
+
+##### BAGIAN 4. Ekspor Redis setelah dua kali muat, lalu bukti sama dengan CSV asli
+$ docker compose exec -T -e EXPORT_DIR=/app/exports/uji_h4R spark python redis/ekspor.py
+[*] glc:current: '0'
+[*] HASH ditemukan: 11033
+[*] Ekspor: /app/exports/uji_h4R/redis/glc_redis.csv (11033 record, 31 kolom, 8479717 byte)
+Langkah berikut, pembuktian round-trip:
+  python benchmark/cek_roundtrip.py --sumber data/raw/Global_Landslide_Catalog_Export_rows.csv --ekspor exports/redis/glc_redis.csv --nama redis
+kode keluar: 0
+
+$ docker compose exec -T  spark python benchmark/cek_roundtrip.py --sumber data/raw/Global_Landslide_Catalog_Export_rows.csv --ekspor exports/uji_h4R/redis/glc_redis.csv --nama redis --laporan exports/uji_h4_laporan_redis.md
+[*] Round-trip redis
+    Sumber : data/raw/Global_Landslide_Catalog_Export_rows.csv
+    Ekspor : exports/uji_h4R/redis/glc_redis.csv
+======================================================================
+[ LULUS ] 0. Struktur berkas dan header 31 kolom asli
+           Header tepat 31 kolom asli, setiap part sama, tidak ada baris kosong atau kolom salah
+[ LULUS ] 1. Jumlah record sumber sama dengan angka acuan
+           Diharapkan 11033, didapat 11033
+[ LULUS ] 2. Jumlah record ekspor sama dengan sumber
+           Sumber 11033, ekspor 11033
+[ LULUS ] 3. Himpunan event_id sama
+           Himpunan identik
+[ LULUS ] 4. Tidak ada event_id ganda
+           Tidak ada event_id ganda di kedua sisi
+[ LULUS ] 5. SHA-256 per record sama
+           Semua hash identik
+[ LULUS ] 6. Record dengan baris baru di dalam sel sama
+           Sumber 7 record (diharapkan 7), ekspor 7, himpunan sama, hash cocok
+[ LULUS ] 7. Jumlah nilai kosong per kolom sama
+           Jumlah nilai kosong per kolom identik
+======================================================================
+KESIMPULAN redis: LULUS
+[*] Laporan: /app/exports/uji_h4_laporan_redis.md
+kode keluar: 0
+
+$ docker compose exec -T  spark python scripts/hash_acuan.py periksa --ekspor exports/uji_h4R/redis/glc_redis.csv
+1. Memuat hash acuan dari: /app/data/acuan/hash_baris_s1.csv
+2. Membaca data ekspor dari: exports/uji_h4R/redis/glc_redis.csv
+Jumlah baris: Ekspor=11,033 vs Acuan=11,033
+Hasil Pemeriksaan Hash:
+ - Cocok sempurna : 11,033 record
+ - Hash berbeda   : 0 record
+ - Record hilang   : 0 record
+ - Record ekstra   : 0 record
+ - event_id ganda  : 0 baris
+ - Masalah struktur: 0
+ - Multiline ID   955: Newline=True | Hash=OK
+ - Multiline ID  4713: Newline=True | Hash=OK
+ - Multiline ID  7148: Newline=True | Hash=OK
+ - Multiline ID 10276: Newline=True | Hash=OK
+ - Multiline ID 10568: Newline=True | Hash=OK
+ - Multiline ID 10799: Newline=True | Hash=OK
+ - Multiline ID 10979: Newline=True | Hash=OK
+Verifikasi Record Multiline: 7/7 record sempurna.
+Kesimpulan: LULUS (Semua baris dan record multiline identik).
+kode keluar: 0
+
+##### BAGIAN 5. Delta tidak ada saat muat Redis: berhenti dan Redis tidak disentuh
+$ redis-cli dbsize
+11036
+$ redis-cli get glc:current
+0
+$ docker compose exec -T -e DELTA_V0=hdfs://namenode:8020/glc/delta/tidak_ada spark python redis/loader.py
+[*] Sumber : Delta versionAsOf 0 di hdfs://namenode:8020/glc/delta/tidak_ada
+[*] Tujuan : redis:6379
+[ GAGAL ] Tabel Delta tidak ada di HDFS: hdfs://namenode:8020/glc/delta/tidak_ada
+          Jalankan python delta/muat_raw.py lebih dulu.
+kode keluar: 1
+
+$ redis-cli dbsize
+11036
+$ redis-cli get glc:current
+0
+$ redis-cli zcard glc:v0:z:fatality
+9648
+$ redis-cli del glc:smoke:uji_h4
+1
