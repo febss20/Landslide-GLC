@@ -2,6 +2,7 @@ import argparse
 import csv
 import hashlib
 import sys
+from collections import Counter
 from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
@@ -32,27 +33,63 @@ def temukan_berkas_csv(jalur):
     raise FileNotFoundError(f"Jalur tidak ditemukan: {jalur}")
 
 
+def periksa_header(header, nama_berkas):
+    """Header harus berisi tepat 31 kolom asli. Urutan boleh berbeda, sama seperti benchmark/cek_roundtrip.py."""
+    masalah = []
+    if len(header) != len(set(header)):
+        ganda = sorted(k for k, n in Counter(header).items() if n > 1)
+        masalah.append(f"{nama_berkas}: nama kolom ganda {ganda}")
+    hilang = [k for k in KOLOM_ASLI if k not in header]
+    ekstra = [k for k in header if k not in KOLOM_ASLI]
+    if hilang:
+        masalah.append(f"{nama_berkas}: kolom hilang {hilang}")
+    if ekstra:
+        masalah.append(f"{nama_berkas}: kolom ekstra atau nama salah {ekstra}")
+    return masalah
+
+
 def baca_csv_sebagai_kamus(daftar_berkas):
+    """Mengembalikan (hash per event_id, deskripsi record multiline, id ganda, temuan struktur).
+
+    `temuan` berisi masalah yang membuat pemeriksaan GAGAL: header bukan tepat 31 kolom asli, header antar-part
+    berbeda, baris kosong, dan jumlah kolom yang tidak sama dengan header. Baris bermasalah tidak dihitung hash-nya.
+    """
     semua_record = {}
     record_multiline = {}
     id_ganda = []
+    temuan = []
+    header_pertama = None
 
     for berkas in daftar_berkas:
         with berkas.open(mode="r", encoding="utf-8", newline="") as f:
             pembaca = csv.reader(f)
             header = next(pembaca, None)
             if not header:
+                temuan.append(f"{berkas.name}: berkas kosong, tidak ada header")
+                continue
+
+            masalah_header = periksa_header(header, berkas.name)
+            temuan.extend(masalah_header)
+            if header_pertama is None:
+                header_pertama = header
+            elif header != header_pertama:
+                temuan.append(f"{berkas.name}: header berbeda dari part pertama")
+            if masalah_header:
                 continue
 
             indeks_kolom = {nama: idx for idx, nama in enumerate(header)}
-            indeks_id = indeks_kolom.get("event_id")
-            if indeks_id is None:
-                raise ValueError(f"Kolom event_id tidak ditemukan di berkas {berkas}")
+            indeks_id = indeks_kolom["event_id"]
 
             for baris in pembaca:
                 if not baris:
+                    temuan.append(f"{berkas.name}: baris kosong di baris fisik {pembaca.line_num}")
                     continue
-                baris_map = {nama: baris[idx] if idx < len(baris) else "" for nama, idx in indeks_kolom.items()}
+                if len(baris) != len(header):
+                    temuan.append(
+                        f"{berkas.name}: jumlah kolom salah di baris fisik {pembaca.line_num}: {len(baris)} dari {len(header)}"
+                    )
+                    continue
+                baris_map = {nama: baris[idx] for nama, idx in indeks_kolom.items()}
                 eid = baris[indeks_id]
                 h_rec = hitung_hash_record(baris_map)
                 if eid in semua_record:
@@ -62,13 +99,16 @@ def baca_csv_sebagai_kamus(daftar_berkas):
                 if eid in MULTILINE_IDS:
                     record_multiline[eid] = baris_map.get("event_description", "")
 
-    return semua_record, record_multiline, id_ganda
+    return semua_record, record_multiline, id_ganda, temuan
 
 
 def buat_hash_acuan(jalur_sumber, jalur_luaran):
     print(f"Membaca CSV sumber dari: {jalur_sumber}")
     berkas_list = temukan_berkas_csv(jalur_sumber)
-    semua_record, record_multiline, id_ganda = baca_csv_sebagai_kamus(berkas_list)
+    semua_record, record_multiline, id_ganda, temuan = baca_csv_sebagai_kamus(berkas_list)
+    if temuan:
+        print(f"Kesalahan: struktur sumber bermasalah, hash acuan tidak boleh dibuat: {temuan[:5]}", file=sys.stderr)
+        sys.exit(1)
     if id_ganda:
         print(f"Kesalahan: sumber memuat event_id ganda ({len(id_ganda)}), hash acuan tidak boleh dibuat.", file=sys.stderr)
         sys.exit(1)
@@ -105,7 +145,7 @@ def periksa_ekspor(jalur_ekspor, jalur_acuan):
 
     print(f"2. Membaca data ekspor dari: {jalur_ekspor}")
     berkas_list = temukan_berkas_csv(jalur_ekspor)
-    semua_ekspor, ml_ekspor, ganda_ekspor = baca_csv_sebagai_kamus(berkas_list)
+    semua_ekspor, ml_ekspor, ganda_ekspor, temuan = baca_csv_sebagai_kamus(berkas_list)
 
     total_acuan = len(hash_acuan)
     total_ekspor = len(semua_ekspor)
@@ -131,6 +171,9 @@ def periksa_ekspor(jalur_ekspor, jalur_acuan):
     print(f" - Record hilang   : {hilang:,} record")
     print(f" - Record ekstra   : {baris_ekstra:,} record")
     print(f" - event_id ganda  : {len(ganda_ekspor):,} baris")
+    print(f" - Masalah struktur: {len(temuan):,}" + (" (header, baris kosong, atau jumlah kolom)" if temuan else ""))
+    for masalah in temuan[:5]:
+        print(f"   * {masalah}")
 
     ml_cocok = 0
     for eid in sorted(MULTILINE_IDS, key=int):
@@ -143,7 +186,7 @@ def periksa_ekspor(jalur_ekspor, jalur_acuan):
 
     print(f"\nVerifikasi Record Multiline: {ml_cocok}/7 record sempurna.")
 
-    lulus = cocok == total_acuan and beda_hash == 0 and hilang == 0 and baris_ekstra == 0 and not ganda_ekspor and ml_cocok == 7
+    lulus = cocok == total_acuan and beda_hash == 0 and hilang == 0 and baris_ekstra == 0 and not ganda_ekspor and not temuan and ml_cocok == 7
     if lulus:
         print("\nKesimpulan: LULUS (Semua baris dan record multiline identik).")
         sys.exit(0)

@@ -1,0 +1,79 @@
+# Pemeriksaan hash acuan pada hasil ekspor, hari 3 (Data Collection Engineer), dijalankan Project Lead, 2026-11-01
+# Alat: scripts/hash_acuan.py mode periksa, dengan data/acuan/hash_baris_s1.csv. Data Collection Engineer belum melapor, jadi dijalankan dan diperbaiki Project Lead (D20).
+# Perbaikan alat: mode periksa kini GAGAL bila header bukan tepat 31 kolom asli, header antar-part berbeda, ada baris kosong, atau jumlah kolom tidak sama dengan header.
+# Urutan kolom boleh berbeda, sama dengan benchmark/cek_roundtrip.py dan docs/kontrak-roundtrip.md.
+# Ekspor Parquet belum ada di repositori (parquet/baca_keluar.py jatah Performance Analyst), jadi belum diperiksa.
+
+##### BAGIAN 1. Ekspor sungguhan, alat sesudah perbaikan
+
+$ python scripts/hash_acuan.py periksa --ekspor exports/delta     # exports/delta (ekspor Delta, delta/baca_keluar.py)
+1. Memuat hash acuan dari: D:\KULIAH\KULIAH Y4\BIGDATA\longsor-glc-v2\data\acuan\hash_baris_s1.csv
+2. Membaca data ekspor dari: exports\delta
+Jumlah baris: Ekspor=11,033 vs Acuan=11,033
+
+Hasil Pemeriksaan Hash:
+ - Cocok sempurna : 11,033 record
+ - Hash berbeda   : 0 record
+ - Record hilang   : 0 record
+ - Record ekstra   : 0 record
+ - event_id ganda  : 0 baris
+ - Masalah struktur: 0
+ - Multiline ID   955: Newline=True | Hash=OK
+ - Multiline ID  4713: Newline=True | Hash=OK
+ - Multiline ID  7148: Newline=True | Hash=OK
+ - Multiline ID 10276: Newline=True | Hash=OK
+ - Multiline ID 10568: Newline=True | Hash=OK
+ - Multiline ID 10799: Newline=True | Hash=OK
+ - Multiline ID 10979: Newline=True | Hash=OK
+
+Verifikasi Record Multiline: 7/7 record sempurna.
+
+Kesimpulan: LULUS (Semua baris dan record multiline identik).
+(kode keluar 0)
+
+$ python scripts/hash_acuan.py periksa --ekspor exports/redis/glc_redis.csv     # exports/redis/glc_redis.csv (ekspor Redis, redis/ekspor.py)
+1. Memuat hash acuan dari: D:\KULIAH\KULIAH Y4\BIGDATA\longsor-glc-v2\data\acuan\hash_baris_s1.csv
+2. Membaca data ekspor dari: exports\redis\glc_redis.csv
+Jumlah baris: Ekspor=11,033 vs Acuan=11,033
+
+Hasil Pemeriksaan Hash:
+ - Cocok sempurna : 11,033 record
+ - Hash berbeda   : 0 record
+ - Record hilang   : 0 record
+ - Record ekstra   : 0 record
+ - event_id ganda  : 0 baris
+ - Masalah struktur: 0
+ - Multiline ID   955: Newline=True | Hash=OK
+ - Multiline ID  4713: Newline=True | Hash=OK
+ - Multiline ID  7148: Newline=True | Hash=OK
+ - Multiline ID 10276: Newline=True | Hash=OK
+ - Multiline ID 10568: Newline=True | Hash=OK
+ - Multiline ID 10799: Newline=True | Hash=OK
+ - Multiline ID 10979: Newline=True | Hash=OK
+
+Verifikasi Record Multiline: 7/7 record sempurna.
+
+Kesimpulan: LULUS (Semua baris dan record multiline identik).
+(kode keluar 0)
+
+##### BAGIAN 2. Ekspor rusak buatan. Dibuat dari ekspor Delta dengan skrip sementara, lalu diperiksa alat lama (git HEAD sebelum perbaikan) dan alat baru
+# Kerusakan: tanpa_event_time = kolom event_time (kosong di semua record) dibuang. kolom_tahun = kolom tahun ditambah. baris_kosong = satu baris kosong di akhir.
+# urutan_dibalik = urutan kolom dibalik (dibolehkan kontrak, harus tetap LULUS). sel_diubah = satu sel diberi spasi tambahan.
+kerusakan          alat lama (kode keluar)  alat baru (kode keluar)
+tanpa_event_time   0                        1
+kolom_tahun        0                        1
+baris_kosong       0                        1
+urutan_dibalik     0                        0
+sel_diubah         1                        1
+
+$ python scripts/hash_acuan.py periksa --ekspor <tanpa_event_time>     # contoh pesan alat baru
+Kesimpulan: GAGAL (Ditemukan selisih pada data ekspor).
+ - Masalah struktur: 1 (header, baris kosong, atau jumlah kolom)
+   * part-0.csv: kolom hilang ['event_time']
+
+##### BAGIAN 3. Ekspor Redis yang dirusak lewat Redis (rantai penuh)
+$ redis-cli hset glc:v0:event:955 event_title DIUBAH
+$ python scripts/hash_acuan.py periksa --ekspor exports/redis
+Kesimpulan: GAGAL (Ditemukan selisih pada data ekspor).
+ - Hash berbeda   : 1 record
+kode keluar: 1

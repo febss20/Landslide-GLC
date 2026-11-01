@@ -28,12 +28,12 @@ class UjiPeriksaEkspor(unittest.TestCase):
             baris = list(csv.reader(f))
         cls.header, cls.isi = baris[0], baris[1:]
 
-    def jalankan(self, isi):
+    def jalankan(self, isi, header=None):
         with tempfile.TemporaryDirectory() as tmp:
             jalur = Path(tmp) / "ekspor.csv"
             with jalur.open("w", encoding="utf-8", newline="") as f:
                 penulis = csv.writer(f, lineterminator="\n")
-                penulis.writerow(self.header)
+                penulis.writerow(header or self.header)
                 penulis.writerows(isi)
             with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
                 with self.assertRaises(SystemExit) as ctx:
@@ -53,6 +53,28 @@ class UjiPeriksaEkspor(unittest.TestCase):
 
     def test_baris_hilang_gagal(self):
         self.assertEqual(self.jalankan(self.isi[:-1]), 1)
+
+    def test_kolom_hilang_gagal(self):
+        # event_time kosong di semua record, jadi hash per record tidak berubah. Hanya pemeriksaan header yang menangkapnya.
+        i = self.header.index("event_time")
+        header = self.header[:i] + self.header[i + 1:]
+        isi = [r[:i] + r[i + 1:] for r in self.isi]
+        self.assertEqual(self.jalankan(isi, header), 1)
+
+    def test_kolom_tahun_bocor_gagal(self):
+        self.assertEqual(self.jalankan([r + ["2000"] for r in self.isi], self.header + ["tahun"]), 1)
+
+    def test_baris_kosong_di_akhir_gagal(self):
+        self.assertEqual(self.jalankan(self.isi + [[]]), 1)
+
+    def test_jumlah_kolom_salah_gagal(self):
+        isi = [list(r) for r in self.isi]
+        isi[7] = isi[7][:-1]
+        self.assertEqual(self.jalankan(isi), 1)
+
+    def test_urutan_kolom_berbeda_tetap_lulus(self):
+        # Kontrak round-trip membolehkan urutan kolom berbeda. Hash dihitung dari urutan KOLOM_ASLI.
+        self.assertEqual(self.jalankan([r[::-1] for r in self.isi], self.header[::-1]), 0)
 
 
 if __name__ == "__main__":
