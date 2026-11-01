@@ -2,7 +2,7 @@
 # Alat: scripts/hash_acuan.py mode periksa, dengan data/acuan/hash_baris_s1.csv. Data Collection Engineer belum melapor, jadi dijalankan dan diperbaiki Project Lead (D20).
 # Perbaikan alat: mode periksa kini GAGAL bila header bukan tepat 31 kolom asli, header antar-part berbeda, ada baris kosong, atau jumlah kolom tidak sama dengan header.
 # Urutan kolom boleh berbeda, sama dengan benchmark/cek_roundtrip.py dan docs/kontrak-roundtrip.md.
-# Ekspor Parquet belum ada di repositori (parquet/baca_keluar.py jatah Performance Analyst), jadi belum diperiksa.
+# Ekspor Parquet diperiksa di BAGIAN 4, sesudah parquet/baca_keluar.py dari Performance Analyst masuk.
 
 ##### BAGIAN 1. Ekspor sungguhan, alat sesudah perbaikan
 
@@ -76,4 +76,46 @@ $ redis-cli hset glc:v0:event:955 event_title DIUBAH
 $ python scripts/hash_acuan.py periksa --ekspor exports/redis
 Kesimpulan: GAGAL (Ditemukan selisih pada data ekspor).
  - Hash berbeda   : 1 record
+kode keluar: 1
+
+##### BAGIAN 4. Ekspor Parquet (Performance Analyst), dijalankan Project Lead 2026-11-01
+# Ekspor dibuat dengan python parquet/baca_keluar.py --keluaran exports/uji_pl_parquet, rincian di docs/bukti/baca_keluar_parquet.log.
+$ docker compose exec -T spark python scripts/hash_acuan.py periksa --ekspor exports/uji_pl_parquet
+1. Memuat hash acuan dari: /app/data/acuan/hash_baris_s1.csv
+2. Membaca data ekspor dari: exports/uji_pl_parquet
+Jumlah baris: Ekspor=11,033 vs Acuan=11,033
+Hasil Pemeriksaan Hash:
+ - Cocok sempurna : 11,033 record
+ - Hash berbeda   : 0 record
+ - Record hilang   : 0 record
+ - Record ekstra   : 0 record
+ - event_id ganda  : 0 baris
+ - Masalah struktur: 0
+ - Multiline ID   955: Newline=True | Hash=OK
+ - Multiline ID  4713: Newline=True | Hash=OK
+ - Multiline ID  7148: Newline=True | Hash=OK
+ - Multiline ID 10276: Newline=True | Hash=OK
+ - Multiline ID 10568: Newline=True | Hash=OK
+ - Multiline ID 10799: Newline=True | Hash=OK
+ - Multiline ID 10979: Newline=True | Hash=OK
+Verifikasi Record Multiline: 7/7 record sempurna.
+Kesimpulan: LULUS (Semua baris dan record multiline identik).
+kode keluar: 0
+
+# Ekspor Parquet yang dirusak (satu record dibuang) harus GAGAL
+$ docker compose exec -T spark python scripts/hash_acuan.py periksa --ekspor exports/uji_pl_parquet_rusak
+ - Hash berbeda   : 0 record
+ - Record hilang   : 1 record
+ - Record ekstra   : 0 record
+ - event_id ganda  : 0 baris
+ - Masalah struktur: 0
+ - Multiline ID   955: Newline=True | Hash=OK
+ - Multiline ID  4713: Newline=True | Hash=OK
+ - Multiline ID  7148: Newline=True | Hash=OK
+ - Multiline ID 10276: Newline=True | Hash=OK
+ - Multiline ID 10568: Newline=True | Hash=OK
+ - Multiline ID 10799: Newline=True | Hash=OK
+ - Multiline ID 10979: Newline=True | Hash=OK
+Verifikasi Record Multiline: 7/7 record sempurna.
+Kesimpulan: GAGAL (Ditemukan selisih pada data ekspor).
 kode keluar: 1

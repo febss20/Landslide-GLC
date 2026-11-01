@@ -11,6 +11,8 @@ Dijalankan dari akar repo di container spark:
     docker compose exec spark python parquet/baca_keluar.py
 """
 import argparse
+import glob
+import os
 import sys
 from functools import reduce
 
@@ -19,7 +21,7 @@ from pyspark.sql import functions as F
 from common.baca_csv import tulis_csv_ekspor
 from common.config import EXPORT_PARQUET, PARQUET_RAW
 from common.kolom import JUMLAH_RECORD_DIHARAPKAN, KOLOM_ASLI, KOLOM_ID, KOLOM_TAHUN
-from common.spark import buat_spark
+from common.spark import buat_spark, jalur_ada
 
 MULTILINE_DIHARAPKAN = 7
 
@@ -31,7 +33,18 @@ def main() -> int:
     a = p.parse_args()
 
     spark = buat_spark("parquet_baca_keluar", delta=False)
-    df = spark.read.parquet(a.masukan)
+    try:
+        return ekspor(spark, a.masukan, a.keluaran)
+    finally:
+        spark.stop()
+
+
+def ekspor(spark, masukan: str, keluaran: str) -> int:
+    if not jalur_ada(spark, masukan):
+        print(f"[ GAGAL ] Parquet tidak ada: {masukan}", file=sys.stderr)
+        print("          Jalankan python parquet/muat_raw.py lebih dulu.", file=sys.stderr)
+        return 1
+    df = spark.read.parquet(masukan)
 
     # Pemeriksaan sebelum menulis: gagal keras, bukan diperbaiki diam-diam
     jumlah = df.count()
@@ -39,12 +52,12 @@ def main() -> int:
     ekstra = [k for k in df.columns if k not in KOLOM_ASLI and k != KOLOM_TAHUN]
     ada_multiline = reduce(
         lambda x, y: x | y,
-        [F.coalesce(F.col(k).contains("\n"), F.lit(False)) for k in KOLOM_ASLI],
+        [F.coalesce(F.col(k).contains("\n") | F.col(k).contains("\r"), F.lit(False)) for k in KOLOM_ASLI],
     )
     id_multiline = sorted((r[0] for r in df.filter(ada_multiline).select(KOLOM_ID).collect()), key=int)
 
     print("=" * 60)
-    print(f"Masukan          : {a.masukan}")
+    print(f"Masukan          : {masukan}")
     print(f"Jumlah baris     : {jumlah} (diharapkan {JUMLAH_RECORD_DIHARAPKAN})")
     print(f"Kolom hilang     : {hilang or 'tidak ada'}")
     print(f"Kolom tak dikenal: {ekstra or 'tidak ada'}")
@@ -53,13 +66,20 @@ def main() -> int:
 
     if jumlah != JUMLAH_RECORD_DIHARAPKAN or hilang or ekstra or len(id_multiline) != MULTILINE_DIHARAPKAN:
         print("[ GAGAL ] Pemeriksaan sebelum ekspor tidak lulus. CSV tidak ditulis.", file=sys.stderr)
-        spark.stop()
         return 1
 
-    tujuan = a.keluaran if "://" in a.keluaran else f"file://{a.keluaran}"
-    tulis_csv_ekspor(df, tujuan)
-    print(f"[ LULUS ] Ekspor 31 kolom asli ditulis ke: {a.keluaran}")
-    spark.stop()
+    # Jalur lokal dijadikan mutlak, kalau tidak "file://exports/x" dibaca sebagai host bernama exports.
+    lokal = "://" not in keluaran
+    if lokal:
+        keluaran = os.path.abspath(keluaran)
+    tulis_csv_ekspor(df, f"file://{keluaran}" if lokal else keluaran)
+    if lokal:
+        bagian = sorted(glob.glob(os.path.join(keluaran, "part-*.csv")))
+        if len(bagian) != 1:
+            print(f"[ GAGAL ] Diharapkan tepat satu part-*.csv, ditemukan {len(bagian)} di {keluaran}", file=sys.stderr)
+            return 1
+        print(f"Berkas ekspor    : {bagian[0]} ({os.path.getsize(bagian[0])} byte)")
+    print(f"[ LULUS ] Ekspor 31 kolom asli ditulis ke: {keluaran}")
     return 0
 
 

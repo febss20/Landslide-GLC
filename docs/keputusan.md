@@ -43,7 +43,7 @@ Checksum salinan di HDFS dicatat Data Collection Engineer di `docs/data.md` pada
 |---|---|---|---|---|---|
 | 1 Nov 2026 | Delta | Tidak ada. `cek_roundtrip.py` LULUS pemeriksaan 0 sampai 7 dan `hash_acuan.py periksa` mencocokkan 11.033 record dengan 7 dari 7 record multiline utuh | Tidak ada | Tidak ada. Bukti `docs/bukti/roundtrip_delta.md` (Storage Engineer B, 30 Okt) dan `docs/bukti/periksa_hash_acuan.log` | Tidak |
 | 1 Nov 2026 | Redis | Tidak ada. `cek_roundtrip.py` LULUS pemeriksaan 0 sampai 7 dan `hash_acuan.py periksa` mencocokkan 11.033 record dengan 7 dari 7 record multiline utuh | Tidak ada | Tidak ada. Bukti `docs/bukti/roundtrip_redis.md`, `docs/bukti/ekspor_redis.log`, dan `docs/bukti/periksa_hash_acuan.log` | Tidak |
-| 1 Nov 2026 | Parquet | Belum diuji. Ekspor Parquet belum ada | `parquet/baca_keluar.py` (Performance Analyst) belum ada di `main` | Menunggu Performance Analyst. Jangan ditulis "tidak ada selisih" sebelum `cek_roundtrip.py` dan `hash_acuan.py periksa` dijalankan pada ekspor Parquet | Belum berlaku |
+| 1 Nov 2026 | Parquet | Tidak ada. `cek_roundtrip.py` LULUS pemeriksaan 0 sampai 7 dan `hash_acuan.py periksa` mencocokkan 11.033 record dengan 7 dari 7 record multiline utuh | Tidak ada | Tidak ada. Bukti `docs/bukti/roundtrip_parquet.md` (Performance Analyst), `docs/bukti/baca_keluar_parquet.log`, dan `docs/bukti/periksa_hash_acuan.log` bagian 4 | Tidak |
 
 ## Perubahan kontrak
 
