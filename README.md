@@ -5,7 +5,8 @@ Tugas 2 Big Data, Studi Kasus 1. Kelompok 5, Kelas D. Project Lead: Alif Rasyid 
 ## Target UTS
 
 Data GLC mentah (11.033 record, 31 kolom, 7 record dengan baris baru di dalam sel) **masuk** ke tiga storage lalu **keluar** lagi dengan isi yang sama persis. Tidak ada cleaning.
-Cleaning, revisi R1 sampai R5, Delta v1 sampai v5, S2 sampai S4, serta pengujian kinerja dikerjakan di UAS.
+UTS hanya membahas bagaimana data disimpan, dan bentuk fisiknya dirangkum di `docs/struktur-penyimpanan.md`.
+Pre-processing (cleaning dan revisi R1 sampai R5), analitik, dan query (Q1 sampai Q6 beserta pengujian kinerja) dikerjakan di UAS, begitu juga Delta v1 sampai v5 dan S2 sampai S4.
 
 | Storage | Isi setelah dimuat | Keluar lewat |
 |---|---|---|
@@ -150,7 +151,7 @@ results/       kosong di UTS. Angka kinerja resmi baru masuk di UAS
 
 | Kamu | Baca dulu |
 |---|---|
-| Semua anggota | `docs/kontrak-teknis.md`, `docs/pembagian-peran.md`, `docker/README.md` |
+| Semua anggota | `docs/kontrak-teknis.md`, `docs/pembagian-peran.md`, `docker/README.md`, `docs/struktur-penyimpanan.md` |
 | Data Collection Engineer | `scripts/README.md`, `docs/angka-acuan.md`, `docs/data.md` |
 | Storage Engineer A (Redis) | `redis/README.md`, `redis/kunci.md` |
 | Storage Engineer B (Delta) | `delta/README.md`, `delta/catatan.md` |

@@ -17,3 +17,4 @@
 | `bukti/` | Laporan round-trip dan bukti lain | Performance Analyst dan Project Lead |
 | `profil-data.md` | Profil CSV hasil `profil_csv.py` (dibuat hari 1) | Data Collection Engineer |
 | `data.md` | Sumber dan checksum, termasuk salinan di HDFS (dibuat hari 2) | Data Collection Engineer |
+| `struktur-penyimpanan.md` | Bentuk fisik data di Delta, Parquet, dan Redis, dengan pemetaan kolom (dibuat hari 5) | Project Lead |

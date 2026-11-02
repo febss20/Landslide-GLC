@@ -38,7 +38,7 @@ Uji asap baca (lookup `event_id` dan 10 korban jiwa teratas) memberi jawaban sam
 
 ## Keputusan utama
 
-Tanpa cleaning dan semua kolom bertipe teks (D1, D2). `tahun` hanya untuk partisi (D3). Kosong adalah NULL di Delta dan Parquet, tidak disimpan di HASH Redis (D4). S2 ditunda ke UAS (D16). HDFS tanpa volume (D15). `glc:current` ditulis paling akhir (D22). Di branch `docs/keputusan-ulang` Project Lead boleh menulis berkas peran lain (D20). Daftar lengkap di `docs/keputusan.md`.
+UTS hanya membahas penyimpanan, sedangkan pre-processing, analitik, dan query di UAS (D1, D27). Tanpa cleaning dan semua kolom bertipe teks (D1, D2). `tahun` hanya untuk partisi (D3). Kosong adalah NULL di Delta dan Parquet, tidak disimpan di HASH Redis (D4). S2 ditunda ke UAS (D16). HDFS tanpa volume (D15). `glc:current` ditulis paling akhir (D22). Di branch `docs/keputusan-ulang` Project Lead boleh menulis berkas peran lain (D20). Daftar lengkap di `docs/keputusan.md`.
 
 ## Batas dan yang belum selesai
 
