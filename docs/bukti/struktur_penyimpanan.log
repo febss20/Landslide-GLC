@@ -1,0 +1,153 @@
+# Struktur fisik penyimpanan UTS, 2 November 2026 (Project Lead)
+# Bukti untuk docs/struktur-penyimpanan.md. Semua angka diamati langsung dari HDFS dan Redis yang sedang berjalan.
+# Sebelum pengamatan, isi HDFS hilang karena Docker restart (D15), jadi CSV disalin dan Delta, Parquet, dan Redis dimuat ulang dengan perintah README. Hasilnya LULUS semua.
+# Ukuran berkas dan pemakaian memori adalah pengamatan, bukan angka kinerja resmi (D9). Angka resmi diukur di UAS.
+# Perintah redis-cli yang mengembalikan pasangan (zrevrange withscores) mencetak anggota lalu skornya di baris berikutnya.
+# Perintah zscore untuk event 236 tidak mencetak apa pun karena event itu bukan anggota sorted set.
+# Pesan Ivy, peringatan NativeCodeLoader, dan pesan level log dipangkas.
+
+##### PERSIAPAN. Isi HDFS hilang sesudah Docker restart, data dimuat ulang dengan perintah README
+Verifikasi berhasil: Berkas di HDFS identik dengan CSV sumber.
+HASIL: LULUS
+KESIMPULAN muat Parquet: LULUS
+KESIMPULAN muat Redis: LULUS
+
+##### HDFS. Tata letak di bawah /glc
+$ hdfs dfs -ls /glc /glc/raw /glc/delta /glc/parquet
+drwxr-xr-x 0 2026-11-02 /glc/delta
+drwxr-xr-x 0 2026-11-02 /glc/parquet
+drwxr-xr-x 0 2026-11-02 /glc/raw
+-rw-r--r-- 8479717 2026-11-02 /glc/raw/Global_Landslide_Catalog_Export_rows.csv
+drwxr-xr-x 0 2026-11-02 /glc/delta/glc
+drwxr-xr-x 0 2026-11-02 /glc/parquet/glc_raw
+
+$ hdfs dfs -ls /glc/delta/glc  (folder tabel Delta, ringkas)
+_delta_log tahun=1988 tahun=1993 tahun=1995 tahun=1996 tahun=1997 tahun=1998 tahun=2003 tahun=2004 tahun=2005 tahun=2006 tahun=2007 tahun=2008 tahun=2009 tahun=2010 tahun=2011 tahun=2012 tahun=2013 tahun=2014 tahun=2015 tahun=2016 tahun=2017 
+
+$ hdfs dfs -ls /glc/delta/glc/_delta_log
+-rw-r--r-- 67304 /glc/delta/glc/_delta_log/00000000000000000000.json
+drwxr-xr-x 0 /glc/delta/glc/_delta_log/_commits
+
+$ hdfs dfs -ls /glc/delta/glc/tahun=2010  (satu partisi Delta)
+-rw-r--r-- 662357 /glc/delta/glc/tahun=2010/part-....c000.snappy.parquet
+
+$ hdfs dfs -ls /glc/parquet/glc_raw/tahun=2010  (satu partisi Parquet)
+-rw-r--r-- 662357 /glc/parquet/glc_raw/tahun=2010/part-....c000.snappy.parquet
+
+$ hitungan folder partisi dan berkas data
+Delta   : folder tahun= 21, berkas .parquet 21, semua berkas snappy 21
+Parquet : folder tahun= 21, berkas .parquet 21, semua berkas snappy 21, _SUCCESS 1
+
+$ hdfs dfs -du -s -h (ukuran sebagai pengamatan, bukan angka kinerja resmi)
+8.1 M  8.1 M  /glc/raw
+4.2 M  4.2 M  /glc/delta/glc
+65.7 K  65.7 K  /glc/delta/glc/_delta_log
+4.1 M  4.1 M  /glc/parquet/glc_raw
+
+$ hdfs fsck /glc (ringkas)
+Status: HEALTHY
+ Total size:	17202727 B
+ Total files:	45
+ Total blocks (validated):	44 (avg. block size 390971 B)
+ Under-replicated blocks:	0 (0.0 %)
+ Default replication factor:	1
+ Average block replication:	1.0
+ Total size:	0 B
+ Total files:	0
+
+##### DELTA. Isi satu-satunya commit di _delta_log
+$ hdfs dfs -cat /glc/delta/glc/_delta_log/00000000000000000000.json | python (hitung jenis aksi)
+jenis aksi: {'commitInfo': 1, 'metaData': 1, 'protocol': 1, 'add': 21}
+operation: WRITE
+metrics: {'numFiles': '21', 'numOutputRows': '11033', 'numOutputBytes': '4327853'}
+partitionColumns: ['tahun']
+kolom_skema: 32
+tipe_kolom: {'string': 32}
+protocol: {'minReaderVersion': 1, 'minWriterVersion': 2}
+
+$ skema kolom (Spark, dari tabel dan folder)
+Delta versionAsOf 0: 32 kolom
+  tipe string: 32 kolom ['source_name', 'source_link', '...']
+  kolom terakhir: tahun
+Parquet: 32 kolom
+  tipe string: 31 kolom ['source_name', 'source_link', '...']
+  tipe int: 1 kolom ['tahun']
+  kolom terakhir: tahun
+
+##### REDIS. Struktur di memori dan persistensi
+$ redis-cli dbsize
+11035
+$ redis-cli type glc:current
+string
+$ redis-cli get glc:current
+0
+$ redis-cli type glc:v0:event:955
+hash
+$ redis-cli hlen glc:v0:event:955
+27
+$ redis-cli hkeys glc:v0:event:955
+injury_count
+landslide_size
+latitude
+event_description
+source_name
+source_link
+fatality_count
+country_name
+landslide_setting
+landslide_category
+event_title
+admin_division_name
+country_code
+last_edited_date
+landslide_trigger
+longitude
+created_date
+location_accuracy
+event_date
+location_description
+event_import_source
+event_import_id
+submitted_date
+gazeteer_distance
+admin_division_population
+event_id
+gazeteer_closest_point
+$ redis-cli hget glc:v0:event:955 event_id
+955
+$ redis-cli hget glc:v0:event:955 event_title
+Gadgaron village of Matnog town, Sorsogon 
+$ redis-cli object encoding glc:v0:event:955
+hashtable
+$ redis-cli type glc:v0:z:fatality
+zset
+$ redis-cli zcard glc:v0:z:fatality
+9648
+$ redis-cli zrevrange glc:v0:z:fatality 0 2 withscores
+4924
+5000
+6009
+2100
+2218
+1765
+$ redis-cli object encoding glc:v0:z:fatality
+skiplist
+$ redis-cli exists glc:v0:event:236
+1
+$ redis-cli zscore glc:v0:z:fatality 236
+
+$ redis-cli config get appendonly
+appendonly
+yes
+$ redis-cli config get appendfsync
+appendfsync
+everysec
+$ jumlah HASH (scan glc:v0:event:*)
+11033
+$ ls /data/appendonlydir (berkas AOF)
+3232134 appendonly.aof.4.base.rdb
+62482945 appendonly.aof.4.incr.aof
+88 appendonly.aof.manifest
+$ redis-cli info memory (pengamatan, bukan angka kinerja resmi)
+used_memory_human:26.86M
+used_memory_peak_human:40.29M
