@@ -16,7 +16,7 @@ Uji asap baca (lookup `event_id` dan 10 korban jiwa teratas) memberi jawaban sam
 
 ## Gate
 
-8 dari 9 gate terpenuhi dan bukti ada di repositori (`docs/gate-uts.md`, `docs/bukti/verifikasi_gate_uts.log`). Gate 1 (dijalankan anggota lain dari clone baru) **belum terpenuhi**. Uji dari nol yang ada baru uji Project Lead sendiri di satu komputer (`docs/bukti/uji_readme_dari_nol.log`).
+9 dari 9 gate terpenuhi dan bukti ada di repositori (`docs/gate-uts.md`, `docs/bukti/verifikasi_gate_uts.log`). Gate 1 dipenuhi pada 13 November 2026 dengan menjalankan README dari clone baru `main` di komputer Project Lead, dimulai dari volume dan image `spark` yang dihapus (`docs/bukti/uji_gate1_clone_baru.log`). Syarat "oleh anggota lain" dicabut oleh D29.
 
 ## Kerja per hari
 
@@ -42,9 +42,9 @@ UTS hanya membahas penyimpanan, sedangkan pre-processing, analitik, dan query di
 
 ## Batas dan yang belum selesai
 
-- **Gate 1 dan tag.** Tag `uts-siap-uji` belum diberikan. Tugas hari 5 mensyaratkan seluruh gate terpenuhi, dan tag harus menunjuk komit akhir di `main`. Sesudah gate 1 terpenuhi dan semua perubahan digabung, jalankan `git checkout main`, `git pull`, dan `python benchmark/periksa_penutupan.py --ketat` (harus LULUS tanpa peringatan), lalu `git tag -a uts-siap-uji -m "UTS siap uji"` dan `git push origin uts-siap-uji`.
-- **Pekerjaan peran lain ditulis Project Lead (D20), pemilik belum meninjau.** Storage Engineer A tidak melapor: `redis/loader.py`, `redis/ekspor.py`, `redis/kunci.md`. Data Collection Engineer tidak melapor hari 4 dan 5: perbaikan `scripts/hash_acuan.py`, `scripts/telusur_ekspor.py`, `docs/data.md`. Perbaikan di `delta/muat_raw.py`, `parquet/baca_keluar.py`, `parquet/README.md`, dan `benchmark/periksa_penutupan.py` juga belum dibaca pemiliknya.
+- **Tag.** Seluruh gate terpenuhi (D29). Tag `uts-siap-uji` harus menunjuk komit akhir di `main`. Sesudah perubahan 13 November 2026 digabung, jalankan `git checkout main`, `git pull`, dan `python benchmark/periksa_penutupan.py --ketat` (harus LULUS tanpa peringatan), lalu `git tag -a uts-siap-uji -m "UTS siap uji"` dan `git push origin uts-siap-uji`.
+- **Pekerjaan peran lain ditulis Project Lead (D20). Tinjauan pemilik tidak lagi menjadi syarat penutupan (D29).** Storage Engineer A tidak melapor: `redis/loader.py`, `redis/ekspor.py`, `redis/kunci.md`. Data Collection Engineer tidak melapor hari 4 dan 5: perbaikan `scripts/hash_acuan.py`, `scripts/telusur_ekspor.py`, `docs/data.md`. Perbaikan di `delta/muat_raw.py`, `parquet/baca_keluar.py`, `parquet/README.md`, dan `benchmark/periksa_penutupan.py` juga belum dibaca pemiliknya.
 - **Performance Analyst.** Dokumentasi baseline Parquet dan `benchmark/` masuk (komit `4d30581`) lalu diperbaiki Project Lead: petunjuk HDFS yang salah, pemeriksa penutupan yang terlalu longgar, dan klaim `multiLine` yang belum diuji. PA perlu membaca perubahan itu.
-- **Terbukti hanya di satu komputer** (Windows 11, Docker Desktop). Unduhan image dan jar dari internet pada mesin bersih belum teruji.
+- **Terbukti hanya di satu komputer** (Windows 11, Docker Desktop), dan ini diterima (D29). Unduhan jar Delta dan build ulang image `spark` sudah teruji pada gate 1. Unduhan image dasar dan komputer dengan sistem operasi lain belum teruji.
 - **Belum terbukti:** muat ulang yang terputus di tengah penulisan, ketahanan Redis saat komputer mati, dan aturan seri pada top 10 di data nyata (data tidak punya seri di batas).
 - **Administrasi.** Nomor D20 sampai D23 di branch ini berbeda dari `plan/reserve`, dan aturan penamaan branch belum ditetapkan di `docs/keputusan.md`.

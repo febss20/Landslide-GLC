@@ -117,8 +117,7 @@ Jadwal disusun dari asumsi presentasi paling cepat 30 November 2026 dan digeser 
 
 | Pekerjaan | Tindakan | Peran dan target |
 |---|---|---|
-| Gate 1 | README dijalankan dari clone baru di komputer lain, log disimpan di `docs/bukti` | Anggota selain Project Lead, 18 November 2026 |
-| Tag `uts-siap-uji` | Dipasang setelah gate 1 lulus | Project Lead dan QA, 18 November 2026 |
-| Tinjauan pemilik (D20) | Pemilik membaca berkas yang ditulis atas namanya | Semua peran, 20 November 2026 |
+| Gate 1 | Selesai 13 November 2026. README dijalankan dari clone baru `main` di komputer Project Lead (D29), log di `docs/bukti/uji_gate1_clone_baru.log` | Project Lead dan QA |
+| Tag `uts-siap-uji` | Dipasang pada komit `main` yang memuat bukti gate 1 | Project Lead dan QA |
 | Gambar 1 dan 4 di tab Laporan Progres UTS | Diganti dengan gambar yang sudah dirapikan | Project Lead dan QA, 18 November 2026 |
 | D27 dan D28 | Ditinjau lalu di-commit | Project Lead dan QA, 16 November 2026 |
