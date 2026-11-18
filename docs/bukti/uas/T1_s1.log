@@ -1,0 +1,18 @@
+# Kartu T1 (Cleaning S1), 2026-11-18 04:35:38 UTC
+# Peran: Data Collection Engineer (M Gus Sairi - 23051204126)
+# Branch/Komit: data/t1-cleaning @ a93a290
+# Perintah: python scripts/bersihkan.py --log docs/bukti/uas/T1_s1.log
+Sumber CSV mentah : hdfs://namenode:8020/glc/raw/Global_Landslide_Catalog_Export_rows.csv
+Keluaran S1 bersih: /app/data/generated/s1.csv
+[ LULUS ] Baca balik Spark lewat baca_csv_bersih (skema 23 kolom UTC) (baris=11033, skema_sesuai=True)
+[ LULUS ] Jumlah baris 11,033 dan format LF UTF-8 (baris=11033, kosong=0, salah_kolom=0, cr=False, bom=False)
+[ LULUS ] Header sama dengan KOLOM_BERSIH (23 kolom) (ditemukan 23 kolom)
+[ LULUS ] Himpunan event_id identik dan unik (unik=11033, duplikat=0, selisih=0)
+[ LULUS ] Format event_date yyyy-MM-dd HH:mm:ss UTC dan sampel event_id 684 (valid=11033/11033, id_684=2008-08-01 00:00:00)
+[ LULUS ] Sebaran 21 tahun sesuai Lampiran B (tahun_unik=21, tahun_2010=1536, invalid=0)
+[ LULUS ] Sebaran 12 bulan sesuai Lampiran B (bulan_unik=12, juli=1294, invalid=0)
+[ LULUS ] Jumlah nilai kosong per kolom sesuai kontrak (23 kolom) (semua cocok)
+[ LULUS ] Statistik fatality_count dan injury_count (korban_terisi=9648, total_korban=31061, cedera_terisi=5359)
+[ LULUS ] Kolom sintetis is_synthetic=false dan source_event_id=event_id (false=11033, source_match=11033)
+[ LULUS ] Isi 13 kolom teks dan 7 record multiline utuh (C11) (selisih_teks=0, multiline_utuh=7/7)
+KESIMPULAN bersihkan S1: LULUS
