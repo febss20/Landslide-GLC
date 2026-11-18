@@ -1,0 +1,21 @@
+# Kartu T3a (Salin Skenario ke HDFS), 2026-11-18 05:09:04 UTC
+# Peran: Data Collection Engineer (M Gus Sairi - 23051204126)
+# Branch/Komit: data/t3a-hdfs @ b28bf27
+# Perintah: python scripts/salin_skenario_ke_hdfs.py --skenario semua --log docs/bukti/uas/T3a.log
+Target skenario   : s1, s2, s3, s4
+Sumber lokal      : D:\Tugas\Big Data\data\generated
+Akar HDFS (UAS)   : /glc/uas
+Mode              : salin-dan-verifikasi
+[ LULUS ] Berkas HDFS s1 tersedia (/glc/uas/s1/csv/data.csv) (ukuran=6060311)
+[ LULUS ] Ukuran byte s1 sama dengan lokal (lokal=6,060,311, hdfs=6,060,311)
+[ LULUS ] SHA-256 s1 sama dengan lokal (a309b5a89e01c4a942cd32177db49052212d4e86e3c12cb6ab5eb286efba6bab)
+[ LULUS ] Berkas HDFS s2 tersedia (/glc/uas/s2/csv/data.csv) (ukuran=60928456)
+[ LULUS ] Ukuran byte s2 sama dengan lokal (lokal=60,928,456, hdfs=60,928,456)
+[ LULUS ] SHA-256 s2 sama dengan lokal (e3cf0f5bc5e6c72a994d29b53002c3d65e3eacdfda7547eff2f12604a148b798)
+[ LULUS ] Berkas HDFS s3 tersedia (/glc/uas/s3/csv/data.csv) (ukuran=305227354)
+[ LULUS ] Ukuran byte s3 sama dengan lokal (lokal=305,227,354, hdfs=305,227,354)
+[ LULUS ] SHA-256 s3 sama dengan lokal (00b7fb5e97216d77b25a92fcd678db2f09931ef0d530a57946b6064f7687129a)
+[ LULUS ] Berkas HDFS s4 tersedia (/glc/uas/s4/csv/data.csv) (ukuran=610600567)
+[ LULUS ] Ukuran byte s4 sama dengan lokal (lokal=610,600,567, hdfs=610,600,567)
+[ LULUS ] SHA-256 s4 sama dengan lokal (0820229bc2adaabe7c45c7ceb64b4b21e85009aa7d55fa6406685db44b4dccfc)
+KESIMPULAN salin_skenario_ke_hdfs: LULUS
