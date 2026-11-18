@@ -173,3 +173,24 @@ Data masukan UTS dibekukan pada 1 November 2026. Perubahan satu byte pada CSV be
 | Hash acuan | `data/acuan/hash_baris_s1.csv`, 11.033 baris, SHA-256 berkas `31d8ac9fe3ec0a1c90bb44c29a9d89b74b437c6878c896221c84d44237569974` | `python scripts/hash_acuan.py periksa` pada tiga ekspor: 11.033 cocok |
 | Nilai kosong | 31 kolom, angka di `docs/angka-acuan.md` (misalnya `event_time` 11.033, `fatality_count` 1.385) | Pemeriksaan 7 pada `docs/bukti/roundtrip_*.md` |
 | Ruang lingkup | Hanya S1. Skenario S2 sampai S4 tidak dimuat di UTS (D16) | Bagian 4 berisi prototipe untuk UAS |
+
+---
+
+## 9. Dataset Bersih dan Skenario Volume UAS (S1–S4)
+
+Pada tahap UAS (Kartu T1 dan T2, mengacu ke keputusan `D28` dan `D30`), dataset dibersihkan menjadi skema **23 kolom (`KOLOM_BERSIH`)** dengan zona waktu sesi Spark `UTC` lewat `scripts/bersihkan.py`, lalu digandakan menjadi skenario **S2–S4** memakai `scripts/data/generate.py` dengan `--seed 42` dan rumus salinan `event_id = event_id_asli + k x 1.000.000` ($k = 1 \dots f - 1$). Seluruh berkas skenario lokal berada di `data/generated/` (dikecualikan dari Git via `.gitignore`).
+
+| Skenario | Faktor | Total Baris | Baris Asli / Sintetis | Ukuran Berkas | SHA-256 | Log Bukti |
+|:---:|:---:|---:|---:|---:|---|---|
+| **S1** (`s1.csv`) | 1x | 11.033 | 11.033 / 0 | 6.060.311 byte (5,78 MB) | `a309b5a89e01c4a942cd32177db49052212d4e86e3c12cb6ab5eb286efba6bab` | `docs/bukti/uas/T1_s1.log` |
+| **S2** (`s2.csv`) | 10x | 110.330 | 11.033 / 99.297 | 60.928.456 byte (58,11 MB) | `e3cf0f5bc5e6c72a994d29b53002c3d65e3eacdfda7547eff2f12604a148b798` | `docs/bukti/uas/T2_s2.log` |
+| **S3** (`s3.csv`) | 50x | 551.650 | 11.033 / 540.617 | 305.227.354 byte (291,09 MB) | `00b7fb5e97216d77b25a92fcd678db2f09931ef0d530a57946b6064f7687129a` | `docs/bukti/uas/T2_s3.log` |
+| **S4** (`s4.csv`) | 100x | 1.103.300 | 11.033 / 1.092.267 | 610.600.567 byte (582,31 MB) | `0820229bc2adaabe7c45c7ceb64b4b21e85009aa7d55fa6406685db44b4dccfc` | `docs/bukti/uas/T2_s4.log` |
+
+### Ringkasan Pemeriksaan Invarian UAS (`C10`, `C11`, `C12`)
+
+- **Identitas awalan S1:** `11.033` baris pertama pada `s2.csv`, `s3.csv`, dan `s4.csv` terbukti 100% identik byte dengan `s1.csv` (`is_synthetic=false`, `source_event_id=event_id`), termasuk `7` record multiline dan seluruh nilai kosong (`null` ditulis sebagai sel kosong).
+- **Invarian volume & korban jiwa:** Total `fatality_count` terisi dan jumlahnya tepat kelipatan faktor skenario: S1 `31.061` (`9.648` terisi), S2 `310.610` (`96.480` terisi), S3 `1.553.050` (`482.400` terisi), dan S4 `3.106.100` (`964.800` terisi).
+- **Invarian distribusi & batas salinan:** Sebaran per `tahun` (`21` nilai), `country_code`, dan `landslide_category` tepat $f$ kali S1; tanggal salinan tetap pada tahun dan jam asal dengan `bulan` diperbarui; koordinat salinan bergeser $\le 0,5^\circ$ dengan `latitude` pada `[-90, 90]` dan `longitude` pada `[-180, 180]`.
+- **Determinisme:** Pengulangan pembangkitan S2 dengan `--seed 42` menghasilkan SHA-256 identik (`e3cf0f5bc5e6c72a994d29b53002c3d65e3eacdfda7547eff2f12604a148b798`).
+

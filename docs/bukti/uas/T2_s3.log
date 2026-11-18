@@ -1,0 +1,20 @@
+# Kartu T2 (Pemeriksaan Skenario S3), 2026-11-18 04:49:48 UTC
+# Peran: Data Collection Engineer (M Gus Sairi - 23051204126)
+# Branch/Komit: data/t2-generator @ f058c85
+# Perintah: python scripts/data/periksa_skenario.py --skenario s3 --log docs/bukti/uas/T2_s3.log
+Skenario          : s3 (50x)
+Sumber S1         : /app/data/generated/s1.csv
+Berkas target     : /app/data/generated/s3.csv
+Ukuran target     : 305,227,354 byte (291.09 MB)
+SHA-256 target    : 00b7fb5e97216d77b25a92fcd678db2f09931ef0d530a57946b6064f7687129a
+[ LULUS ] Jumlah baris 551,650 dan format LF UTF-8 (baris=551650, kosong=0, salah_kolom=0, cr=False)
+[ LULUS ] event_id unik tanpa duplikat (unik=551650, duplikat=0)
+[ LULUS ] 11,033 baris pertama identik byte dengan S1 (prefix_identik=True, false=11033, src_match=11033)
+[ LULUS ] Rumus salinan event_id (basis 1,000,000) (pelanggaran=0)
+[ LULUS ] is_synthetic true pada 540,617 baris salinan (asli_false=11033, salinan_true=540617)
+[ LULUS ] Total korban jiwa 1,553,050 (50x S1) (terisi=482400, total=1553050, invalid=0)
+[ LULUS ] Sebaran per tahun, country_code, landslide_category tepat 50x S1 (tahun_ok=True, negara_ok=True, kategori_ok=True)
+[ LULUS ] Tanggal salinan dalam tahun/jam sama, hari 1-28, dan bulan terbarui (pelanggaran=0)
+[ LULUS ] Koordinat salinan dalam batas dan geseran <= 0.5 derajat (pelanggaran=0)
+[ LULUS ] 16 kolom lain identik dengan baris asal (pelanggaran=0)
+KESIMPULAN periksa_skenario s3: LULUS
