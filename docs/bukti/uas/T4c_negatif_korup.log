@@ -1,0 +1,22 @@
+# Tanggal UTC 2026-11-21T06:21:13.844088+00:00
+# Pelaksana Project Lead bersama asisten, peran Performance Analyst
+# Komit tidak tersedia di container
+# Perintah python parquet/revisi.py --skenario s1 --putaran r5 --jalur-tabel uji_negatif_t4c_parquet --prefix-koreksi koreksi_uji_t4c --lewati-cek-baris-antara --log docs/bukti/uas/T4c_negatif_korup.log
+# UAS_ROOT=/glc/uas_plan
+# AGREGAT_ROOT=/glc/agregat_plan
+# REDIS_DB_UAS=2
+# SHA256 kode parquet/revisi.py 4c72ea10bc61a405684fb04744174d8fbaf5dcf333525d4cb5dfe0936bfd31c7
+# SHA256 kode parquet/salin_versi.py 1b188cc78923f102aeb8b5cdde0fc0bc600ab39df90090855225d7cdbeafdf48
+# SHA256 kode common/config.py d7b0c9d13d7ebe99ee86bb9646b176cbe9c0db5e20dce8abea244576abbf1045
+# SHA256 kode common/kolom.py d4af00b1c7bb5a07e59e9f8f94cd3e7cc417afda9dd98226d8adbcb1f6541553
+# SHA256 kode common/spark.py 945527fe2e9b17e4f536846bca43107ed1c7d7ddb8193a5747f4a6f423db076b
+# Target hdfs://namenode:8020/glc/uas_plan/s1/uji_negatif_t4c_parquet varian=tersebar tabel=utama putaran=r5 catat=False
+# s1 parquet r5 (tersebar): tahun_kena=16 baris_koreksi=1103 baris_partisi_ulang=11027 file+=16 file-=16 detik=3.624
+[ LULUS ] s1 Q5-K2 r5 baris koreksi sama dengan T4a: koreksi=1103 target=1103
+[ LULUS ] s1 Q5-K3 r5 file ditambah dan dihapus positif: file_ditambah=16 file_dihapus=16
+[ LULUS ] s1 K3 r5 partisi lain tidak disentuh: partisi_lain=5 mtime_tetap=True
+[ LULUS ] s1 K4 r5 jalur antara bersih: antara_bersih=True
+[ LULUS ] s1 K2 jumlah baris Parquet sesudah R5 tetap 11.033 x f: baris=11033 target=11033
+[ GAGAL ] s1 K1 exceptAll dua arah antara Parquet sesudah R5 dan Delta v5: parquet_minus_delta=1 delta_minus_parquet=1
+KESIMPULAN T4c: GAGAL
+# Kode keluar 1

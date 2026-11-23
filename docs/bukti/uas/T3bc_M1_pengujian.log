@@ -1,0 +1,29 @@
+﻿# Tanggal UTC 2026-11-21T02:34:46Z
+# Pelaksana Project Lead bersama asisten, peran Storage Engineer B, Performance Analyst, dan Storage Engineer A
+# Komit 81afb5b0be9259f5b222305f15370a2bfe5c3c48
+# Perintah python -B -m unittest discover -s tests
+sssss......................................................F.............................................................................ss...................
+======================================================================
+FAIL: test_bukti_dan_kode_asli_lulus (test_periksa_penutupan.UjiPadaRepositoriAsli)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\KULIAH\KULIAH Y4\BIGDATA\longsor-glc-v2\tests\test_periksa_penutupan.py", line 368, in test_bukti_dan_kode_asli_lulus
+    self.assertEqual(pp.main(str(ROOT)), 0)
+AssertionError: 1 != 0
+System.Management.Automation.RemoteException
+----------------------------------------------------------------------
+Ran 158 tests in 30.981s
+System.Management.Automation.RemoteException
+FAILED (failures=1, skipped=7)
+# Kode keluar 1
+
+# Uji unit khusus kartu M1, T3b, T3c
+# Tanggal UTC 2026-11-21T02:36:00Z
+# Komit 81afb5b0be9259f5b222305f15370a2bfe5c3c48
+# Perintah python -B -m unittest tests.test_docker_stats tests.test_muat_skenario
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 0.060s
+System.Management.Automation.RemoteException
+OK
+# Kode keluar 0

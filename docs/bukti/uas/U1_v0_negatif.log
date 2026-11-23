@@ -1,0 +1,15 @@
+# Tanggal UTC 2026-11-21T03:44:59.757702+00:00
+# Pelaksana Project Lead bersama asisten, peran Performance Analyst
+# Komit fbd903c0156e99932c573bc3780133067df12208
+# Perintah python benchmark/ukuran.py --periksa logs/u1_negatif_ukuran.csv --tahap-wajib v0 --log docs/bukti/uas/U1_v0_negatif.log
+# UAS_ROOT=/glc/uas_plan
+# AGREGAT_ROOT=/glc/agregat_plan
+# REDIS_DB_UAS=2
+# SHA256 kode benchmark/ukuran.py 7ad2710494f3944c4c6817fe2698f1af4b0cc65d7d3e048b7f6edc26fca84c37
+# SHA256 kode common/config.py d7b0c9d13d7ebe99ee86bb9646b176cbe9c0db5e20dce8abea244576abbf1045
+# SHA256 kode benchmark/catat.py 422b2395aa60c0689eb0bb61469f96b48c19bf7f59f854a9ec9dacdc7993f679
+[ LULUS ] K1 kelengkapan: baris=11 wajib=9 hilang=0 contoh=[]
+[ GAGAL ] K2 Delta tidak mengecil: turun=['s1:r1(149681)>r2(79242)']
+[ LULUS ] K3 rasio dan komponen ukuran: diperiksa=11 salah=0 contoh=[]
+KESIMPULAN U1: GAGAL
+# Kode keluar 1

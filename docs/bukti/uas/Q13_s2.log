@@ -1,0 +1,353 @@
+# Tanggal UTC 2026-11-23T02:39:36.416660+00:00
+# Pelaksana Project Lead bersama asisten, peran Performance Analyst dan Storage Engineer A
+# Komit tidak tersedia di container
+# Perintah python benchmark/q1_q3.py --skenario s2 --storage redis --cache hangat --catat --log docs/bukti/uas/Q13_s2.log
+# UAS_ROOT=/glc/uas_demo
+# AGREGAT_ROOT=/glc/agregat_demo
+# REDIS_DB_UAS=3
+# SHA256 kode benchmark/q1_q3.py 4d60f166cbc2f8e647738e7028ac09fcd7d6489b1ae20f2a2ef7f6ae89c3ff25
+# SHA256 kode common/config.py 22cb881bad91b6719776052e32d3a1967dea8f423c740755cfc84903bbcd00de
+# SHA256 kode common/spark.py 15b1d111f361840bae69ca5fff26d0cf44ab3149b47e12efc86056d12000c02f
+# SHA256 kode benchmark/catat.py 76decc0dc98d8778302c87dfc38d111330ef1adb8ed03d6f063c177f3a64c8c1
+# Skenario=s2 storage=redis cache=hangat anchor_event_id=9004924
+# Sumber Delta=hdfs://namenode:8020/glc/uas_demo/s2/delta Parquet=hdfs://namenode:8020/glc/uas_demo/s2/parquet Redis=db3 glc:v5
+[ LULUS ] s2 redis hangat K1 Q1 sama di tiga storage: redis==delta:True delta==parquet:True tidak_kosong:True
+[ LULUS ] s2 redis hangat K1 Q2g sama di tiga storage: redis==delta:True delta==parquet:True tidak_kosong:True
+[ LULUS ] s2 redis hangat K1 Q2n sama di tiga storage: redis==delta:True delta==parquet:True tidak_kosong:True
+[ LULUS ] s2 redis hangat K1 Q3 sama di tiga storage: redis==delta:True delta==parquet:True tidak_kosong:True
+[ LULUS ] s2 redis hangat K2 Q1 s2 korban untuk 9004924: terbaca=5000 target=5000
+# Q1 pemanasan: ms=0.380 baris_hasil=1
+# Q1 hangat 1/10: ms=0.359 baris_hasil=1
+# Q1 hangat 2/10: ms=0.274 baris_hasil=1
+# Q1 hangat 3/10: ms=0.254 baris_hasil=1
+# Q1 hangat 4/10: ms=0.287 baris_hasil=1
+# Q1 hangat 5/10: ms=0.288 baris_hasil=1
+# Q1 hangat 6/10: ms=0.229 baris_hasil=1
+# Q1 hangat 7/10: ms=0.247 baris_hasil=1
+# Q1 hangat 8/10: ms=0.295 baris_hasil=1
+# Q1 hangat 9/10: ms=0.203 baris_hasil=1
+# Q1 hangat 10/10: ms=0.328 baris_hasil=1
+# Q2g pemanasan: ms=0.468 baris_hasil=10
+# Q2g hangat 1/10: ms=0.312 baris_hasil=10
+# Q2g hangat 2/10: ms=0.317 baris_hasil=10
+# Q2g hangat 3/10: ms=0.290 baris_hasil=10
+# Q2g hangat 4/10: ms=0.324 baris_hasil=10
+# Q2g hangat 5/10: ms=0.256 baris_hasil=10
+# Q2g hangat 6/10: ms=0.270 baris_hasil=10
+# Q2g hangat 7/10: ms=0.336 baris_hasil=10
+# Q2g hangat 8/10: ms=0.266 baris_hasil=10
+# Q2g hangat 9/10: ms=0.398 baris_hasil=10
+# Q2g hangat 10/10: ms=0.306 baris_hasil=10
+# Q2n pemanasan: ms=0.389 baris_hasil=10
+# Q2n hangat 1/10: ms=0.290 baris_hasil=10
+# Q2n hangat 2/10: ms=0.322 baris_hasil=10
+# Q2n hangat 3/10: ms=0.351 baris_hasil=10
+# Q2n hangat 4/10: ms=0.249 baris_hasil=10
+# Q2n hangat 5/10: ms=0.216 baris_hasil=10
+# Q2n hangat 6/10: ms=0.213 baris_hasil=10
+# Q2n hangat 7/10: ms=0.179 baris_hasil=10
+# Q2n hangat 8/10: ms=0.196 baris_hasil=10
+# Q2n hangat 9/10: ms=0.170 baris_hasil=10
+# Q2n hangat 10/10: ms=0.189 baris_hasil=10
+# Q3 pemanasan: ms=0.295 baris_hasil=20
+# Q3 hangat 1/10: ms=0.390 baris_hasil=20
+# Q3 hangat 2/10: ms=0.338 baris_hasil=20
+# Q3 hangat 3/10: ms=0.272 baris_hasil=20
+# Q3 hangat 4/10: ms=0.295 baris_hasil=20
+# Q3 hangat 5/10: ms=0.295 baris_hasil=20
+# Q3 hangat 6/10: ms=0.318 baris_hasil=20
+# Q3 hangat 7/10: ms=0.294 baris_hasil=20
+# Q3 hangat 8/10: ms=0.572 baris_hasil=20
+# Q3 hangat 9/10: ms=0.342 baris_hasil=20
+# Q3 hangat 10/10: ms=0.473 baris_hasil=20
+# Tercatat 44 baris di results/q1_q3.csv
+KESIMPULAN Q1_Q3: LULUS
+# Kode keluar 0
+# Tanggal UTC 2026-11-23T02:39:58.946883+00:00
+# Pelaksana Project Lead bersama asisten, peran Performance Analyst dan Storage Engineer A
+# Komit tidak tersedia di container
+# Perintah python benchmark/q1_q3.py --skenario s2 --storage delta --cache hangat --catat --log docs/bukti/uas/Q13_s2.log
+# UAS_ROOT=/glc/uas_demo
+# AGREGAT_ROOT=/glc/agregat_demo
+# REDIS_DB_UAS=3
+# SHA256 kode benchmark/q1_q3.py 4d60f166cbc2f8e647738e7028ac09fcd7d6489b1ae20f2a2ef7f6ae89c3ff25
+# SHA256 kode common/config.py 22cb881bad91b6719776052e32d3a1967dea8f423c740755cfc84903bbcd00de
+# SHA256 kode common/spark.py 15b1d111f361840bae69ca5fff26d0cf44ab3149b47e12efc86056d12000c02f
+# SHA256 kode benchmark/catat.py 76decc0dc98d8778302c87dfc38d111330ef1adb8ed03d6f063c177f3a64c8c1
+# Skenario=s2 storage=delta cache=hangat anchor_event_id=9004924
+# Sumber Delta=hdfs://namenode:8020/glc/uas_demo/s2/delta Parquet=hdfs://namenode:8020/glc/uas_demo/s2/parquet Redis=db3 glc:v5
+# startup Spark: ms=5414.343
+[ LULUS ] s2 delta hangat K1 Q1 sama di tiga storage: redis==delta:True delta==parquet:True tidak_kosong:True
+[ LULUS ] s2 delta hangat K1 Q2g sama di tiga storage: redis==delta:True delta==parquet:True tidak_kosong:True
+[ LULUS ] s2 delta hangat K1 Q2n sama di tiga storage: redis==delta:True delta==parquet:True tidak_kosong:True
+[ LULUS ] s2 delta hangat K1 Q3 sama di tiga storage: redis==delta:True delta==parquet:True tidak_kosong:True
+[ LULUS ] s2 delta hangat K2 Q1 s2 korban untuk 9004924: terbaca=5000 target=5000
+# Q1 pemanasan: ms=692.106 baris_hasil=1
+# Q1 hangat 1/10: ms=628.974 baris_hasil=1
+# Q1 hangat 2/10: ms=624.209 baris_hasil=1
+# Q1 hangat 3/10: ms=588.147 baris_hasil=1
+# Q1 hangat 4/10: ms=600.365 baris_hasil=1
+# Q1 hangat 5/10: ms=582.240 baris_hasil=1
+# Q1 hangat 6/10: ms=602.539 baris_hasil=1
+# Q1 hangat 7/10: ms=557.931 baris_hasil=1
+# Q1 hangat 8/10: ms=511.888 baris_hasil=1
+# Q1 hangat 9/10: ms=530.254 baris_hasil=1
+# Q1 hangat 10/10: ms=564.019 baris_hasil=1
+# Q2g pemanasan: ms=501.150 baris_hasil=10
+# Q2g hangat 1/10: ms=488.444 baris_hasil=10
+# Q2g hangat 2/10: ms=501.005 baris_hasil=10
+# Q2g hangat 3/10: ms=518.390 baris_hasil=10
+# Q2g hangat 4/10: ms=521.108 baris_hasil=10
+# Q2g hangat 5/10: ms=458.299 baris_hasil=10
+# Q2g hangat 6/10: ms=453.141 baris_hasil=10
+# Q2g hangat 7/10: ms=474.959 baris_hasil=10
+# Q2g hangat 8/10: ms=442.105 baris_hasil=10
+# Q2g hangat 9/10: ms=394.097 baris_hasil=10
+# Q2g hangat 10/10: ms=408.422 baris_hasil=10
+# Q2n pemanasan: ms=382.922 baris_hasil=10
+# Q2n hangat 1/10: ms=415.492 baris_hasil=10
+# Q2n hangat 2/10: ms=532.481 baris_hasil=10
+# Q2n hangat 3/10: ms=432.167 baris_hasil=10
+# Q2n hangat 4/10: ms=427.325 baris_hasil=10
+# Q2n hangat 5/10: ms=349.504 baris_hasil=10
+# Q2n hangat 6/10: ms=383.595 baris_hasil=10
+# Q2n hangat 7/10: ms=402.629 baris_hasil=10
+# Q2n hangat 8/10: ms=367.588 baris_hasil=10
+# Q2n hangat 9/10: ms=368.612 baris_hasil=10
+# Q2n hangat 10/10: ms=348.690 baris_hasil=10
+# Q3 pemanasan: ms=736.672 baris_hasil=20
+# Q3 hangat 1/10: ms=872.759 baris_hasil=20
+# Q3 hangat 2/10: ms=775.387 baris_hasil=20
+# Q3 hangat 3/10: ms=892.597 baris_hasil=20
+# Q3 hangat 4/10: ms=760.829 baris_hasil=20
+# Q3 hangat 5/10: ms=690.538 baris_hasil=20
+# Q3 hangat 6/10: ms=751.758 baris_hasil=20
+# Q3 hangat 7/10: ms=653.605 baris_hasil=20
+# Q3 hangat 8/10: ms=703.088 baris_hasil=20
+# Q3 hangat 9/10: ms=655.541 baris_hasil=20
+# Q3 hangat 10/10: ms=655.699 baris_hasil=20
+# Tercatat 45 baris di results/q1_q3.csv
+KESIMPULAN Q1_Q3: LULUS
+# Kode keluar 0
+# Tanggal UTC 2026-11-23T02:40:45.363837+00:00
+# Pelaksana Project Lead bersama asisten, peran Performance Analyst dan Storage Engineer A
+# Komit tidak tersedia di container
+# Perintah python benchmark/q1_q3.py --skenario s2 --storage parquet --cache hangat --catat --log docs/bukti/uas/Q13_s2.log
+# UAS_ROOT=/glc/uas_demo
+# AGREGAT_ROOT=/glc/agregat_demo
+# REDIS_DB_UAS=3
+# SHA256 kode benchmark/q1_q3.py 4d60f166cbc2f8e647738e7028ac09fcd7d6489b1ae20f2a2ef7f6ae89c3ff25
+# SHA256 kode common/config.py 22cb881bad91b6719776052e32d3a1967dea8f423c740755cfc84903bbcd00de
+# SHA256 kode common/spark.py 15b1d111f361840bae69ca5fff26d0cf44ab3149b47e12efc86056d12000c02f
+# SHA256 kode benchmark/catat.py 76decc0dc98d8778302c87dfc38d111330ef1adb8ed03d6f063c177f3a64c8c1
+# Skenario=s2 storage=parquet cache=hangat anchor_event_id=9004924
+# Sumber Delta=hdfs://namenode:8020/glc/uas_demo/s2/delta Parquet=hdfs://namenode:8020/glc/uas_demo/s2/parquet Redis=db3 glc:v5
+# startup Spark: ms=5321.462
+[ LULUS ] s2 parquet hangat K1 Q1 sama di tiga storage: redis==delta:True delta==parquet:True tidak_kosong:True
+[ LULUS ] s2 parquet hangat K1 Q2g sama di tiga storage: redis==delta:True delta==parquet:True tidak_kosong:True
+[ LULUS ] s2 parquet hangat K1 Q2n sama di tiga storage: redis==delta:True delta==parquet:True tidak_kosong:True
+[ LULUS ] s2 parquet hangat K1 Q3 sama di tiga storage: redis==delta:True delta==parquet:True tidak_kosong:True
+[ LULUS ] s2 parquet hangat K2 Q1 s2 korban untuk 9004924: terbaca=5000 target=5000
+# Q1 pemanasan: ms=302.010 baris_hasil=1
+# Q1 hangat 1/10: ms=282.643 baris_hasil=1
+# Q1 hangat 2/10: ms=320.935 baris_hasil=1
+# Q1 hangat 3/10: ms=283.292 baris_hasil=1
+# Q1 hangat 4/10: ms=268.301 baris_hasil=1
+# Q1 hangat 5/10: ms=334.982 baris_hasil=1
+# Q1 hangat 6/10: ms=367.012 baris_hasil=1
+# Q1 hangat 7/10: ms=320.398 baris_hasil=1
+# Q1 hangat 8/10: ms=304.724 baris_hasil=1
+# Q1 hangat 9/10: ms=309.643 baris_hasil=1
+# Q1 hangat 10/10: ms=267.909 baris_hasil=1
+# Q2g pemanasan: ms=237.423 baris_hasil=10
+# Q2g hangat 1/10: ms=273.508 baris_hasil=10
+# Q2g hangat 2/10: ms=215.792 baris_hasil=10
+# Q2g hangat 3/10: ms=212.741 baris_hasil=10
+# Q2g hangat 4/10: ms=197.939 baris_hasil=10
+# Q2g hangat 5/10: ms=208.522 baris_hasil=10
+# Q2g hangat 6/10: ms=260.906 baris_hasil=10
+# Q2g hangat 7/10: ms=224.495 baris_hasil=10
+# Q2g hangat 8/10: ms=202.817 baris_hasil=10
+# Q2g hangat 9/10: ms=201.156 baris_hasil=10
+# Q2g hangat 10/10: ms=209.810 baris_hasil=10
+# Q2n pemanasan: ms=255.032 baris_hasil=10
+# Q2n hangat 1/10: ms=212.621 baris_hasil=10
+# Q2n hangat 2/10: ms=207.144 baris_hasil=10
+# Q2n hangat 3/10: ms=210.882 baris_hasil=10
+# Q2n hangat 4/10: ms=246.610 baris_hasil=10
+# Q2n hangat 5/10: ms=236.581 baris_hasil=10
+# Q2n hangat 6/10: ms=204.243 baris_hasil=10
+# Q2n hangat 7/10: ms=193.772 baris_hasil=10
+# Q2n hangat 8/10: ms=182.707 baris_hasil=10
+# Q2n hangat 9/10: ms=209.965 baris_hasil=10
+# Q2n hangat 10/10: ms=196.814 baris_hasil=10
+# Q3 pemanasan: ms=379.646 baris_hasil=20
+# Q3 hangat 1/10: ms=424.816 baris_hasil=20
+# Q3 hangat 2/10: ms=392.840 baris_hasil=20
+# Q3 hangat 3/10: ms=388.929 baris_hasil=20
+# Q3 hangat 4/10: ms=373.992 baris_hasil=20
+# Q3 hangat 5/10: ms=338.268 baris_hasil=20
+# Q3 hangat 6/10: ms=340.016 baris_hasil=20
+# Q3 hangat 7/10: ms=393.032 baris_hasil=20
+# Q3 hangat 8/10: ms=314.742 baris_hasil=20
+# Q3 hangat 9/10: ms=311.593 baris_hasil=20
+# Q3 hangat 10/10: ms=338.890 baris_hasil=20
+# Tercatat 45 baris di results/q1_q3.csv
+KESIMPULAN Q1_Q3: LULUS
+# Kode keluar 0
+# Tanggal UTC 2026-11-23T02:41:20.902515+00:00
+# Pelaksana Project Lead bersama asisten, peran Performance Analyst dan Storage Engineer A
+# Komit tidak tersedia di container
+# Perintah python benchmark/q1_q3.py --skenario s2 --storage delta --cache dingin --ulangan-ke 1 --catat --log docs/bukti/uas/Q13_s2.log
+# UAS_ROOT=/glc/uas_demo
+# AGREGAT_ROOT=/glc/agregat_demo
+# REDIS_DB_UAS=3
+# SHA256 kode benchmark/q1_q3.py 4d60f166cbc2f8e647738e7028ac09fcd7d6489b1ae20f2a2ef7f6ae89c3ff25
+# SHA256 kode common/config.py 22cb881bad91b6719776052e32d3a1967dea8f423c740755cfc84903bbcd00de
+# SHA256 kode common/spark.py 15b1d111f361840bae69ca5fff26d0cf44ab3149b47e12efc86056d12000c02f
+# SHA256 kode benchmark/catat.py 76decc0dc98d8778302c87dfc38d111330ef1adb8ed03d6f063c177f3a64c8c1
+# Skenario=s2 storage=delta cache=dingin anchor_event_id=9004924
+# Sumber Delta=hdfs://namenode:8020/glc/uas_demo/s2/delta Parquet=hdfs://namenode:8020/glc/uas_demo/s2/parquet Redis=db3 glc:v5
+# startup Spark dingin ulangan_ke=1: ms=5481.650
+# Q1 dingin ulangan_ke=1: ms=6775.670 baris_hasil=1
+# Q2g dingin ulangan_ke=1: ms=1069.025 baris_hasil=10
+# Q2n dingin ulangan_ke=1: ms=831.027 baris_hasil=10
+# Q3 dingin ulangan_ke=1: ms=1696.086 baris_hasil=20
+[ LULUS ] s2 delta dingin K1 Q1 sama di tiga storage: redis==delta:True delta==parquet:True tidak_kosong:True
+[ LULUS ] s2 delta dingin K1 Q2g sama di tiga storage: redis==delta:True delta==parquet:True tidak_kosong:True
+[ LULUS ] s2 delta dingin K1 Q2n sama di tiga storage: redis==delta:True delta==parquet:True tidak_kosong:True
+[ LULUS ] s2 delta dingin K1 Q3 sama di tiga storage: redis==delta:True delta==parquet:True tidak_kosong:True
+[ LULUS ] s2 delta dingin K2 Q1 s2 korban untuk 9004924: terbaca=5000 target=5000
+# Tercatat 5 baris di results/q1_q3.csv
+KESIMPULAN Q1_Q3: LULUS
+# Kode keluar 0
+# Tanggal UTC 2026-11-23T02:41:42.842425+00:00
+# Pelaksana Project Lead bersama asisten, peran Performance Analyst dan Storage Engineer A
+# Komit tidak tersedia di container
+# Perintah python benchmark/q1_q3.py --skenario s2 --storage parquet --cache dingin --ulangan-ke 1 --catat --log docs/bukti/uas/Q13_s2.log
+# UAS_ROOT=/glc/uas_demo
+# AGREGAT_ROOT=/glc/agregat_demo
+# REDIS_DB_UAS=3
+# SHA256 kode benchmark/q1_q3.py 4d60f166cbc2f8e647738e7028ac09fcd7d6489b1ae20f2a2ef7f6ae89c3ff25
+# SHA256 kode common/config.py 22cb881bad91b6719776052e32d3a1967dea8f423c740755cfc84903bbcd00de
+# SHA256 kode common/spark.py 15b1d111f361840bae69ca5fff26d0cf44ab3149b47e12efc86056d12000c02f
+# SHA256 kode benchmark/catat.py 76decc0dc98d8778302c87dfc38d111330ef1adb8ed03d6f063c177f3a64c8c1
+# Skenario=s2 storage=parquet cache=dingin anchor_event_id=9004924
+# Sumber Delta=hdfs://namenode:8020/glc/uas_demo/s2/delta Parquet=hdfs://namenode:8020/glc/uas_demo/s2/parquet Redis=db3 glc:v5
+# startup Spark dingin ulangan_ke=1: ms=5487.128
+# Q1 dingin ulangan_ke=1: ms=1315.805 baris_hasil=1
+# Q2g dingin ulangan_ke=1: ms=582.524 baris_hasil=10
+# Q2n dingin ulangan_ke=1: ms=502.754 baris_hasil=10
+# Q3 dingin ulangan_ke=1: ms=1378.908 baris_hasil=20
+[ LULUS ] s2 parquet dingin K1 Q1 sama di tiga storage: redis==delta:True delta==parquet:True tidak_kosong:True
+[ LULUS ] s2 parquet dingin K1 Q2g sama di tiga storage: redis==delta:True delta==parquet:True tidak_kosong:True
+[ LULUS ] s2 parquet dingin K1 Q2n sama di tiga storage: redis==delta:True delta==parquet:True tidak_kosong:True
+[ LULUS ] s2 parquet dingin K1 Q3 sama di tiga storage: redis==delta:True delta==parquet:True tidak_kosong:True
+[ LULUS ] s2 parquet dingin K2 Q1 s2 korban untuk 9004924: terbaca=5000 target=5000
+# Tercatat 5 baris di results/q1_q3.csv
+KESIMPULAN Q1_Q3: LULUS
+# Kode keluar 0
+# Tanggal UTC 2026-11-23T02:42:06.887226+00:00
+# Pelaksana Project Lead bersama asisten, peran Performance Analyst dan Storage Engineer A
+# Komit tidak tersedia di container
+# Perintah python benchmark/q1_q3.py --skenario s2 --storage delta --cache dingin --ulangan-ke 2 --catat --log docs/bukti/uas/Q13_s2.log
+# UAS_ROOT=/glc/uas_demo
+# AGREGAT_ROOT=/glc/agregat_demo
+# REDIS_DB_UAS=3
+# SHA256 kode benchmark/q1_q3.py 4d60f166cbc2f8e647738e7028ac09fcd7d6489b1ae20f2a2ef7f6ae89c3ff25
+# SHA256 kode common/config.py 22cb881bad91b6719776052e32d3a1967dea8f423c740755cfc84903bbcd00de
+# SHA256 kode common/spark.py 15b1d111f361840bae69ca5fff26d0cf44ab3149b47e12efc86056d12000c02f
+# SHA256 kode benchmark/catat.py 76decc0dc98d8778302c87dfc38d111330ef1adb8ed03d6f063c177f3a64c8c1
+# Skenario=s2 storage=delta cache=dingin anchor_event_id=9004924
+# Sumber Delta=hdfs://namenode:8020/glc/uas_demo/s2/delta Parquet=hdfs://namenode:8020/glc/uas_demo/s2/parquet Redis=db3 glc:v5
+# startup Spark dingin ulangan_ke=2: ms=5190.394
+# Q1 dingin ulangan_ke=2: ms=6803.520 baris_hasil=1
+# Q2g dingin ulangan_ke=2: ms=1070.573 baris_hasil=10
+# Q2n dingin ulangan_ke=2: ms=816.437 baris_hasil=10
+# Q3 dingin ulangan_ke=2: ms=1625.143 baris_hasil=20
+[ LULUS ] s2 delta dingin K1 Q1 sama di tiga storage: redis==delta:True delta==parquet:True tidak_kosong:True
+[ LULUS ] s2 delta dingin K1 Q2g sama di tiga storage: redis==delta:True delta==parquet:True tidak_kosong:True
+[ LULUS ] s2 delta dingin K1 Q2n sama di tiga storage: redis==delta:True delta==parquet:True tidak_kosong:True
+[ LULUS ] s2 delta dingin K1 Q3 sama di tiga storage: redis==delta:True delta==parquet:True tidak_kosong:True
+[ LULUS ] s2 delta dingin K2 Q1 s2 korban untuk 9004924: terbaca=5000 target=5000
+# Tercatat 5 baris di results/q1_q3.csv
+KESIMPULAN Q1_Q3: LULUS
+# Kode keluar 0
+# Tanggal UTC 2026-11-23T02:42:26.456914+00:00
+# Pelaksana Project Lead bersama asisten, peran Performance Analyst dan Storage Engineer A
+# Komit tidak tersedia di container
+# Perintah python benchmark/q1_q3.py --skenario s2 --storage parquet --cache dingin --ulangan-ke 2 --catat --log docs/bukti/uas/Q13_s2.log
+# UAS_ROOT=/glc/uas_demo
+# AGREGAT_ROOT=/glc/agregat_demo
+# REDIS_DB_UAS=3
+# SHA256 kode benchmark/q1_q3.py 4d60f166cbc2f8e647738e7028ac09fcd7d6489b1ae20f2a2ef7f6ae89c3ff25
+# SHA256 kode common/config.py 22cb881bad91b6719776052e32d3a1967dea8f423c740755cfc84903bbcd00de
+# SHA256 kode common/spark.py 15b1d111f361840bae69ca5fff26d0cf44ab3149b47e12efc86056d12000c02f
+# SHA256 kode benchmark/catat.py 76decc0dc98d8778302c87dfc38d111330ef1adb8ed03d6f063c177f3a64c8c1
+# Skenario=s2 storage=parquet cache=dingin anchor_event_id=9004924
+# Sumber Delta=hdfs://namenode:8020/glc/uas_demo/s2/delta Parquet=hdfs://namenode:8020/glc/uas_demo/s2/parquet Redis=db3 glc:v5
+# startup Spark dingin ulangan_ke=2: ms=5208.882
+# Q1 dingin ulangan_ke=2: ms=1391.484 baris_hasil=1
+# Q2g dingin ulangan_ke=2: ms=589.137 baris_hasil=10
+# Q2n dingin ulangan_ke=2: ms=433.021 baris_hasil=10
+# Q3 dingin ulangan_ke=2: ms=1532.900 baris_hasil=20
+[ LULUS ] s2 parquet dingin K1 Q1 sama di tiga storage: redis==delta:True delta==parquet:True tidak_kosong:True
+[ LULUS ] s2 parquet dingin K1 Q2g sama di tiga storage: redis==delta:True delta==parquet:True tidak_kosong:True
+[ LULUS ] s2 parquet dingin K1 Q2n sama di tiga storage: redis==delta:True delta==parquet:True tidak_kosong:True
+[ LULUS ] s2 parquet dingin K1 Q3 sama di tiga storage: redis==delta:True delta==parquet:True tidak_kosong:True
+[ LULUS ] s2 parquet dingin K2 Q1 s2 korban untuk 9004924: terbaca=5000 target=5000
+# Tercatat 5 baris di results/q1_q3.csv
+KESIMPULAN Q1_Q3: LULUS
+# Kode keluar 0
+# Tanggal UTC 2026-11-23T02:42:49.106153+00:00
+# Pelaksana Project Lead bersama asisten, peran Performance Analyst dan Storage Engineer A
+# Komit tidak tersedia di container
+# Perintah python benchmark/q1_q3.py --skenario s2 --storage delta --cache dingin --ulangan-ke 3 --catat --log docs/bukti/uas/Q13_s2.log
+# UAS_ROOT=/glc/uas_demo
+# AGREGAT_ROOT=/glc/agregat_demo
+# REDIS_DB_UAS=3
+# SHA256 kode benchmark/q1_q3.py 4d60f166cbc2f8e647738e7028ac09fcd7d6489b1ae20f2a2ef7f6ae89c3ff25
+# SHA256 kode common/config.py 22cb881bad91b6719776052e32d3a1967dea8f423c740755cfc84903bbcd00de
+# SHA256 kode common/spark.py 15b1d111f361840bae69ca5fff26d0cf44ab3149b47e12efc86056d12000c02f
+# SHA256 kode benchmark/catat.py 76decc0dc98d8778302c87dfc38d111330ef1adb8ed03d6f063c177f3a64c8c1
+# Skenario=s2 storage=delta cache=dingin anchor_event_id=9004924
+# Sumber Delta=hdfs://namenode:8020/glc/uas_demo/s2/delta Parquet=hdfs://namenode:8020/glc/uas_demo/s2/parquet Redis=db3 glc:v5
+# startup Spark dingin ulangan_ke=3: ms=5246.503
+# Q1 dingin ulangan_ke=3: ms=7018.963 baris_hasil=1
+# Q2g dingin ulangan_ke=3: ms=1060.517 baris_hasil=10
+# Q2n dingin ulangan_ke=3: ms=844.300 baris_hasil=10
+# Q3 dingin ulangan_ke=3: ms=1859.931 baris_hasil=20
+[ LULUS ] s2 delta dingin K1 Q1 sama di tiga storage: redis==delta:True delta==parquet:True tidak_kosong:True
+[ LULUS ] s2 delta dingin K1 Q2g sama di tiga storage: redis==delta:True delta==parquet:True tidak_kosong:True
+[ LULUS ] s2 delta dingin K1 Q2n sama di tiga storage: redis==delta:True delta==parquet:True tidak_kosong:True
+[ LULUS ] s2 delta dingin K1 Q3 sama di tiga storage: redis==delta:True delta==parquet:True tidak_kosong:True
+[ LULUS ] s2 delta dingin K2 Q1 s2 korban untuk 9004924: terbaca=5000 target=5000
+# Tercatat 5 baris di results/q1_q3.csv
+KESIMPULAN Q1_Q3: LULUS
+# Kode keluar 0
+# Tanggal UTC 2026-11-23T02:43:11.048731+00:00
+# Pelaksana Project Lead bersama asisten, peran Performance Analyst dan Storage Engineer A
+# Komit tidak tersedia di container
+# Perintah python benchmark/q1_q3.py --skenario s2 --storage parquet --cache dingin --ulangan-ke 3 --catat --log docs/bukti/uas/Q13_s2.log
+# UAS_ROOT=/glc/uas_demo
+# AGREGAT_ROOT=/glc/agregat_demo
+# REDIS_DB_UAS=3
+# SHA256 kode benchmark/q1_q3.py 4d60f166cbc2f8e647738e7028ac09fcd7d6489b1ae20f2a2ef7f6ae89c3ff25
+# SHA256 kode common/config.py 22cb881bad91b6719776052e32d3a1967dea8f423c740755cfc84903bbcd00de
+# SHA256 kode common/spark.py 15b1d111f361840bae69ca5fff26d0cf44ab3149b47e12efc86056d12000c02f
+# SHA256 kode benchmark/catat.py 76decc0dc98d8778302c87dfc38d111330ef1adb8ed03d6f063c177f3a64c8c1
+# Skenario=s2 storage=parquet cache=dingin anchor_event_id=9004924
+# Sumber Delta=hdfs://namenode:8020/glc/uas_demo/s2/delta Parquet=hdfs://namenode:8020/glc/uas_demo/s2/parquet Redis=db3 glc:v5
+# startup Spark dingin ulangan_ke=3: ms=5347.678
+# Q1 dingin ulangan_ke=3: ms=1447.986 baris_hasil=1
+# Q2g dingin ulangan_ke=3: ms=646.976 baris_hasil=10
+# Q2n dingin ulangan_ke=3: ms=524.239 baris_hasil=10
+# Q3 dingin ulangan_ke=3: ms=1290.304 baris_hasil=20
+[ LULUS ] s2 parquet dingin K1 Q1 sama di tiga storage: redis==delta:True delta==parquet:True tidak_kosong:True
+[ LULUS ] s2 parquet dingin K1 Q2g sama di tiga storage: redis==delta:True delta==parquet:True tidak_kosong:True
+[ LULUS ] s2 parquet dingin K1 Q2n sama di tiga storage: redis==delta:True delta==parquet:True tidak_kosong:True
+[ LULUS ] s2 parquet dingin K1 Q3 sama di tiga storage: redis==delta:True delta==parquet:True tidak_kosong:True
+[ LULUS ] s2 parquet dingin K2 Q1 s2 korban untuk 9004924: terbaca=5000 target=5000
+# Tercatat 5 baris di results/q1_q3.csv
+KESIMPULAN Q1_Q3: LULUS
+# Kode keluar 0

@@ -1,0 +1,28 @@
+﻿# Tanggal UTC 2026-11-21T05:29:56Z
+# Pelaksana Project Lead bersama asisten, peran Performance Analyst
+# Komit 94bb4e69411dfa69ab01c3beda9bd27d68aa6739
+# Uji gagal D1: memuat kubus agregat S2 tanpa filter baris asli (20.690 field, 110.330 kejadian) ke Redis DB 2 lalu menjalankan D1 K1
+# Perintah docker compose --profile dashboard exec -T -e REDIS_DB=2 -e REDIS_DB_UAS=2 dashboard python -m unittest -v tests.test_dashboard.UjiDashboardD1.test_d1_k1_v0_tanpa_filter_angka_utama_dan_cakupan
+# REDIS_DB_UAS=2
+test_d1_k1_v0_tanpa_filter_angka_utama_dan_cakupan (tests.test_dashboard.UjiDashboardD1.test_d1_k1_v0_tanpa_filter_angka_utama_dan_cakupan) ... 2026-11-21 05:29:58.156 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+FAIL
+System.Management.Automation.RemoteException
+======================================================================
+FAIL: test_d1_k1_v0_tanpa_filter_angka_utama_dan_cakupan (tests.test_dashboard.UjiDashboardD1.test_d1_k1_v0_tanpa_filter_angka_utama_dan_cakupan)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/app/tests/test_dashboard.py", line 211, in test_d1_k1_v0_tanpa_filter_angka_utama_dan_cakupan
+    self.assertEqual(metrik.get("Total kejadian"), "11.033")
+AssertionError: '110.330' != '11.033'
+- 110.330
+?    -  -
++ 11.033
+?   +
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+----------------------------------------------------------------------
+Ran 1 test in 1.388s
+System.Management.Automation.RemoteException
+FAILED (failures=1)
+KESIMPULAN D1 uji gagal: GAGAL sesuai harapan
+# Kode keluar 1

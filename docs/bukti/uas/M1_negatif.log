@@ -1,0 +1,11 @@
+# Tanggal UTC 2026-11-21T02:34:10.765049+00:00
+# Pelaksana Project Lead bersama asisten, peran Storage Engineer A
+# Komit 81afb5b0be9259f5b222305f15370a2bfe5c3c48
+# Perintah python benchmark/docker_stats.py --periksa logs/m1_uji_negatif_dashboard.csv --log docs/bukti/uas/M1_negatif.log
+# SHA256 kode benchmark/docker_stats.py 6db3c5802c5349d24717ca0a5a1fbc7fc53987b5a54b029d834ebb69cccaa62c
+[ LULUS ] K1 berkas dan sampel: baris=81 header_cocok=True
+[ LULUS ] K2 kerapatan sampel: selang_maks=3.000s batas=5.0s
+[ LULUS ] K3 empat container inti dan batas memori sama: container=['glc-uts-dashboard-1', 'glc-uts-datanode-1', 'glc-uts-namenode-1', 'glc-uts-redis-1', 'glc-uts-spark-1'] mem_batas_byte=[4294967296]
+[ GAGAL ] K4 dashboard mati: ditemukan=['glc-uts-dashboard-1']
+KESIMPULAN M1: GAGAL
+# Kode keluar 1

@@ -1,0 +1,15 @@
+﻿# Tanggal UTC 2026-11-21T08:18:57Z
+# Pelaksana Project Lead bersama asisten, peran Storage Engineer B dan Performance Analyst
+# Komit a3cd020da2f788e846cf36b9a4f454f7d4afa9b9
+# Perintah python -B -m unittest -v tests.test_time_travel
+test_penolakan_log_di_results (tests.test_time_travel.UjiTimeTravelQ6) ... ok
+test_q6_csv_beda_delta_parquet_gagal_k1 (tests.test_time_travel.UjiTimeTravelQ6) ... ok
+test_q6_csv_lengkap_lulus (tests.test_time_travel.UjiTimeTravelQ6) ... ok
+test_q6_csv_persiapan_parquet_kosong_gagal_k4 (tests.test_time_travel.UjiTimeTravelQ6) ... ok
+System.Management.Automation.RemoteException
+----------------------------------------------------------------------
+Ran 4 tests in 0.025s
+System.Management.Automation.RemoteException
+OK
+KESIMPULAN Q6 pengujian: LULUS
+# Kode keluar 0

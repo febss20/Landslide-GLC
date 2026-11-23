@@ -1,0 +1,72 @@
+# Tanggal UTC 2026-11-23T01:53:48.215481+00:00
+# Pelaksana Project Lead bersama asisten, peran Storage Engineer A
+# Komit b8fff2799c7e10dee41d24d83356d152f98ecb15
+# Perintah python benchmark/docker_stats.py --sesi Q5_terkumpul_s1 --mulai --log docs/bukti/uas/M1_q5_terkumpul.log
+# SHA256 kode benchmark/docker_stats.py ce8543f44ffe93c90501a5f91ac95a0df24b8e9ffc5cedc00fb55600196944ea
+[ LULUS ] Pencatat M1 mulai: sesi=Q5_terkumpul_s1 pid=2408 berkas=results/docker_stats/Q5_terkumpul_s1_20261123T015348Z.csv
+# Kode keluar 0
+# Tanggal UTC 2026-11-23T01:54:01.686573+00:00
+# Pelaksana Project Lead bersama asisten, peran Storage Engineer A
+# Komit b8fff2799c7e10dee41d24d83356d152f98ecb15
+# Perintah python benchmark/docker_stats.py --sesi Q5_terkumpul_s1 --berhenti --log docs/bukti/uas/M1_q5_terkumpul.log
+# SHA256 kode benchmark/docker_stats.py ce8543f44ffe93c90501a5f91ac95a0df24b8e9ffc5cedc00fb55600196944ea
+[ LULUS ] K1 berkas dan sampel: baris=28 header_cocok=True
+[ LULUS ] K2 kerapatan sampel: selang_maks=3.000s batas=5.0s
+[ LULUS ] K3 empat container inti dan batas memori sama: container=['glc-uts-datanode-1', 'glc-uts-namenode-1', 'glc-uts-redis-1', 'glc-uts-spark-1'] mem_batas_byte=[4294967296]
+[ LULUS ] K4 dashboard mati: tidak ada container dashboard
+KESIMPULAN M1: LULUS
+# Kode keluar 0
+# Tanggal UTC 2026-11-23T01:57:44.257115+00:00
+# Pelaksana Project Lead bersama asisten, peran Storage Engineer A
+# Komit b8fff2799c7e10dee41d24d83356d152f98ecb15
+# Perintah python benchmark/docker_stats.py --sesi Q5_terkumpul_s2 --mulai --log docs/bukti/uas/M1_q5_terkumpul.log
+# SHA256 kode benchmark/docker_stats.py ce8543f44ffe93c90501a5f91ac95a0df24b8e9ffc5cedc00fb55600196944ea
+[ LULUS ] Pencatat M1 mulai: sesi=Q5_terkumpul_s2 pid=27760 berkas=results/docker_stats/Q5_terkumpul_s2_20261123T015744Z.csv
+# Kode keluar 0
+# Tanggal UTC 2026-11-23T01:57:56.838919+00:00
+# Pelaksana Project Lead bersama asisten, peran Storage Engineer A
+# Komit b8fff2799c7e10dee41d24d83356d152f98ecb15
+# Perintah python benchmark/docker_stats.py --sesi Q5_terkumpul_s2 --berhenti --log docs/bukti/uas/M1_q5_terkumpul.log
+# SHA256 kode benchmark/docker_stats.py ce8543f44ffe93c90501a5f91ac95a0df24b8e9ffc5cedc00fb55600196944ea
+[ LULUS ] K1 berkas dan sampel: baris=24 header_cocok=True
+[ LULUS ] K2 kerapatan sampel: selang_maks=3.000s batas=5.0s
+[ LULUS ] K3 empat container inti dan batas memori sama: container=['glc-uts-datanode-1', 'glc-uts-namenode-1', 'glc-uts-redis-1', 'glc-uts-spark-1'] mem_batas_byte=[4294967296]
+[ LULUS ] K4 dashboard mati: tidak ada container dashboard
+KESIMPULAN M1: LULUS
+# Kode keluar 0
+# Tanggal UTC 2026-11-23T02:02:20.424346+00:00
+# Pelaksana Project Lead bersama asisten, peran Storage Engineer A
+# Komit b8fff2799c7e10dee41d24d83356d152f98ecb15
+# Perintah python benchmark/docker_stats.py --sesi Q5_terkumpul_s3 --mulai --log docs/bukti/uas/M1_q5_terkumpul.log
+# SHA256 kode benchmark/docker_stats.py ce8543f44ffe93c90501a5f91ac95a0df24b8e9ffc5cedc00fb55600196944ea
+[ LULUS ] Pencatat M1 mulai: sesi=Q5_terkumpul_s3 pid=19884 berkas=results/docker_stats/Q5_terkumpul_s3_20261123T020220Z.csv
+# Kode keluar 0
+# Tanggal UTC 2026-11-23T02:02:34.023755+00:00
+# Pelaksana Project Lead bersama asisten, peran Storage Engineer A
+# Komit b8fff2799c7e10dee41d24d83356d152f98ecb15
+# Perintah python benchmark/docker_stats.py --sesi Q5_terkumpul_s3 --berhenti --log docs/bukti/uas/M1_q5_terkumpul.log
+# SHA256 kode benchmark/docker_stats.py ce8543f44ffe93c90501a5f91ac95a0df24b8e9ffc5cedc00fb55600196944ea
+[ LULUS ] K1 berkas dan sampel: baris=28 header_cocok=True
+[ LULUS ] K2 kerapatan sampel: selang_maks=3.000s batas=5.0s
+[ LULUS ] K3 empat container inti dan batas memori sama: container=['glc-uts-datanode-1', 'glc-uts-namenode-1', 'glc-uts-redis-1', 'glc-uts-spark-1'] mem_batas_byte=[4294967296]
+[ LULUS ] K4 dashboard mati: tidak ada container dashboard
+KESIMPULAN M1: LULUS
+# Kode keluar 0
+# Tanggal UTC 2026-11-23T02:08:19.879416+00:00
+# Pelaksana Project Lead bersama asisten, peran Storage Engineer A
+# Komit b8fff2799c7e10dee41d24d83356d152f98ecb15
+# Perintah python benchmark/docker_stats.py --sesi Q5_terkumpul_s4 --mulai --log docs/bukti/uas/M1_q5_terkumpul.log
+# SHA256 kode benchmark/docker_stats.py ce8543f44ffe93c90501a5f91ac95a0df24b8e9ffc5cedc00fb55600196944ea
+[ LULUS ] Pencatat M1 mulai: sesi=Q5_terkumpul_s4 pid=25564 berkas=results/docker_stats/Q5_terkumpul_s4_20261123T020819Z.csv
+# Kode keluar 0
+# Tanggal UTC 2026-11-23T02:08:33.637452+00:00
+# Pelaksana Project Lead bersama asisten, peran Storage Engineer A
+# Komit b8fff2799c7e10dee41d24d83356d152f98ecb15
+# Perintah python benchmark/docker_stats.py --sesi Q5_terkumpul_s4 --berhenti --log docs/bukti/uas/M1_q5_terkumpul.log
+# SHA256 kode benchmark/docker_stats.py ce8543f44ffe93c90501a5f91ac95a0df24b8e9ffc5cedc00fb55600196944ea
+[ LULUS ] K1 berkas dan sampel: baris=28 header_cocok=True
+[ LULUS ] K2 kerapatan sampel: selang_maks=3.000s batas=5.0s
+[ LULUS ] K3 empat container inti dan batas memori sama: container=['glc-uts-datanode-1', 'glc-uts-namenode-1', 'glc-uts-redis-1', 'glc-uts-spark-1'] mem_batas_byte=[4294967296]
+[ LULUS ] K4 dashboard mati: tidak ada container dashboard
+KESIMPULAN M1: LULUS
+# Kode keluar 0

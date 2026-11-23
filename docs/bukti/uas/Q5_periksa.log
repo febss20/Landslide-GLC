@@ -1,0 +1,15 @@
+# Tanggal UTC 2026-11-23T04:39:50.452079+00:00
+# Pelaksana Project Lead bersama asisten, peran Performance Analyst
+# Perintah python benchmark/periksa_uas.py --cek C37 C41 --log docs/bukti/uas/Q5_periksa.log
+# Root D:\KULIAH\KULIAH Y4\BIGDATA\longsor-resmi
+[ LULUS ] C37 partisi Parquet tidak terkena tetap mtime s1: berkas=docs/bukti/uas/Q5_terkumpul_parquet_s1.log kurang=[] ada_gagal=False
+[ LULUS ] C37 partisi Parquet tidak terkena tetap mtime s2: berkas=docs/bukti/uas/Q5_terkumpul_parquet_s2.log kurang=[] ada_gagal=False
+[ LULUS ] C37 partisi Parquet tidak terkena tetap mtime s3: berkas=docs/bukti/uas/Q5_terkumpul_parquet_s3.log kurang=[] ada_gagal=False
+[ LULUS ] C37 partisi Parquet tidak terkena tetap mtime s4: berkas=docs/bukti/uas/Q5_terkumpul_parquet_s4.log kurang=[] ada_gagal=False
+[ LULUS ] C41 kelengkapan 64 baris results/q5.csv: baris=64 kurang=[]
+[ LULUS ] C41 nilai koreksi dan metrik q5.csv cocok T4a: salah=0
+STATUS IMPLEMENTASI: LULUS
+KESIMPULAN PERIKSA_UAS: LULUS
+# Kode keluar 0
+# Perintah docker compose exec -T namenode hdfs dfs -test -d /glc/uas_demo/s{1..4}/q5_terkumpul
+[ LULUS ] K5 tabel sementara q5_terkumpul terhapus pada S1 sampai S4: masih_ada=[]

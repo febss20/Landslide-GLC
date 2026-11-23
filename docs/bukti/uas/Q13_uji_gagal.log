@@ -1,0 +1,21 @@
+# Tanggal UTC 2026-11-21T10:52:45.514716+00:00
+# Pelaksana Project Lead bersama asisten, peran Performance Analyst dan Storage Engineer A
+# Komit 02ca4d0a73f38f1c838461c85476d4b06afb0d22
+# Perintah python benchmark/q1_q3.py --skenario s4 --storage redis --cache hangat --catat --log docs/bukti/uas/Q13_uji_gagal.log
+# UAS_ROOT=/glc/uas_plan
+# AGREGAT_ROOT=/glc/agregat_plan
+# REDIS_DB_UAS=2
+# SHA256 kode benchmark/q1_q3.py 4d60f166cbc2f8e647738e7028ac09fcd7d6489b1ae20f2a2ef7f6ae89c3ff25
+# SHA256 kode common/config.py d7b0c9d13d7ebe99ee86bb9646b176cbe9c0db5e20dce8abea244576abbf1045
+# SHA256 kode common/spark.py 945527fe2e9b17e4f536846bca43107ed1c7d7ddb8193a5747f4a6f423db076b
+# SHA256 kode benchmark/catat.py 422b2395aa60c0689eb0bb61469f96b48c19bf7f59f854a9ec9dacdc7993f679
+# Skenario=s4 storage=redis cache=hangat anchor_event_id=99004924
+# Sumber Delta=hdfs://namenode:8020/glc/uas_plan/s4/delta Parquet=hdfs://namenode:8020/glc/uas_plan/s4/parquet Redis=db2 glc:v5
+[ GAGAL ] s4 redis hangat K1 Q1 sama di tiga storage: redis==delta:False delta==parquet:True tidak_kosong:False
+[ GAGAL ] s4 redis hangat K1 Q2g sama di tiga storage: redis==delta:False delta==parquet:True tidak_kosong:False
+[ GAGAL ] s4 redis hangat K1 Q2n sama di tiga storage: redis==delta:False delta==parquet:True tidak_kosong:False
+[ GAGAL ] s4 redis hangat K1 Q3 sama di tiga storage: redis==delta:False delta==parquet:True tidak_kosong:True
+[ LULUS ] s4 redis hangat K2 Q1 s4 korban untuk 99004924: terbaca=5000 target=5000
+# Langkah 1 GAGAL: tidak menjalankan pengukuran dan tidak menulis results/q1_q3.csv
+KESIMPULAN Q1_Q3: GAGAL
+# Kode keluar 1

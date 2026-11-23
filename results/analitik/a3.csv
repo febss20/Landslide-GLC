@@ -1,0 +1,283 @@
+versi,kode,negara,jumlah,korban
+v0,US,United States,2992,96
+v0,XX,Tanpa negara,1562,2183
+v0,IN,India,1265,7069
+v0,PH,Philippines,675,1847
+v0,NP,Nepal,481,1473
+v0,CN,China,426,4945
+v0,ID,Indonesia,355,1697
+v0,GB,United Kingdom,229,4
+v0,BR,Brazil,214,1743
+v0,CA,Canada,174,7
+v0,MY,Malaysia,171,99
+v0,PK,Pakistan,142,662
+v0,VN,Vietnam,116,375
+v0,NZ,New Zealand,106,7
+v0,AU,Australia,105,2
+v0,CO,Colombia,101,591
+v0,MX,Mexico,86,322
+v0,GT,Guatemala,82,743
+v0,JP,Japan,82,223
+v0,TH,Thailand,77,75
+v0,CR,Costa Rica,76,61
+v0,LK,Sri Lanka,75,230
+v0,TW,Taiwan,68,540
+v0,TT,Trinidad and Tobago,65,6
+v0,BD,Bangladesh,58,426
+v0,PE,Peru,58,167
+v0,IT,Italy,55,59
+v0,KE,Kenya,54,124
+v0,UG,Uganda,45,534
+v0,MM,Myanmar [Burma],44,498
+v0,PA,Panama,44,23
+v0,GE,Georgia,39,44
+v0,HN,Honduras,39,91
+v0,JM,Jamaica,37,10
+v0,BG,Bulgaria,35,8
+v0,FJ,Fiji,35,4
+v0,EC,Ecuador,32,96
+v0,KG,Kyrgyzstan,32,15
+v0,NI,Nicaragua,31,29
+v0,IE,Ireland,23,2
+v0,FR,France,22,10
+v0,HT,Haiti,22,128
+v0,NO,Norway,22,22
+v0,SV,El Salvador,22,63
+v0,AZ,Azerbaijan,21,4
+v0,PG,Papua New Guinea,21,72
+v0,TR,Turkey,21,50
+v0,VE,Venezuela,21,29
+v0,ZA,South Africa,21,8
+v0,BT,Bhutan,20,19
+v0,TJ,Tajikistan,20,104
+v0,CH,Switzerland,19,5
+v0,DO,Dominican Republic,17,103
+v0,DM,Dominica,16,22
+v0,AF,Afghanistan,15,2294
+v0,NG,Nigeria,15,25
+v0,BN,Brunei,14,2
+v0,CL,Chile,14,12
+v0,ES,Spain,14,19
+v0,RU,Russia,13,7
+v0,BA,Bosnia and Herzegovina,12,5
+v0,BO,Bolivia,11,57
+v0,KR,South Korea,11,90
+v0,AT,Austria,10,3
+v0,LB,Lebanon,9,1
+v0,LC,Saint Lucia,8,4
+v0,AR,Argentina,7,9
+v0,CI,Ivory Coast,7,55
+v0,GH,Ghana,7,3
+v0,KP,North Korea,7,10
+v0,MG,Madagascar,7,104
+v0,PR,Puerto Rico,7,0
+v0,SL,Sierra Leone,7,40
+v0,YE,Yemen,7,65
+v0,IR,Iran,6,0
+v0,PT,Portugal,6,46
+v0,RW,Rwanda,6,74
+v0,AS,American Samoa,5,0
+v0,GR,Greece,5,1
+v0,RS,Serbia,5,0
+v0,SA,Saudi Arabia,5,1
+v0,SB,Solomon Islands,5,0
+v0,TZ,Tanzania,5,28
+v0,VC,Saint Vincent and the Grenadines,5,5
+v0,AM,Armenia,4,3
+v0,CM,Cameroon,4,0
+v0,GN,Guinea,4,42
+v0,IM,Isle of Man,4,0
+v0,IS,Iceland,4,0
+v0,LA,Laos,4,20
+v0,MK,Macedonia,4,0
+v0,AO,Angola,3,0
+v0,CD,Democratic Republic of the Congo,3,56
+v0,CU,Cuba,3,0
+v0,CZ,Czechia,3,0
+v0,DE,Germany,3,1
+v0,RO,Romania,3,0
+v0,UA,Ukraine,3,2
+v0,BM,Bermuda,2,0
+v0,ET,Ethiopia,2,61
+v0,GD,Grenada,2,0
+v0,HK,Hong Kong,2,2
+v0,HR,Croatia,2,0
+v0,IL,Israel,2,2
+v0,KN,Saint Kitts and Nevis,2,0
+v0,LR,Liberia,2,0
+v0,LU,Luxembourg,2,0
+v0,NA,Namibia,2,0
+v0,PL,Poland,2,0
+v0,SK,Slovakia,2,0
+v0,TL,East Timor,2,12
+v0,VI,U.S. Virgin Islands,2,0
+v0,VU,Vanuatu,2,3
+v0,AE,United Arab Emirates,1,0
+v0,AL,Albania,1,0
+v0,BB,Barbados,1,0
+v0,BF,Burkina Faso,1,34
+v0,BI,Burundi,1,10
+v0,BZ,Belize,1,0
+v0,CG,Republic of the Congo,1,0
+v0,DZ,Algeria,1,6
+v0,EG,Egypt,1,31
+v0,GA,Gabon,1,3
+v0,GU,Guam,1,0
+v0,JE,Jersey,1,0
+v0,JO,Jordan,1,13
+v0,KH,Cambodia,1,3
+v0,KZ,Kazakhstan,1,0
+v0,MA,Morocco,1,5
+v0,ME,Montenegro,1,0
+v0,MN,Mongolia,1,2
+v0,MU,Mauritius,1,0
+v0,MW,Malawi,1,0
+v0,OM,Oman,1,0
+v0,PY,Paraguay,1,0
+v0,SD,Sudan,1,6
+v0,SG,Singapore,1,0
+v0,SI,Slovenia,1,0
+v0,SZ,Swaziland,1,1
+v0,UZ,Uzbekistan,1,5
+v0,ZM,Zambia,1,9
+v5,US,United States,3605,279
+v5,IN,India,1500,7317
+v5,PH,Philippines,728,1887
+v5,NP,Nepal,548,1554
+v5,CN,China,458,5114
+v5,ID,Indonesia,410,1815
+v5,GB,United Kingdom,257,15
+v5,CA,Canada,234,22
+v5,BR,Brazil,218,1774
+v5,MY,Malaysia,207,117
+v5,PK,Pakistan,168,766
+v5,NZ,New Zealand,145,15
+v5,VN,Vietnam,134,405
+v5,AU,Australia,113,14
+v5,CO,Colombia,107,978
+v5,MX,Mexico,92,349
+v5,GT,Guatemala,86,772
+v5,LK,Sri Lanka,86,343
+v5,JP,Japan,85,226
+v5,BD,Bangladesh,84,697
+v5,TH,Thailand,81,82
+v5,CR,Costa Rica,77,64
+v5,TW,Taiwan,72,541
+v5,PE,Peru,71,200
+v5,TT,Trinidad and Tobago,69,9
+v5,IT,Italy,60,70
+v5,KG,Kyrgyzstan,59,51
+v5,KE,Kenya,57,126
+v5,XX,Tanpa negara,54,234
+v5,FJ,Fiji,50,8
+v5,MM,Myanmar [Burma],49,507
+v5,JM,Jamaica,48,11
+v5,GE,Georgia,45,45
+v5,PA,Panama,45,25
+v5,UG,Uganda,45,535
+v5,HN,Honduras,39,92
+v5,BG,Bulgaria,35,9
+v5,EC,Ecuador,34,99
+v5,NI,Nicaragua,31,30
+v5,PG,Papua New Guinea,29,79
+v5,TJ,Tajikistan,28,105
+v5,IE,Ireland,26,5
+v5,BT,Bhutan,25,25
+v5,FR,France,24,13
+v5,HT,Haiti,24,154
+v5,NO,Norway,24,25
+v5,AZ,Azerbaijan,23,5
+v5,SV,El Salvador,23,64
+v5,ZA,South Africa,23,8
+v5,TR,Turkey,22,54
+v5,CH,Switzerland,21,6
+v5,VE,Venezuela,21,31
+v5,NG,Nigeria,20,33
+v5,DO,Dominican Republic,17,103
+v5,CL,Chile,16,16
+v5,DM,Dominica,16,22
+v5,AF,Afghanistan,15,2295
+v5,ES,Spain,15,19
+v5,BN,Brunei,14,2
+v5,BA,Bosnia and Herzegovina,13,6
+v5,RU,Russia,13,8
+v5,BO,Bolivia,12,58
+v5,KR,South Korea,12,92
+v5,AT,Austria,11,3
+v5,LC,Saint Lucia,10,4
+v5,LB,Lebanon,9,1
+v5,IR,Iran,8,5
+v5,MG,Madagascar,8,121
+v5,SL,Sierra Leone,8,353
+v5,AR,Argentina,7,9
+v5,CI,Ivory Coast,7,55
+v5,GH,Ghana,7,3
+v5,KP,North Korea,7,10
+v5,PR,Puerto Rico,7,0
+v5,PT,Portugal,7,47
+v5,RW,Rwanda,7,75
+v5,SB,Solomon Islands,7,0
+v5,YE,Yemen,7,65
+v5,AS,American Samoa,6,0
+v5,GR,Greece,6,1
+v5,VC,Saint Vincent and the Grenadines,6,6
+v5,HK,Hong Kong,5,2
+v5,RS,Serbia,5,0
+v5,SA,Saudi Arabia,5,1
+v5,TZ,Tanzania,5,28
+v5,UA,Ukraine,5,4
+v5,AM,Armenia,4,3
+v5,CM,Cameroon,4,0
+v5,GN,Guinea,4,42
+v5,HR,Croatia,4,0
+v5,IM,Isle of Man,4,0
+v5,IS,Iceland,4,0
+v5,LA,Laos,4,20
+v5,MK,Macedonia,4,0
+v5,AO,Angola,3,0
+v5,CD,Democratic Republic of the Congo,3,56
+v5,CU,Cuba,3,0
+v5,CZ,Czechia,3,1
+v5,DE,Germany,3,1
+v5,KZ,Kazakhstan,3,0
+v5,RO,Romania,3,0
+v5,BM,Bermuda,2,0
+v5,DZ,Algeria,2,7
+v5,EG,Egypt,2,31
+v5,ET,Ethiopia,2,61
+v5,GD,Grenada,2,0
+v5,IL,Israel,2,3
+v5,JE,Jersey,2,0
+v5,JO,Jordan,2,13
+v5,KN,Saint Kitts and Nevis,2,0
+v5,LR,Liberia,2,1
+v5,LU,Luxembourg,2,0
+v5,MW,Malawi,2,0
+v5,NA,Namibia,2,1
+v5,PL,Poland,2,0
+v5,SK,Slovakia,2,0
+v5,TL,East Timor,2,12
+v5,VI,U.S. Virgin Islands,2,0
+v5,VU,Vanuatu,2,3
+v5,AE,United Arab Emirates,1,0
+v5,AL,Albania,1,0
+v5,BB,Barbados,1,0
+v5,BF,Burkina Faso,1,34
+v5,BI,Burundi,1,10
+v5,BZ,Belize,1,0
+v5,CG,Republic of the Congo,1,0
+v5,GA,Gabon,1,3
+v5,GU,Guam,1,0
+v5,KH,Cambodia,1,3
+v5,MA,Morocco,1,5
+v5,ME,Montenegro,1,0
+v5,MN,Mongolia,1,2
+v5,MU,Mauritius,1,0
+v5,OM,Oman,1,0
+v5,PY,Paraguay,1,0
+v5,SD,Sudan,1,6
+v5,SG,Singapore,1,0
+v5,SI,Slovenia,1,0
+v5,SZ,Swaziland,1,1
+v5,UZ,Uzbekistan,1,5
+v5,ZM,Zambia,1,9

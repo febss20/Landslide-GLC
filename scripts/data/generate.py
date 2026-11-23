@@ -1,196 +1,119 @@
+"""Generator skenario UAS dari S1 bersih, sesuai D16, D30, dan D32."""
 import argparse
 import csv
-import hashlib
+from decimal import Decimal, ROUND_CEILING, ROUND_FLOOR
 import random
-import re
-import sys
-from collections import Counter
 from pathlib import Path
+import shutil
+import sys
+import tempfile
 
-ROOT_DIR = Path(__file__).resolve().parent.parent.parent
-if str(ROOT_DIR) not in sys.path:
-    sys.path.insert(0, str(ROOT_DIR))
-
-from common.kolom import KOLOM_ASLI, JUMLAH_KOLOM, JUMLAH_RECORD_DIHARAPKAN
-
+ROOT_DIR = Path(__file__).resolve().parents[2]
+sys.path.insert(0,str(ROOT_DIR))
+from common.kolom import KOLOM_BERSIH, FAKTOR_SKENARIO
+from scripts.data.periksa_skenario import baca_sumber, periksa, cetak_hasil, sha256, Log
 
 BASIS_ID_DEFAULT = 1_000_000
+KISI = Decimal("0.00001")
 
 
-def pergeseran_koordinat(nilai_str, batas_derajat, rng, jenis):
-    """Geser koordinat acak paling jauh batas_derajat, lalu jaga tetap dalam rentang valid.
-
-    jenis "lon": nilai di luar -180..180 dibungkus (180,3 menjadi -179,7).
-    jenis "lat": nilai di luar -90..90 dipotong ke batasnya.
-    """
-    try:
-        val = float(nilai_str)
-        delta = rng.uniform(-batas_derajat, batas_derajat)
-        baru = val + delta
-        if jenis == "lon":
-            if baru > 180:
-                baru -= 360
-            elif baru < -180:
-                baru += 360
-        else:
-            baru = max(-90.0, min(90.0, baru))
-        return f"{baru:.5f}"
-    except (ValueError, TypeError):
-        return nilai_str
-
-
-def pergeseran_tanggal(tanggal_str, rng):
-    pola = re.match(r"^(\d{2})/(\d{2})/(\d{4})(.*)$", tanggal_str)
-    if not pola:
-        return tanggal_str
-
-    tahun = pola.group(3)
-    sisa_waktu = pola.group(4)
-    bulan_baru = rng.randint(1, 12)
-    hari_baru = rng.randint(1, 28)
-    return f"{bulan_baru:02d}/{hari_baru:02d}/{tahun}{sisa_waktu}"
+def pergeseran_koordinat(nilai_str,batas_derajat,rng,jenis):
+    asal=Decimal(nilai_str)
+    batas=Decimal(str(batas_derajat))
+    if jenis not in ("lat","lon") or not asal.is_finite():
+        raise ValueError("Koordinat atau jenis tidak valid")
+    # Pertahankan satu undian dan perhitungan float prototipe.
+    mentah=float(asal)+rng.uniform(-batas_derajat,batas_derajat)
+    unwrapped=mentah
+    if jenis=="lat":
+        mentah=max(-90.0,min(90.0,mentah))
+    elif mentah>180: mentah-=360
+    elif mentah < -180: mentah+=360
+    hasil=Decimal(f"{mentah:.5f}")
+    # Periksa pada interval sebelum pembungkusan agar ujung antimeridian aman.
+    offset=Decimal(360) if jenis=="lon" and unwrapped>180 else Decimal(-360) if jenis=="lon" and unwrapped < -180 else Decimal(0)
+    u=hasil+offset
+    lo,hi=asal-batas,asal+batas
+    if jenis=="lat": lo,hi=max(lo,Decimal(-90)),min(hi,Decimal(90))
+    lo=lo.quantize(KISI,rounding=ROUND_CEILING)
+    hi=hi.quantize(KISI,rounding=ROUND_FLOOR)
+    u=min(hi,max(lo,u))
+    if jenis=="lon":
+        if u>180: u-=360
+        elif u < -180: u+=360
+    return f"{u:.5f}"
 
 
-def generate_dataset(jalur_sumber, jalur_luaran, faktor, seed, basis_id=BASIS_ID_DEFAULT):
-    rng = random.Random(seed)
-    jalur_luaran.parent.mkdir(parents=True, exist_ok=True)
+def pergeseran_tanggal(tanggal_str,rng):
+    bulan=rng.randint(1,12)
+    hari=rng.randint(1,28)
+    return f"{tanggal_str[:4]}-{bulan:02d}-{hari:02d} {tanggal_str[11:]}"
 
-    with jalur_sumber.open("r", encoding="utf-8", newline="") as f_in:
-        pembaca = csv.reader(f_in)
-        header = next(pembaca, None)
-        if not header:
-            raise ValueError("CSV sumber kosong.")
 
-        idx_kolom = {kolom: i for i, kolom in enumerate(header)}
-        idx_id = idx_kolom["event_id"]
-        idx_lat = idx_kolom["latitude"]
-        idx_lon = idx_kolom["longitude"]
-        idx_date = idx_kolom["event_date"]
-        idx_korban = idx_kolom["fatality_count"]
+def id_salinan(eid,k):
+    return eid+k*BASIS_ID_DEFAULT
 
-        baris_asli = list(pembaca)
 
-    total_asli = len(baris_asli)
-    print(f"Membaca {total_asli} record asli dari: {jalur_sumber}")
-
-    if max(int(b[idx_id]) for b in baris_asli) >= basis_id:
-        raise ValueError("basis_id harus lebih besar dari event_id asli terbesar.")
-    if faktor < 1:
-        raise ValueError("faktor minimal 1.")
-
-    himpunan_id = set()
-    total_korban = 0
-    pencacah_tahun = Counter()
-    pola_tahun = re.compile(r"^\d{2}/\d{2}/(\d{4})")
-
-    with jalur_luaran.open("w", encoding="utf-8", newline="") as f_out:
-        penulis = csv.writer(f_out, lineterminator="\n")
-        penulis.writerow(KOLOM_ASLI)
-
-        for baris in baris_asli:
-            baris_map = {kolom: baris[idx_kolom[kolom]] for kolom in KOLOM_ASLI}
-            eid = baris_map["event_id"]
-            himpunan_id.add(eid)
-
-            teks_k = baris_map["fatality_count"]
-            if teks_k != "":
-                total_korban += int(float(teks_k))
-
-            m_thn = pola_tahun.match(baris_map["event_date"])
-            if m_thn:
-                pencacah_tahun[m_thn.group(1)] += 1
-
-            penulis.writerow([baris_map[kolom] for kolom in KOLOM_ASLI])
-
-        korban_asli = total_korban
-
-        for k in range(1, faktor):
-            for baris in baris_asli:
-                baris_map = {kolom: baris[idx_kolom[kolom]] for kolom in KOLOM_ASLI}
-                eid_asli = int(baris_map["event_id"])
-                eid_sintetis = str(eid_asli + k * basis_id)
-                baris_map["event_id"] = eid_sintetis
-                himpunan_id.add(eid_sintetis)
-
-                baris_map["latitude"] = pergeseran_koordinat(baris_map["latitude"], 0.5, rng, "lat")
-                baris_map["longitude"] = pergeseran_koordinat(baris_map["longitude"], 0.5, rng, "lon")
-                baris_map["event_date"] = pergeseran_tanggal(baris_map["event_date"], rng)
-
-                teks_k = baris_map["fatality_count"]
-                if teks_k != "":
-                    total_korban += int(float(teks_k))
-
-                m_thn = pola_tahun.match(baris_map["event_date"])
-                if m_thn:
-                    pencacah_tahun[m_thn.group(1)] += 1
-
-                penulis.writerow([baris_map[kolom] for kolom in KOLOM_ASLI])
-
-    konten_bytes = jalur_luaran.read_bytes()
-    ukuran_byte = len(konten_bytes)
-    sha256_s2 = hashlib.sha256(konten_bytes).hexdigest()
-
-    total_baris_dihasilkan = total_asli * faktor
-    target_korban = korban_asli * faktor
-
-    print("\nHasil Pembangkitan Data:")
-    print(f" - Berkas keluaran     : {jalur_luaran}")
-    print(f" - Ukuran berkas       : {ukuran_byte:,} byte ({ukuran_byte / (1024 * 1024):.2f} MB)")
-    print(f" - SHA-256 S2          : {sha256_s2}")
-    print(f" - Total baris         : {total_baris_dihasilkan:,} (diharapkan: {total_baris_dihasilkan:,})")
-    print(f" - Event ID unik       : {len(himpunan_id):,} (duplikat: {total_baris_dihasilkan - len(himpunan_id)})")
-    print(f" - Total korban jiwa   : {total_korban:,} (target invarian: {target_korban:,})")
-    print(f" - Variasi tahun       : {len(pencacah_tahun)} tahun partisi")
-
-    assert len(himpunan_id) == total_baris_dihasilkan, "Terdapat duplikasi event_id!"
-    assert total_korban == target_korban, f"Total korban tidak invarian: {total_korban} != {target_korban}"
-
-    return {
-        "ukuran_byte": ukuran_byte,
-        "sha256": sha256_s2,
-        "total_baris": total_baris_dihasilkan,
-        "total_korban": total_korban,
-        "event_id_unik": len(himpunan_id),
-        "variasi_tahun": len(pencacah_tahun),
-    }
+def generate_dataset(jalur_sumber,jalur_luaran,faktor,seed,jumlah=11033):
+    sumber,tujuan=Path(jalur_sumber),Path(jalur_luaran)
+    if sumber.resolve()==tujuan.resolve(): raise ValueError("Sumber tidak boleh ditimpa")
+    if faktor not in (10,50,100): raise ValueError("Faktor harus 10, 50, atau 100")
+    rows=baca_sumber(sumber,jumlah)
+    with sumber.open("rb") as f:
+        f.seek(-1,2)
+        if f.read(1)!=b"\n": raise ValueError("Sumber harus berakhir LF")
+    rng=random.Random(seed)
+    tujuan.parent.mkdir(parents=True,exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="t2_",dir=tujuan.parent) as tmp:
+        antara=Path(tmp)/"hasil.csv"
+        shutil.copyfile(sumber,antara)
+        with antara.open("a",encoding="utf-8",newline="") as f:
+            writer=csv.DictWriter(f,fieldnames=KOLOM_BERSIH,lineterminator="\n")
+            for k in range(1,faktor):
+                for asal in rows:
+                    r=dict(asal)
+                    r["event_id"]=str(id_salinan(int(asal["event_id"]),k))
+                    r["source_event_id"]=asal["event_id"]
+                    r["is_synthetic"]="true"
+                    r["latitude"]=pergeseran_koordinat(asal["latitude"],0.5,rng,"lat")
+                    r["longitude"]=pergeseran_koordinat(asal["longitude"],0.5,rng,"lon")
+                    r["event_date"]=pergeseran_tanggal(asal["event_date"],rng)
+                    r["bulan"]=str(int(r["event_date"][5:7]))
+                    writer.writerow(r)
+        hasil,contoh=periksa(antara,sumber,faktor,jumlah)
+        if not cetak_hasil(hasil,contoh): raise ValueError("Keluaran gagal diverifikasi")
+        ukuran=antara.stat().st_size
+        digest=sha256(antara)
+        antara.replace(tujuan)
+    print("Ukuran byte",ukuran)
+    print("SHA256",digest)
+    return {"ukuran_byte":ukuran,"sha256":digest}
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Prototipe UAS: generator dataset sintetis GLC (S2 = 10x). Tidak dipakai pada tahap UTS.")
-    parser.add_argument(
-        "--sumber",
-        type=Path,
-        default=ROOT_DIR / "data" / "raw" / "Global_Landslide_Catalog_Export_rows.csv",
-        help="Jalur CSV mentah S1.",
-    )
-    parser.add_argument(
-        "--output",
-        type=Path,
-        default=ROOT_DIR / "data" / "generated" / "glc_s2.csv",
-        help="Jalur CSV luaran sintetis.",
-    )
-    parser.add_argument(
-        "--faktor",
-        type=int,
-        default=10,
-        help="Faktor kelipatan skala volume (default: 10 untuk S2).",
-    )
-    parser.add_argument(
-        "--seed",
-        type=int,
-        default=42,
-        help="Seed generator acak tetap.",
-    )
-    parser.add_argument(
-        "--basis-id",
-        type=int,
-        default=BASIS_ID_DEFAULT,
-        help="Basis nomor salinan. event_id salinan = event_id asli + k x basis (default 1.000.000, sesuai Rancangan).",
-    )
-    args = parser.parse_args()
-
-    generate_dataset(args.sumber, args.output, args.faktor, args.seed, args.basis_id)
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--skenario",choices=["s2","s3","s4"],required=True)
+    p.add_argument("--seed",type=int,default=42)
+    p.add_argument("--sumber",type=Path,default=ROOT_DIR/"data/generated/s1.csv")
+    p.add_argument("--output",type=Path)
+    p.add_argument("--log",type=Path)
+    p.add_argument("--muat-ulang",action="store_true")
+    a=p.parse_args()
+    output=a.output or ROOT_DIR/"data/generated"/(a.skenario+".csv")
+    results=(ROOT_DIR/"results").resolve()
+    if output.resolve()==results or results in output.resolve().parents: p.error("CSV skenario tidak boleh di results")
+    with Log(a.log):
+        if output.exists() and not a.muat_ulang:
+            print("[ GAGAL ] Keluaran sudah ada, gunakan --muat-ulang")
+            return 2
+        try:
+            generate_dataset(a.sumber,output,FAKTOR_SKENARIO[a.skenario],a.seed)
+            return 0
+        except (OSError, ValueError, ArithmeticError) as e:
+            print("[ GAGAL ]",e)
+            print("KESIMPULAN generator: GAGAL")
+            return 1
 
 
-if __name__ == "__main__":
-    main()
+if __name__=="__main__":
+    sys.exit(main())

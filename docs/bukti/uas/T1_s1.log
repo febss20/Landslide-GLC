@@ -1,0 +1,17 @@
+# Tanggal UTC 2026-11-23T01:15:37.258675+00:00
+# Pelaksana Project Lead bersama asisten, tugas Data Collection Engineer
+# Komit lihat kepala log pengujian host
+# Perintah scripts/bersihkan.py --log docs/bukti/uas/T1_s1.log
+# SHA256 common/baca_csv.py c85780d063b74e682ee9a75fb08d996d1b2a06aa7beb1605db57cf07615b610c
+# SHA256 scripts/bersihkan.py ea92704e4f2029ccd49ab84f51c907c2857866fa8300286c594fa13719dfa0aa
+[ LULUS ] K1 baris: 11033
+[ LULUS ] K2 header: ['event_id', 'event_date', 'tahun', 'bulan', 'event_title', 'event_description', 'landslide_category', 'landslide_trigger', 'landslide_size', 'landslide_setting', 'fatality_count', 'injury_count', 'country_name', 'country_code', 'admin_division_name', 'location_accuracy', 'latitude', 'longitude', 'storm_name', 'source_name', 'event_import_source', 'is_synthetic', 'source_event_id']
+[ LULUS ] K3 event_id: 11033
+[ LULUS ] K4 tanggal: 2008-08-01 00:00:00
+[ LULUS ] K5 tahun: {'1988': 1, '1993': 1, '1995': 1, '1996': 2, '1997': 10, '1998': 12, '2003': 2, '2004': 1, '2005': 2, '2006': 13, '2007': 412, '2008': 553, '2009': 423, '2010': 1536, '2011': 1324, '2012': 794, '2013': 1132, '2014': 1035, '2015': 1341, '2016': 1183, '2017': 1255}
+[ LULUS ] K6 bulan: {'1': 968, '2': 805, '3': 987, '4': 843, '5': 796, '6': 988, '7': 1294, '8': 1149, '9': 887, '10': 736, '11': 643, '12': 937}
+[ LULUS ] K7 kosong: {'event_id': 0, 'event_date': 0, 'tahun': 0, 'bulan': 0, 'event_title': 0, 'event_description': 862, 'landslide_category': 1, 'landslide_trigger': 23, 'landslide_size': 9, 'landslide_setting': 69, 'fatality_count': 1385, 'injury_count': 5674, 'country_name': 1562, 'country_code': 1562, 'admin_division_name': 1637, 'location_accuracy': 2, 'latitude': 0, 'longitude': 0, 'storm_name': 10456, 'source_name': 0, 'event_import_source': 1563, 'is_synthetic': 0, 'source_event_id': 0}
+[ LULUS ] K8 korban dan cedera: (9648, 31061, 5359)
+[ LULUS ] K9 sintetis: 11033
+[ LULUS ] K10 teks dan multiline: ([], ['10276', '10568', '10799', '10979', '4713', '7148', '955'])
+KESIMPULAN T1: LULUS

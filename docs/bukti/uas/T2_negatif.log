@@ -1,0 +1,49 @@
+# Tanggal 20 November 2026
+# Pelaksana Project Lead bersama asisten, peran DCE
+# Komit 1b8c2263f1543a5258ca72ed17c57bd002f89e24 dengan perubahan T2 belum dikomit
+# Perintah docker compose exec -T -e UAS_ROOT=/glc/uas_plan -e AGREGAT_ROOT=/glc/agregat_plan -e REDIS_DB_UAS=2 -e KOMIT_SUMBER=1b8c2263f1543a5258ca72ed17c57bd002f89e24 spark python -B -
+# Skrip stdin
+from pathlib import Path
+import tempfile,sys
+from unittest.mock import patch
+from scripts.data import generate
+from scripts.data.periksa_skenario import sha256
+s1=Path("data/generated/s1.csv")
+s2=Path("data/generated/s2.csv")
+before=(sha256(s1),sha256(s2))
+with tempfile.TemporaryDirectory(prefix="t2_negatif_") as t:
+    target=Path(t)/"rusak.csv"
+    sys.argv=["generate.py","--skenario","s2","--output",str(target)]
+    with patch("scripts.data.generate.id_salinan",side_effect=lambda eid,k:eid*1000+k):
+        kode=generate.main()
+    print("Keluaran gagal tidak diterbitkan",not target.exists())
+    assert not target.exists()
+assert before==(sha256(s1),sha256(s2))
+print("S1 dan S2 tetap identik byte")
+raise SystemExit(kode)
+
+# Keluaran
+# Tanggal UTC 2026-11-20T06:55:08.694580+00:00
+# Pelaksana Project Lead bersama asisten, peran DCE
+# Komit 1b8c2263f1543a5258ca72ed17c57bd002f89e24
+# Perintah generate.py --skenario s2 --output /tmp/t2_negatif_4ruxw6y0/rusak.csv
+# SHA256 kode scripts/data/generate.py 7dfb3d5076ecd4f24de8ae653fedeeb18417171287c67042a1e8a6fe8370f695
+# SHA256 kode scripts/data/periksa_skenario.py f938e8b9a1102a6b460b82e397b892fe79871511858f603a8703d4a400df0dfd
+[ LULUS ] K1 jumlah: 110330
+[ GAGAL ] K2 ID unik: 110233
+[ LULUS ] K3 byte asli: True
+[ GAGAL ] K4 rumus: 99288
+[ LULUS ] K5 sintetis: 99297
+[ LULUS ] K6 korban: 310610
+[ LULUS ] K7 distribusi: {'tahun': 21, 'country_code': 141, 'landslide_category': 15}
+[ LULUS ] K8 tanggal: 0
+[ LULUS ] K9 koordinat: 0
+[ LULUS ] K10 kolom lain: 0
+Contoh kesalahan [('rumus', 684001), ('rumus', 956001), ('rumus', 973001), ('rumus', 1067001), ('rumus', 2603001), ('rumus', 4203001), ('rumus', 4290001), ('rumus', 225001)]
+KESIMPULAN T2: GAGAL
+[ GAGAL ] Keluaran gagal diverifikasi
+KESIMPULAN generator: GAGAL
+Keluaran gagal tidak diterbitkan True
+S1 dan S2 tetap identik byte
+
+# Kode keluar 1

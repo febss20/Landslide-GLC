@@ -1,0 +1,11 @@
+# Tanggal UTC 2026-11-23T03:20:38.811604+00:00
+# Pelaksana Project Lead bersama asisten, peran Performance Analyst
+# Komit b8fff2799c7e10dee41d24d83356d152f98ecb15
+# Perintah python benchmark/konkurensi.py --periksa results/konkurensi.csv --log docs/bukti/uas/K1_periksa.log
+# UAS_ROOT=/glc/uas_demo
+# AGREGAT_ROOT=/glc/agregat_demo
+# REDIS_DB_UAS=3
+[ LULUS ] K1 kelengkapan 36 baris (3 storage x 4 query x 3 klien): baris=36 kurang=[]
+[ LULUS ] K2 konsistensi qps=jumlah_query/durasi_detik dan metrik positif: salah_qps=[] salah_nilai=[]
+KESIMPULAN K1: LULUS
+# Kode keluar 0

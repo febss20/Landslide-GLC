@@ -1,0 +1,1704 @@
+versi,lingkup,peringkat,event_id,judul,korban,kode
+v0,AF,1,6009,"Abi Barik Village, Badakhshan",2100,AF
+v0,AF,2,48,"Badakhshan, Bamyan province ",114,AF
+v0,AF,3,7109,"Juerm Bella, Khawahan District",52,AF
+v0,AF,4,7626,"Chawkay district, Kunar",7,AF
+v0,AF,5,525,Qalae Girdab village of Rustaq district in northern Takhar province,6,AF
+v0,AF,6,5991,"Rustaq, Takhar",5,AF
+v0,AF,7,1029,"Balkh, Badakshan and Takhar in Hindu Kush mountain range",5,AF
+v0,AF,8,7601,Chakandi area of Chapa Dara district,4,AF
+v0,AF,9,69,Northern Afghanistan,1,AF
+v0,AF,10,6431,Chahe Abb district of Takhar province,0,AF
+v0,AL,1,2780,"Shkoder region, but affected entire country",0,AL
+v0,AM,1,4000,"near Ayrum railroad station, Vanadzor-Bagratashen highway, Lchkadzor village, Tavush Region",3,AM
+v0,AM,2,7645,8th kilometer of M-6,0,AM
+v0,AM,3,1800,tracks between Vanzador and Alaverdi,0,AM
+v0,AM,4,1750,"road to Georgia, village hovk, Ijevan region, Tavush Province",0,AM
+v0,AO,1,3338,Luanda,0,AO
+v0,AO,2,1581,"Boavista Mountian, Ingombota District, Luanda",0,AO
+v0,AO,3,1418,"Kimakienda avenue, Luanda province",0,AO
+v0,AR,1,5822,"El Rodeo, Catamarca ",3,AR
+v0,AR,2,1510,Comodoro Rivadavia in Chubut province,3,AR
+v0,AR,3,1169,"Campo La Paz, Salta Province",2,AR
+v0,AR,4,1364,Mendoza,1,AR
+v0,AR,5,982,"Tartagal, Salta",0,AR
+v0,AR,6,9242,Aconcagua,0,AR
+v0,AS,1,1374,Amouli,0,AS
+v0,AS,2,1373,Afono ,0,AS
+v0,AS,3,1372,Fatumafuti,0,AS
+v0,AS,4,1371,Asili ,0,AS
+v0,AT,1,5597,Kitzbühel,1,AT
+v0,AT,2,4895,St. Johann Near Salzburg,1,AT
+v0,AT,3,1903,Stickelberg,1,AT
+v0,AT,4,4963,"Mühlbach, Hallstatt",0,AT
+v0,AT,5,4896,Taxenbach Near Salzburg,0,AT
+v0,AT,6,2301,Karwendel nature reserve,0,AT
+v0,AU,1,3730,"Phu Kham mine, Laos",1,AU
+v0,AU,2,2941,Beechmont Road at Lower Beechmont,1,AU
+v0,AU,3,981,"Kuranda, north of Cairns, Queensland",0,AU
+v0,AU,4,9661,Snowy River Road between Wulgulmerang and SugganBuggan,0,AU
+v0,AU,5,9602,Separation Creek and Wye River,0,AU
+v0,AU,6,9575,between Moana and Seaford,0,AU
+v0,AU,7,9564,Utopia @ Waterfall Gully,0,AU
+v0,AU,8,9560,"Port Road, Boat Harbour",0,AU
+v0,AU,9,9544,Mount Beauty,0,AU
+v0,AU,10,9513,Grists Road - between Linton Road and Lismore-Pittong Road.,0,AU
+v0,AZ,1,1787,"Garibli(?) village, Tovuz region",4,AZ
+v0,AZ,2,9181,"106 km on Baku-Shamakhy highway, Azerbaijan",0,AZ
+v0,AZ,3,8604,Baku International Bus Terminal,0,AZ
+v0,AZ,4,6411,Shivle village of Azerbaijan’s Lerik region,0,AZ
+v0,AZ,5,5886,Aliagha Vahid Baku,0,AZ
+v0,AZ,6,2655,"Byursyulyum(Bürsülüm) village, Lerik region",0,AZ
+v0,AZ,7,1999,"Shahdag(?), Gadabay region",0,AZ
+v0,AZ,8,1998,"Ayrivang, Gadabay region",0,AZ
+v0,AZ,9,1812,"house 245, Street A. Shaig, Baku",0,AZ
+v0,AZ,10,1802,"Zeylik(Zəylik)-Alunit(?) production area, Dashkesen(Dashkasan) Rayon",0,AZ
+v0,BA,1,2783,Tuzla canton,3,BA
+v0,BA,2,6830,central Bosnia,1,BA
+v0,BA,3,6630,a coal mine in Kakanj,1,BA
+v0,BA,4,6790,coal mine at Dubrave,0,BA
+v0,BA,5,6646,Željezno Polje,0,BA
+v0,BA,6,6032,Kalesija,0,BA
+v0,BA,7,6027,Tuzla,0,BA
+v0,BA,8,6025,Topcic Polje,0,BA
+v0,BA,9,1389,"R-467 Zavidovici-Olovo Road, Zenica-Doboj canton",0,BA
+v0,BA,10,1388,Banovici,0,BA
+v0,BD,1,84,Chittagong,128,BD
+v0,BD,2,4430,Cox's Bazar,41,BD
+v0,BD,3,4431,Bandarban ,36,BD
+v0,BD,4,4432,Chittagong,31,BD
+v0,BD,5,1974,Cox's Bazar,31,BD
+v0,BD,6,626,"Cox's Bazar, Moheshkhali,Teknaf",20,BD
+v0,BD,7,3680,"Batali, Chittagong",17,BD
+v0,BD,8,727,"Lalkhan Bazar in Chittagong, Cox Bazar",11,BD
+v0,BD,9,1064,"Lama village, Bandarban district 155 miles (248 kilometers) southeast of the capital Dhaka",10,BD
+v0,BD,10,7365,Hospital Para in Lama upazila,7,BD
+v0,BF,1,699,Boussoukoula,34,BF
+v0,BG,1,5108,Oranovo Mine Near Simitli Town,4,BG
+v0,BG,2,8912,"Krushuna waterfalls, Bulgaria",2,BG
+v0,BG,3,5599,"Mezdra, Vraca",2,BG
+v0,BG,4,8685,"rayon Lyulin, Bulgaria",0,BG
+v0,BG,5,7326,Sliven-Ichera road,0,BG
+v0,BG,6,7170,Sohindol (Sohodol?)-Sevlievo Rd,0,BG
+v0,BG,7,7086,"Rudnichar, Pernik",0,BG
+v0,BG,8,7059,"Coastal alley of the marine garden, Varna, Bulgaria",0,BG
+v0,BG,9,6944,"Ancient Roman Forum, Central Square, Plovdiv",0,BG
+v0,BG,10,6922,Osina,0,BG
+v0,BI,1,6929,village near Lake Tanganyika in Rumonge,10,BI
+v0,BM,1,5871,Marsh Folly Rd Bermuda,0,BM
+v0,BM,2,3957,"Paget, (Harbour Road between Tribe Road and Valley Road)",0,BM
+v0,BN,1,974,Muara District,2,BN
+v0,BN,2,3575,"Bukit Kota, Limbang",0,BN
+v0,BN,3,3126,"Simpang 248, Mentiri, Bandar Seri Begawan",0,BN
+v0,BN,4,3056,"Simpang 1026, Kampung Sungai Gana(?) Sungai Liang, Belait",0,BN
+v0,BN,5,2404,"Kampung Panchor Dulit, Tutong",0,BN
+v0,BN,6,2288,"Spg 33 of Jln 64(?), Kg Perpindahan, Lambak Kanan, Bandar Seri Begawan",0,BN
+v0,BN,7,1415,"Spg 582-30, Kg Masin, Mukim Pengkalan Batu in the Brunei-Muara District",0,BN
+v0,BN,8,1405,"Kampong Rataie, Kg Sumbiling and Kg Lepong Baru,  Jalan Belaban",0,BN
+v0,BO,1,5551,Caranavi,21,BO
+v0,BO,2,5845,"Morochata, Morochata",14,BO
+v0,BO,3,1457,"Huanu Huanuni, Bella Vista, south of La Paz",9,BO
+v0,BO,4,1553,"Road from Chulumani to La Paz, Santa Rosa, Yungas region in central Bolivia",7,BO
+v0,BO,5,5850,"Guindal, Chullpa Kasa",4,BO
+v0,BO,6,5824,El Cerrito,2,BO
+v0,BO,7,987,La paz city,0,BO
+v0,BO,8,9201,Cochabama,0,BO
+v0,BO,9,6346,Luribay region,0,BO
+v0,BO,10,3151,"Irpavi II and Pampahasi neighborhoods, also Metropolitana.(?), Valle de Las Flores(?), Callapa(Carlapa?) district, and  Kupini II(?) district, 4th Mai",0,BO
+v0,BR,1,2989,Teresópolis,424,BR
+v0,BR,2,2990,Nova Friburgo,378,BR
+v0,BR,3,1740,"near Viação Santo Antônio garage, Morro do Bumba(Morro Bumba), Niteroi, Rio de Janeiro",196,BR
+v0,BR,4,903,"Itajai, Santa Catarina state",109,BR
+v0,BR,5,1621,other slides in Rio de Janeiro,63,BR
+v0,BR,6,2986,Petrópolis,56,BR
+v0,BR,7,2985,"Vale de Cuiaba, near Itaipava town",50,BR
+v0,BR,8,1381,"Ilha Grande, Angra dos Reis and Sankay Lodge",35,BR
+v0,BR,9,4775,"Quitandinha, Petropolis",31,BR
+v0,BR,10,1622,Morro dos Prazeres,25,BR
+v0,BT,1,574,"Wangkha, about 90 km south of the capital, Thimphu",12,BT
+v0,BT,2,2110,"Phuntsholing : 22 July, 2010 - Three people have been killed and five others injured in Pasakha and Phuentsholing by landslides and heavy rains, whic*",3,BT
+v0,BT,3,239,eight kilometres from Chukha dzong,2,BT
+v0,BT,4,3816,"Bagochen near, Trongsa near, Bumthang, Bhutan",1,BT
+v0,BT,5,1099,"Takti,(near Chukha) along Phuentsholing-Thimphu highway ",1,BT
+v0,BT,6,4309,"Thumangdrak, 18 km from Trongsa",0,BT
+v0,BT,7,2312,"the lateral highway, Dzong viewpoint, Trongsa",0,BT
+v0,BT,8,2117,Punakha-Gasa rd,0,BT
+v0,BT,9,2116,Phuentsholing-Thimphu highway,0,BT
+v0,BT,10,2109,Sunkosh-Dagana rd,0,BT
+v0,BZ,1,7437,road between Teakettle and Arizona,0,BZ
+v0,CA,1,1854,"near tributary of Yamaska River, Saint-Jude, Quebec",4,CA
+v0,CA,2,6373,Moisie River,1,CA
+v0,CA,3,6241,Wreck Beach,1,CA
+v0,CA,4,539,"Highway 6, Slocan, British Columbia",1,CA
+v0,CA,5,9663,"Golden : Two contractors working near Field, B.C. were rushed to hospital Tuesday after a rockslide resulted in about 10,000 cubic metres of debris f*",0,CA
+v0,CA,6,9585,Harbour Breton,0,CA
+v0,CA,7,9583,Benoit's Cove,0,CA
+v0,CA,8,9565,Hell's Gate Air Tram,0,CA
+v0,CA,9,9563,Highway 16 between Jasper to the West Gate of Jasper National Park,0,CA
+v0,CA,10,9542,Walters Road,0,CA
+v0,CD,1,1866,"Kibumba(Kirumba)(?), 37km north of Goma, East slope of Nyiragongo(Nyrangongo) Volcano, Virunga Natl Park, Nord(North) Kivu Region",54,CD
+v0,CD,2,9357,Katanga Mining operation in the Democratic Republic of Congo,2,CD
+v0,CH,1,6385,three-story apartment building in Davesco-Soragno,2,CH
+v0,CH,2,6365,Bombinasco,2,CH
+v0,CH,3,9348,"Linthal, Glarus, Switzerland",1,CH
+v0,CH,4,9347,"Bern, Switzerland",0,CH
+v0,CH,5,9346,"Bern, Switzerland",0,CH
+v0,CH,6,9244,"Illhorn Mountain, Illgraben, Switzerland",0,CH
+v0,CH,7,7670,"Mel de la Niva, Evolène, Switzerland",0,CH
+v0,CH,8,7577,Disentis : turned 90 degrees and then travelled down the main valley.  Note the dust mantling the opposite valley wall.  The landslide appears to hav*,0,CH
+v0,CH,9,7408,Caux : 50 000 m3 of debris flows,0,CH
+v0,CH,10,7092,"Hérémence : the heavy precipitation, which began last Friday, caused mudslides that closed small roads, such as the one between Vex and Euseigne in t*",0,CH
+v0,CI,1,1035,Abidjan,16,CI
+v0,CI,2,6054,Abidjan,12,CI
+v0,CI,3,2012,"Deux Plateaux, Abidjan",9,CI
+v0,CI,4,615,Abidjan,7,CI
+v0,CI,5,6050,Abidjan,6,CI
+v0,CI,6,9099,Mine in Tienko,3,CI
+v0,CI,7,9101,"southern region of Diabykro, Ivory Coast",2,CI
+v0,CL,1,7625,Tocopilla,3,CL
+v0,CL,2,548,"El Teniente copper mine, 50 miles (80 km) south of Santiago",3,CL
+v0,CL,3,1138,"Mapocho River in the Lo Curro district, eastern section of Santiago",2,CL
+v0,CL,4,8226,"Coquimbo Region, Chile",1,CL
+v0,CL,5,4145,Villa Santa Paulina road near Farellones,1,CL
+v0,CL,6,1145,"Marchant municipality, located 30 kilometers north of several ski centers at the Anglo Minerals plant",1,CL
+v0,CL,7,1139,"Los Bronces, Anglo Mine, Codelco, Sur division",1,CL
+v0,CL,8,9213,"El Salvador, Chile near Atacama Desert",0,CL
+v0,CL,9,6455,Apart Hotel in Barros Arana Street,0,CL
+v0,CL,10,5398,Tocopilla,0,CL
+v0,CM,1,3858,"Bonanjo, Cameroon",0,CM
+v0,CM,2,1070,"The Bamenda station hill on road, crossed at C-bend area. ",0,CM
+v0,CN,1,2218,"Zhugqu urban center and Beijie village, Bailong River, Zhouqu(Zhugqu)(Drugchu) County, Gannan Tibetan Autonomous Prefecture in northwest China's Gansu",1765,CN
+v0,CN,2,781,"Taoshi, Shanxi",277,CN
+v0,CN,3,536,"Sichuan Province, Yingxiu",200,CN
+v0,CN,4,4791,"Haxigang, Lhasa, Xizang (Tibet)",83,CN
+v0,CN,5,7931,"Liuxi Industrial Park, Shenzhen",69,CN
+v0,CN,6,86,Hunan Province,66,CN
+v0,CN,7,2485,"Magui(Maguizhen) township, Gaochuan city(?), Guangdong",66,CN
+v0,CN,8,7321,"a vanadium mine near the city of Shanglou, in Shanyang County",64,CN
+v0,CN,9,6450,Longtoushan,55,CN
+v0,CN,10,4356,"Minxian, Dingxi, Gansu",53,CN
+v0,CO,1,6916,"the La Liboriana ravine, Salgar",92,CO
+v0,CO,2,2784,"below Bogota-Medellin highway, Calle Viejo(Old Street)(?), La Gabriela(?), Bello, Medellin, Antioquia state",91,CO
+v0,CO,3,4037,"Cervantes, Manizales, Caldas",48,CO
+v0,CO,4,562,Medellin,27,CO
+v0,CO,5,307,near the town of Suarez in Cauca province,24,CO
+v0,CO,6,3360,"Road between Manizales and Bogota, near El Diamante(Diamente)(?), cliff above Chinchina river, outside Manizales, Caldas department",20,CO
+v0,CO,7,77,"NW Colombia, Pereira",13,CO
+v0,CO,8,2899,"village of San Gerardo, La Cruz, Narino province",13,CO
+v0,CO,9,3365,"Florian, Santander",11,CO
+v0,CO,10,904,near southwestern town of Miranda,10,CO
+v0,CR,1,2680,"Cerro Pico Blanco mountain, Las Lajas(?), San Antonio de Escazu, San Jose",23,CR
+v0,CR,2,301,Atenas,14,CR
+v0,CR,3,302,La Fatima de Atenas,10,CR
+v0,CR,4,299,"La Mandarina de Atenas, or road between San José and Pérez Zeledón",4,CR
+v0,CR,5,2681,San Marcos de Tarrazu,3,CR
+v0,CR,6,5591,"Nuevo Arenal De Tilaran, Guanacaste",2,CR
+v0,CR,7,2598,"Route 32, Kilometer 26, between San Jose and Limon",2,CR
+v0,CR,8,7488,San Rafael de Naranjo,1,CR
+v0,CR,9,7487,"IMAS 2, Itiquís, Alajuela",1,CR
+v0,CR,10,1296,San Vito de Coto Brus in Costa Rica's Southern Zone ,1,CR
+v0,CU,1,5067,"Ojo De Agua (Road), Connecting San Cristobal And Bahia Honda, Artemisa Province",0,CU
+v0,CU,2,2706,"viaduct La Farola, Baracoa municipality, Guantanamo",0,CU
+v0,CU,3,2611,Havana,0,CU
+v0,CZ,1,5742,"Litochovice below quarry, above highway",0,CZ
+v0,CZ,2,3561,"Stromvka Park, Prague",0,CZ
+v0,CZ,3,1873,Becva valley,0,CZ
+v0,DE,1,4110,Cape Arkona on the island of Rügen in the Baltic Sea,1,DE
+v0,DE,2,8058,"Koblenz, Rhine River, Frankfurt, Germany",0,DE
+v0,DM,1,7891,Petite Savanne,20,DM
+v0,DM,2,186,somewhere on the island,2,DM
+v0,DM,3,9644,Fond Morgan area in Riviere Cyrique,0,DM
+v0,DM,4,5754,Edward Oliver Leblanc Hwy Mero,0,DM
+v0,DM,5,5721,Segment One Of The Waitukubuli National Trail At The Summit Of Morne Crabier,0,DM
+v0,DM,6,5720,Section 13 Of The Waitukubuli National Trail From Penville To Capuchin,0,DM
+v0,DM,7,5715,Fond Cani,0,DM
+v0,DM,8,2547,"Blenhim, near village of Anse De Mai",0,DM
+v0,DM,9,1754,Boiling Lake Trail (from Laudat?),0,DM
+v0,DM,10,1747,Delices,0,DM
+v0,DO,1,343,"Entire island, Las Vega, Santiago",68,DO
+v0,DO,2,388,Santiago,17,DO
+v0,DO,3,746,north of Santo Domingo,8,DO
+v0,DO,4,333,Haina,3,DO
+v0,DO,5,9514,"Capotillo, in Santo Domingo",2,DO
+v0,DO,6,1177,La Piedra village,2,DO
+v0,DO,7,9516,La Puya,1,DO
+v0,DO,8,3736,"Outside of the capital of Santo Domingo, Dominican Republic",1,DO
+v0,DO,9,3569,"Santiago, north of Santo Domingo",1,DO
+v0,DO,10,984,"Gurabo, near Puerto Plata Palo Quemado, Yásica ",0,DO
+v0,DZ,1,968,"Chehna in Jijel province, some 360 km (225 miles) from the capital Algiers",6,DZ
+v0,EC,1,4256,Manabi Province,20,EC
+v0,EC,2,4821,"Tabete, Chinca , Esmeraldas",14,EC
+v0,EC,3,6505,Coca Codo Sinclair hydroelectric power plant,13,EC
+v0,EC,4,4730,"Pueblo Nuevo, Azuay",10,EC
+v0,EC,5,468,Baeza,7,EC
+v0,EC,6,3403,Mountain Regions ,7,EC
+v0,EC,7,3460,"Simon Bolivar Avenue, southern Quito",5,EC
+v0,EC,8,1465,Chinchin,4,EC
+v0,EC,9,6680,"El Remolino, Zamora",3,EC
+v0,EC,10,1834,Esmeraldas city,3,EC
+v0,EG,1,9491,Muqattam cliffs,31,EG
+v0,ES,1,367,Gran Canaria capital Las Palmas,16,ES
+v0,ES,2,1519,"naer Rubite, Granada",2,ES
+v0,ES,3,5786,"Calle Nuestra Señora de las Nieves, 2 29793 Torrox, Málaga",1,ES
+v0,ES,4,8336,AG-53 between Santiago and Brión,0,ES
+v0,ES,5,7558,Ondarroa,0,ES
+v0,ES,6,7256,Jou de Los Boches area of Cabrales in the Cantabrian mountains,0,ES
+v0,ES,7,3079,"Miller Bajo area, Las Palmas, Gran Canaria",0,ES
+v0,ES,8,1509,"Manilva area, Costa del Sol",0,ES
+v0,ES,9,1464,"Gran Canaria, Tenerife Island",0,ES
+v0,ES,10,1461,"26 Calle Aranburu Zabala, Eskoriatza, Basque country",0,ES
+v0,ET,1,9372,"Wolaita, Ethiopia",42,ET
+v0,ET,2,2317,"Mersa, Amhara regional state",19,ET
+v0,FJ,1,4171,"Tukaraki, near Ba ",4,FJ
+v0,FJ,2,9581,Flea Market Centre in Suva,0,FJ
+v0,FJ,3,9383,Outside Nausori toward Korovou,0,FJ
+v0,FJ,4,6624,Namuamua Rd  in Namosi,0,FJ
+v0,FJ,5,6604,"Buiduna Settlement in Lakena, Nausori",0,FJ
+v0,FJ,6,6583,Sasawira in Nakasi,0,FJ
+v0,FJ,7,6425,Naivicula road in Tailevu,0,FJ
+v0,FJ,8,5910,"Kings Rd. Dama, Tailevu",0,FJ
+v0,FJ,9,4302,"Lekutu, Bua",0,FJ
+v0,FJ,10,4299,western Viti Levu,0,FJ
+v0,FR,1,6985,"GR 20 trail, Cirque de la Solitude",4,FR
+v0,FR,2,5894,"De Colombe Immobilier (locations Isola 2000) Mercantour National Park, 06420 Isola",2,FR
+v0,FR,3,5844,"between Annot and Saint-Benoît, Alpes-de-Haute-Provence",2,FR
+v0,FR,4,9250,Bure,1,FR
+v0,FR,5,6355,Saint-Blaise,1,FR
+v0,FR,6,7915,La Tour Ronde,0,FR
+v0,FR,7,7332,Varengeville-sur-Mer,0,FR
+v0,FR,8,7259,"D76, Oô",0,FR
+v0,FR,9,7096,Val d'Arly Road,0,FR
+v0,FR,10,7095,glacier du Taconnaz,0,FR
+v0,GA,1,5589,Libreville,3,GA
+v0,GB,1,4460,"Charmouth, Dorset",2,GB
+v0,GB,2,4780,"Looe, Cornwall",1,GB
+v0,GB,3,1,"Whitehaven, Cumbria",1,GB
+v0,GB,4,9639,A59 at Blubberhouses,0,GB
+v0,GB,5,9609,Dunnottar Castle,0,GB
+v0,GB,6,9608,Gardenstown,0,GB
+v0,GB,7,9593,Watford tunnel,0,GB
+v0,GB,8,9576,"Bournemouth, Dorset, UK",0,GB
+v0,GB,9,9562,"Steall Gorge Footpath Landslide, Glen Nevis",0,GB
+v0,GB,10,9549,West Undercliff Promenade,0,GB
+v0,GD,1,3356,"road to Gouyave, in Clozier(?), St. John",0,GD
+v0,GD,2,3355,"road between Waltham and Victoria, St. Mark",0,GD
+v0,GE,1,6055,Mljet in the Dushetsky District,10,GE
+v0,GE,2,6030,Dariali Gorge,8,GE
+v0,GE,3,4001,Vanadzor-Bagratashen highway connecting Armenia and Georgia,7,GE
+v0,GE,4,822,Adzharia region,6,GE
+v0,GE,5,793,"Ajaria, Georgia",4,GE
+v0,GE,6,3615,Surami : Damage caused by the largest mudslide in at least fifty years at the Rikoti pass in central Georgiawill probably be more than GEL 10 million*,4,GE
+v0,GE,7,6537,Daryal Gorge,2,GE
+v0,GE,8,8687,"Akhasheni, Georgia",1,GE
+v0,GE,9,7016,"Khone, in Khevsureti",1,GE
+v0,GE,10,1781,"Tskhvarichamia village, Mtskheta-Mtianeti district, 20km from Tbilisi",1,GE
+v0,GH,1,828,"Asinema and Yensi-Akukrom in Akuapim North District of the Eastern Region (Nyensi, near Adukrom)",3,GH
+v0,GH,2,9579,"Aboabo, Koforidua",0,GH
+v0,GH,3,9554,"Danyame, New Juaben municipality",0,GH
+v0,GH,4,2013,"Takoradi to Sekondi main road, Monkey Hill area, near Vodafone office, Takoradi",0,GH
+v0,GH,5,2004,Aburi,0,GH
+v0,GN,1,5655,Siguiri,20,GN
+v0,GN,2,5972,N.17 Mandiana,8,GN
+v0,GN,3,8063,Guinea's west coast,7,GN
+v0,GN,4,7342,village of Kolonkola,7,GN
+v0,GR,1,1365,Tempi Valley,1,GR
+v0,GR,2,8969,Egremni Beach,0,GR
+v0,GR,3,7401,Tempi Valley,0,GR
+v0,GR,4,2767,"Mouzakaioi village(?), Ioannina(Janina) prefecture, Periphery of Ipiros(Epirus)",0,GR
+v0,GT,1,7343,El Cambray,280,GT
+v0,GT,2,8473,Guatamala,253,GT
+v0,GT,3,2384,"(Cumbre de) Alaska(?) town, Pan-American hwy, (Santa Catarina) Nahuala, 80 km west of Guatemala City",25,GT
+v0,GT,4,656,"near LaUnion city in Zacapa province, also reported as occuring in (a tiny hamlet of El Campanario)",21,GT
+v0,GT,5,1919,Guatemala City and surroundings,17,GT
+v0,GT,6,3981,"Santa Cruz Barillas, Huehuetenango",15,GT
+v0,GT,7,1920,"San Antonio Palopo, on Lake Atitlan",14,GT
+v0,GT,8,1921,"Santa Apolonia or Parajbei(?), 110 km west of Guatemala City",11,GT
+v0,GT,9,1916,"Canaan, northern outskirts of of Guatemala City",11,GT
+v0,GT,10,2388,"near Chimaltenango, Pan-American hwy",10,GT
+v0,GU,1,6315,Turner Road,0,GU
+v0,HK,1,575,"Castle Peak Road area, Hong Kong",2,HK
+v0,HK,2,4870,"Sau Mau Ping, Hong Kong",0,HK
+v0,HN,1,855,Tegucigalpa,29,HN
+v0,HN,2,854,"Corquin in Copan, La Prensa and La Tribuna",23,HN
+v0,HN,3,6123,"San Juan de Arriba,  El Corpus, Choluteca",8,HN
+v0,HN,4,5415,El Balin In Santa Cruz De Yojoa,6,HN
+v0,HN,5,9028,"Los Alpes Victoreano, near Soledad",5,HN
+v0,HN,6,7456,"El Junco La Palma, El Rosario, Comayagua",5,HN
+v0,HN,7,2358,"14 de Marzo district(?), northeast Tegucigalpa city",5,HN
+v0,HN,8,2217,El Retiro suburb in the extreme northwest of Tegucigalpa,3,HN
+v0,HN,9,3988,Tegucigalpa,2,HN
+v0,HN,10,7459,"El Níspero, Cucuyagua, Copán",1,HN
+v0,HR,1,9140,"Dubrovnik near route 8, Croatia",0,HR
+v0,HR,2,1554,Krilo Jesenice between Split amd Omis,0,HR
+v0,HT,1,771,"Gonaives, Artibonite province",26,HT
+v0,HT,2,747,Jacmel,25,HT
+v0,HT,3,303,"Cabaret, 19 km North of Port-au-Prince",23,HT
+v0,HT,4,3576,"Petionville neighborhood, Port-au-Prince",13,HT
+v0,HT,5,2604,"Leogane, sand quarry, western edge of Port-au-Prince",8,HT
+v0,HT,6,4289,"Morne Calvaire, Petionville suburb, Port-au-Prince",6,HT
+v0,HT,7,1506,Cap-Haitien,4,HT
+v0,HT,8,1266,Port-au-Prince's Carrefour slum,4,HT
+v0,HT,9,748,Port-au-Prince,3,HT
+v0,HT,10,6722,Cap-Haitian,3,HT
+v0,ID,1,6437,SIJERUK,240,ID
+v0,ID,2,2542,"Wasior, Teluk Wondama district, West Papua",145,ID
+v0,ID,3,6503,Jemblung village or Sampang in Banjarnegara,108,ID
+v0,ID,4,383,Bandung to Jakarta Road at Baros,78,ID
+v0,ID,5,511,"Tawangmangu, Central Java",60,ID
+v0,ID,6,8939,"Jelok Village, Kaligesing District, Purworejo Regency",47,ID
+v0,ID,7,1520,"Ciwidey area, Tenjoljaya , Pasirjambu, Bandung,  West Java province",44,ID
+v0,ID,8,399,"Karanganyar, village of Ledoksari",37,ID
+v0,ID,9,68,Mamuju regency of West Sulawesi Province,30,ID
+v0,ID,10,8,"Sungai Sariak, Sumatra",28,ID
+v0,IE,1,4026,"road between Ballyferriter and Dun Chaoin, Kerry County",2,IE
+v0,IE,2,8230,Rossbeigh Strand in Kerry,0,IE
+v0,IE,3,7876,N59 at Lettershea,0,IE
+v0,IE,4,6248,Derrybrien,0,IE
+v0,IE,5,6179,Doon,0,IE
+v0,IE,6,5873,Sandhill Rd Co. Kerry,0,IE
+v0,IE,7,5740,Waterford,0,IE
+v0,IE,8,5738,Thomastown In Co Kilkenny,0,IE
+v0,IE,9,4025,"road between Killarney and Dingle, county Kerry",0,IE
+v0,IE,10,2486,"Achla mountain(?), Fintown, Crocam(?), Ireland ",0,IE
+v0,IL,1,1270,"Kibbutz Einat, near Petah Tikva",2,IL
+v0,IL,2,1368,Highway 40 between Mitzpeh Rimon and Machtesh,0,IL
+v0,IM,1,8985,"Mountain Road, Isle of Man",0,IM
+v0,IM,2,6271,Perwick Bay,0,IM
+v0,IN,1,4924,"Kedarnath (Hindu Shrine), Near Kedarnath Dome (Mountain), Uttarakhand",5000,IN
+v0,IN,2,2206,"villages Shapoo(?), Bazgo(?) and wide area around Leh, Ladakh, Jammu and Kashmir",234,IN
+v0,IN,3,2208,"Nimoo(Nimu)(Nimmoo) village, Leh, Ladakh, Jammu and Kashmir",182,IN
+v0,IN,4,6186,"Malin, Pune, Maharashtra",151,IN
+v0,IN,5,183,"Himachal Pradesh, Shimla district, Ghanvi village",52,IN
+v0,IN,6,7036,"Mahendra village, Thana Line, Tingling Garden village in Mirik",42,IN
+v0,IN,7,1291,"Ooty and Coonoor, Tamil Nadu",42,IN
+v0,IN,8,6225,Saddal village in Pancheri block,41,IN
+v0,IN,9,797,"Rohru,Theog and Chopal sub-divisions, Shimla, Himachal Pradesh",38,IN
+v0,IN,10,481,"Nehrukund in Manali, Himachal Pradesh",25,IN
+v0,IR,1,6041,Golestan Province,0,IR
+v0,IR,2,5570,"Gulustan Avenue, Tehran",0,IR
+v0,IR,3,1468,"Torbat Heydarieh, outskirts of Sarisha village of Torbat Heydarieh(Heydariyeh)  city",0,IR
+v0,IS,1,8365,"Lake Askja, Iceland",0,IS
+v0,IS,2,6651,Askja stratovolcano,0,IS
+v0,IS,3,6134,Árneshreppur,0,IS
+v0,IS,4,4178,Ring Road at  Þvottárskriður between Höfn and Djúpivogur,0,IS
+v0,IT,1,1205,"Messina, southern Sicily",28,IT
+v0,IT,2,560,Valle d'Agosta province and Piedmont province,4,IT
+v0,IT,3,7586,near a mountain lodge above Cortina d'Ampezzo,3,IT
+v0,IT,4,4060,"Saponara,Messina,",3,IT
+v0,IT,5,4054,"Scarcelli ,Messina, Sicily",3,IT
+v0,IT,6,2671,"Above Lavaccio, Massa(Massa-Carrara), Tuscany",3,IT
+v0,IT,7,976,South of Naples,2,IT
+v0,IT,8,6383,Cerro di Laveno,2,IT
+v0,IT,9,6380,Leivi,2,IT
+v0,IT,10,8973,Molise,1,IT
+v0,JE,1,9161,Grande Route de la Côte in St Martin,0,JE
+v0,JM,1,756,"St. Andrew, St. Thomas, Portland (multiple places in each)",7,JM
+v0,JM,2,2523,"Norbrook, Constant Spring, Kingston",2,JM
+v0,JM,3,339,Bull Bay to Dallas Castle main road in St. Andrew.,1,JM
+v0,JM,4,9520,"Mount Industry district of Glengoffe, St Catherine",0,JM
+v0,JM,5,9423,"Milkbank, Portland, Jamaica",0,JM
+v0,JM,6,9280,"North South Hwy 2000 between Treadways and Unity Valley, St. Catherine, Jamaica",0,JM
+v0,JM,7,9022,North-South Link of Highway 2000,0,JM
+v0,JM,8,7474,road to Restoration Village Farm,0,JM
+v0,JM,9,7473,"Golden Grove Main Road, St. Ann's Bay",0,JM
+v0,JM,10,7472,"Waugh Hill Main Road, in St Catherine",0,JM
+v0,JO,1,60,Maeen springs near the Dead Sea,13,JO
+v0,JP,1,6232,Asaminami ward,72,JP
+v0,JP,2,5607,"Motomachi, Oshima, Tokyo",39,JP
+v0,JP,3,6273,Hiroshima,21,JP
+v0,JP,4,4458,"Aso, Kumamoto, Kyushu",19,JP
+v0,JP,5,586,"near Aratozawa Dam in Kurihara, Komanoyu Onsen Inn",7,JP
+v0,JP,6,6013,"Senboku, Akita Prefecture",6,JP
+v0,JP,7,1053,Hofu city in Yamaguchi prefecture,6,JP
+v0,JP,8,8294,Aso Ohashi Village,5,JP
+v0,JP,9,5656,"Yurihonjō-Shi, Akita-Ken",5,JP
+v0,JP,10,5298,Lake Tazawa In Senboku In Akita Prefecture,5,JP
+v0,KE,1,175,Malava,18,KE
+v0,KE,2,1799,"Cheptundu(?) and Kitony(?) villages, Smer river(?), Kaben location(?), Tot division, Marakwet East District.  Kakisoo(?) escarpment, Embobut Location",16,KE
+v0,KE,3,883,Cheptulel Hills in Chesegon division,14,KE
+v0,KE,4,882,"Pitrap, Pokot Central District",11,KE
+v0,KE,5,4826,"Magina, Limuru",6,KE
+v0,KE,6,4307,"Mathare, Nairobi",6,KE
+v0,KE,7,9320,"Mukhonje Village, on the Kakamega-Nandi border, Kenya",5,KE
+v0,KE,8,8951,"Narok, Kenya",5,KE
+v0,KE,9,8562,Meru,4,KE
+v0,KE,10,7101,Maganyakulo area of Matuga in Kwale County Read more at: http://www.standardmedia.co.ke/thecounties/article/2000160784/four-children-buried-alive-in-k,4,KE
+v0,KG,1,7045,"Suzak : According to officials, the landslide, which was triggered by heavy rain, buried five houses in the village of Suzak, located close to the bo*",6,KG
+v0,KG,2,9301,"Batken region, Kyrgyzstan",5,KG
+v0,KG,3,3602,Suluktu and the Leilek district of Batken region,2,KG
+v0,KG,4,4357,"Batken, Kyrgyzstan",1,KG
+v0,KG,5,3483,"Bishkek-Osh road, Jalal-Abad region",1,KG
+v0,KG,6,9578,Sulukta,0,KG
+v0,KG,7,9577,Zardaly village of Kara- Bak rural district,0,KG
+v0,KG,8,9420,"Oogan Talaa village, Jalal-Abad, Kyrgyzstan",0,KG
+v0,KG,9,9345,"Arslanbob village,  Bazar-Korgon district, Kyrgzstan",0,KG
+v0,KG,10,9316,"Osh City, Krygzstan",0,KG
+v0,KH,1,9606,Banteay Meanchey,3,KH
+v0,KN,1,9445,"Old Road Bay, St. Kitts",0,KN
+v0,KN,2,9436,"road near Old Road Bay, Saint Kitts and Nevis,",0,KN
+v0,KP,1,9212,"North Phyongan Province, North Korea",4,KP
+v0,KP,2,9211,"North Phyongan Province, North Korea",3,KP
+v0,KP,3,9210,"North Phyongan Province, North Korea",3,KP
+v0,KP,4,3770,"South Pyongan, South and North Hwanghae, South Hamgyong and Kangwon provinces and some areas of North Pyongan and Ryanggang provinces , North Korea",0,KP
+v0,KP,5,2375,flooding and landslides across country,0,KP
+v0,KR,1,3851,"Seoul, South Korea",59,KR
+v0,KR,2,3850,"Bangbae-dong and Jeonwon village, South Korea",18,KR
+v0,KR,3,667,Yanggu county,3,KR
+v0,KR,4,3754,"Miryang, South Korea",3,KR
+v0,KR,5,670,"Chunyang village, Bongwha county",2,KR
+v0,KR,6,3753,"North/South Jeolla, South Korea",2,KR
+v0,KR,7,4564,"Seongju-gun, Gyeongsangbuk-do (Typhoon Sanba)",1,KR
+v0,KR,8,3677,"Seoul, South Korea",1,KR
+v0,KR,9,3676,"Gyeongii, South Korea",1,KR
+v0,KR,10,8288,"Seokpo Station, Bonghwa, North Gyeongsang Province, South Korea",0,KR
+v0,KZ,1,7260,"Kargaly River, Chapaevo Settlement in the Nauryzbai District, Auezov District, Almaty",0,KZ
+v0,LA,1,5381,"Pakbeng, Oudomxay",16,LA
+v0,LA,2,718,in Vientiane and between Vientiane and Luang Prabang,4,LA
+v0,LB,1,5947,Qsaibe,1,LB
+v0,LB,2,7603,Kfarnabrakh,0,LB
+v0,LB,3,6865,"Hasroun, Bsharri",0,LB
+v0,LB,4,4199,Beit Younes area of Akkar,0,LB
+v0,LB,5,4179,Batroun’s coastal road of Al-Heri and elsewhere near Beruit,0,LB
+v0,LB,6,4173,Metn town of Beit Mery,0,LB
+v0,LB,7,4149,Besrine in Aley,0,LB
+v0,LB,8,3186,"Toula village(?), Tyre district",0,LB
+v0,LC,1,2660,"Livity Arts Studio(?), on a hill road on coast from Choiseul and Canaries to Soufriere, Saint Lucia",2,LC
+v0,LC,2,2659,"Fond St Jacques(?), road from Choiseul or Canaries to Soufriere, Saint Lucia",2,LC
+v0,LC,3,2663,"Soufriere lookout point, Saint Lucia",0,LC
+v0,LC,4,2662,"Ladera Resort, Saint Lucia",0,LC
+v0,LC,5,2661,St. Lucia Island,0,LC
+v0,LC,6,2658,"roads to Vieux Fort town, St. Lucia",0,LC
+v0,LK,1,9304,"Aranayake, Mawanella, Sri Lanka",101,LK
+v0,LK,2,6325,Koslanda tea plantation,37,LK
+v0,LK,3,7707,"Siripura, Kegalle district",13,LK
+v0,LK,4,8501,Liliesland division of the Wedamulla tea estate at Ramboda,7,LK
+v0,LK,5,8384,"Kotmale, Sri Lanka",7,LK
+v0,LK,6,6043,Kaluthara,7,LK
+v0,LK,7,6592,Badulla district,6,LK
+v0,LK,8,510,"Ingiriya, Kalutara",6,LK
+v0,LK,9,4662,Road Laggala to Wilgamuwa,6,LK
+v0,LK,10,3442,Ratnapura district,5,LK
+v0,LR,1,8219,Kakata-Monrovia highway linking Monterrado and Margibi counties,0,LR
+v0,LR,2,7545,Gola Konneh District,0,LR
+v0,LU,1,6441,Erpeldange,0,LU
+v0,LU,2,6230,landfill site in Mondercange,0,LU
+v0,MA,1,9368,Chefchaouen,5,MA
+v0,ME,1,6852,Montenegro,0,ME
+v0,MG,1,4233,town of Ifanadiana,73,MG
+v0,MG,2,9647,Antananarivo,8,MG
+v0,MG,3,1571,Mananjary District,8,MG
+v0,MG,4,9648,"Manjavela, in the district of Vohipeno",7,MG
+v0,MG,5,998,Mananjary in the southeastern coast,5,MG
+v0,MG,6,9646,Ambohidempona,3,MG
+v0,MG,7,9649,between Antananarivo and Toamasina,0,MG
+v0,MK,1,9471,Skopje,0,MK
+v0,MK,2,7592,Tetovo,0,MK
+v0,MK,3,1582,Train line between Jagunovce(Jegunovce) and Orese(Dvorse),0,MK
+v0,MK,4,1574,train tracks 7 km from Gostivar to Kicevo,0,MK
+v0,MM,1,9365,Phar Kant Jade Mining,104,MM
+v0,MM,2,6124,"Hpakan, Kachin",70,MM
+v0,MM,3,6846,between Khunkhar and Shansu village,50,MM
+v0,MM,4,1989,"Maungtaw(Maungdaw) township, bordering Bangladesh, Rakhine state",46,MM
+v0,MM,5,1051,"right bank of Phakant-Lonkhin road in Phakant, Myanmar's northern Kachin state",24,MM
+v0,MM,6,7313,Joumol of Chandel district,21,MM
+v0,MM,7,678,"Hmawzizar Jade Mine in Phakant, Pha-Kant in Kachin state",20,MM
+v0,MM,8,8708,Myanmar (Burma),17,MM
+v0,MM,9,1990,"Buthidaung, northern Arakan",17,MM
+v0,MM,10,1813,"mine near Myitkyina, near Baoshan in Yunnan Province of China, 3 km from the border",15,MM
+v0,MN,1,8928,"Bayan-Ölgii, Mongolia",2,MN
+v0,MU,1,7220,Terre Rouge - Verdun - Rd,0,MU
+v0,MW,1,3354,"Kaoneka and Mwamalange villages(?), TA Mwenemisuku(?), Chitipa district",0,MW
+v0,MX,1,5534,"La Pintada, Guerrero",71,MX
+v0,MX,2,9451,township of Huauchinango,25,MX
+v0,MX,3,342,Tabascom,18,MX
+v0,MX,4,2520,"Amatan, Chiapas",16,MX
+v0,MX,5,5486,"Tecoa, Near Coscomatepec De Bravo, Veracruz-Llave",14,MX
+v0,MX,6,5542,"Manzanatitla, Estado De Veracruz",13,MX
+v0,MX,7,5532,"Xaltepec, Altotonga, Ver",12,MX
+v0,MX,8,2514,"Santa Maria de Tlahuitoltepec(Tlahuiltolpetepec), Oaxaca",11,MX
+v0,MX,9,1477,Between kilometers 24 and 34 of the Temascaltepec-Toluca highway,11,MX
+v0,MX,10,1469,Toluca,11,MX
+v0,MY,1,401,Kapit,40,MY
+v0,MY,2,3520,"Children’s Hidayah Madrasah Al-Taqwa orphanage(?)(Rumah Anak-Anak Yatim dan Anak-Anak Hidayah Al-Taqwa)(?), Jalan Felcra Semungkus(Semungkis), Kampung",16,MY
+v0,MY,3,3897,"Kampung Sungai Ruil in Cameron Highlands, Malaysia",7,MY
+v0,MY,4,915,"Taman Bukit Mewah, Bukit Antarabangsa, Selangor state north of Kuala Lumpur ",5,MY
+v0,MY,5,5614,Bertam River,4,MY
+v0,MY,6,6348,Bukit Sagu,3,MY
+v0,MY,7,911,"Ulu Yam, Gombak, Selangor",2,MY
+v0,MY,8,6615,KM46 Jalan Brinchang-Tringkap,2,MY
+v0,MY,9,6048,"Tenom, Sabah",2,MY
+v0,MY,10,429,Cameron Highlands,2,MY
+v0,NA,1,3253,"tracks betwenn Hoffnung and Mavis stations, Windhoek",0,NA
+v0,NA,2,3226,"tracks at Avis crossing, near Windhoek",0,NA
+v0,NG,1,5449,"Edim Otop, Calabar, Cross River",8,NG
+v0,NG,2,8913,"Magodo, Lagos, Nigeria",4,NG
+v0,NG,3,8325,"Orisha area,  Isheri-Magodo, Ojodu, Lagos, Nigeria",4,NG
+v0,NG,4,5639,"Funtawa Village, Rimi Local Government Area Of Katsina State.",4,NG
+v0,NG,5,9026,"Plot 3333, Mississippi Street, Maitama, Abuja, Nigeria",2,NG
+v0,NG,6,6714,"Zaidawa Village in Garki Local Government Area, Jigawa State",2,NG
+v0,NG,7,9518,"Kuata Area by Amara Olu Street, Mechanic Village, Agidingbi, Ikeja",1,NG
+v0,NG,8,6012,"Okitipupa , Ondo State",0,NG
+v0,NG,9,5610,Obudu Mountain Resort In Obanliku Local Government Area Of Cross River State,0,NG
+v0,NG,10,4013,"Awgu, ENUGU",0,NG
+v0,NI,1,826,Malacataya,9,NI
+v0,NI,2,6270,Managua,9,NI
+v0,NI,3,6417,"the hill """"El Comal"""" near Bonanza",7,NI
+v0,NI,4,2289,hill south of Managua,3,NI
+v0,NI,5,6692,volcán Concepción,1,NI
+v0,NI,6,7481,"Poza del Genízaro, Laguna de Apoyo",0,NI
+v0,NI,7,7480,route from Siuna to La Madriguera,0,NI
+v0,NI,8,7478,"Vesubio, near Bonanza",0,NI
+v0,NI,9,7477,kilometer 75 of the Panamericana Norte Highway,0,NI
+v0,NI,10,7476,Coyolito,0,NI
+v0,NO,1,114,between Flå and Nesbyen,21,NO
+v0,NO,2,3036,"fylkesvei (main road) 42, near Gyavatnet lake, between Tonstad in Sirdal and Helleland near Egersund",1,NO
+v0,NO,3,9204,"E16 between Voss and Gudvangen, Norway",0,NO
+v0,NO,4,7742,between Troll Kone tunnel and Hyvingstunnelen on E16,0,NO
+v0,NO,5,7715,brick wall above Kleiverud school,0,NO
+v0,NO,6,7627,"Lono bridge, on the stretch between Røldal and Suldal",0,NO
+v0,NO,7,7406,"Flåmdalsvegen, Aurland",0,NO
+v0,NO,8,4259,E6 highway between Berkåk and Støren,0,NO
+v0,NO,9,4125,Bymeset near Trondheim,0,NO
+v0,NO,10,3594,"Kvikne, west of Vinstra, Gudbrandsdalen, Oppland",0,NO
+v0,NP,1,7112,Ghoratabela,250,NP
+v0,NP,2,6187,Mankha,174,NP
+v0,NP,3,4350,Pokhara,72,NP
+v0,NP,4,7090,Langtang Valley,60,NP
+v0,NP,5,6979,Taplejung,53,NP
+v0,NP,6,9261,"Wāling : Specific information was not given. Multiple landslide events triggered by monsoons across Nepal have killed up to 80 and injured up to 31, *",40,NP
+v0,NP,7,7058,Singati,28,NP
+v0,NP,8,7355,Lumle,27,NP
+v0,NP,9,803,Kailali,26,NP
+v0,NP,10,6935,Taplejung district,15,NP
+v0,NZ,1,4099,Oakura,3,NZ
+v0,NZ,2,5490,"Diana Falls, State Highway 6, Mount Aspiring National Park, West Coast",2,NZ
+v0,NZ,3,4923,"Kaiteriteri-Sandy Bay Rd., Marahau, Near Motueka",1,NZ
+v0,NZ,4,3624,"Ohope Beach of New Zealand Bay of Plenty, near Whakatane, New Zealand",1,NZ
+v0,NZ,5,9525,"State Highway 25a, 10km from the Thames-Kopu turnoff",0,NZ
+v0,NZ,6,9524,"State Highway 25, between Thames and Coromandel",0,NZ
+v0,NZ,7,9523,Waiwera Road between Weranui Road and Waiwera Hot Pools,0,NZ
+v0,NZ,8,9522,"Riverview Rd, Huntly, in north Waikato",0,NZ
+v0,NZ,9,9421,"State Route 6 near Knights Point, Haast, New Zealand",0,NZ
+v0,NZ,10,9384,"State Highway 67 near Lamplough Stream, near Hector, New Zealand",0,NZ
+v0,PA,1,905,Bocas del Toro and Chiriqui,8,PA
+v0,PA,2,2795,"Portobelo, Colon",8,PA
+v0,PA,3,5246,"Cristobal, In The Community Of Villa Ludmila, Colon Province",4,PA
+v0,PA,4,4632,"Colon, Capira",2,PA
+v0,PA,5,7451,"Playa Escondida, María Chiquita, en la Costa Abajo de Colón",1,PA
+v0,PA,6,8907,"road to La Yeguada, Calobre",0,PA
+v0,PA,7,8906,Santa Marta,0,PA
+v0,PA,8,8904,Potrerillos Arriba,0,PA
+v0,PA,9,8903,Río Rita Norte,0,PA
+v0,PA,10,7512,"Loma Cova, Arraiján",0,PA
+v0,PE,1,1614,"villages of El Arroyito, Porvenir, Ambo, 16 de Noviemeber(sic) south of Huanuco in Ambo province, Huallaga River, Huanoco region",28,PE
+v0,PE,2,4588,"El Porvenir, San Martin,",13,PE
+v0,PE,3,1612,"Cancejos(Cancejo or Chinchao?) village, highway between Huanuco and Tingo Maria, north of Huanucu city",12,PE
+v0,PE,4,1004,Chamanacucho towns of La Libertad province.,12,PE
+v0,PE,5,992,"Huanchumay, Ituata district  in Carabaya Province",10,PE
+v0,PE,6,973,"San Ramon district, 195 miles northeast of the capital, Lima, ",10,PE
+v0,PE,7,1366,"Huamanga, Ayacucho, Peru",10,PE
+v0,PE,8,3335,"Ayajuyco hiss(?), Villa Maria Baja neighborhood, Cuzco city",9,PE
+v0,PE,9,6910,Moyopampa,8,PE
+v0,PE,10,827,"Macusani district, Puno",7,PE
+v0,PG,1,4169,"Tari, Southern Highlands on Highlands Hwy",25,PG
+v0,PG,2,913,Kainantu mine in Eastern Highlands province,10,PG
+v0,PG,3,5621,"Kenagi Village, Eastern Highlands Province",9,PG
+v0,PG,4,993,Near Watabung on the Okuk Highway ,7,PG
+v0,PG,5,9645,Watut in Morobe Province,7,PG
+v0,PG,6,327,"Alotau, Milne Bay province",5,PG
+v0,PG,7,552,"Finschhafen district in Morobe, Siwea village in Sialum",4,PG
+v0,PG,8,4547,Mendi,3,PG
+v0,PG,9,8232,"Heturu Creek, Kokoda, Papua New Guinea",1,PG
+v0,PG,10,372,Busu River in Morobe,1,PG
+v0,PH,1,4652,"Barangay Andap, New Bataan, Compostela Valley",430,PH
+v0,PH,2,1249," Barangay Puguis, La Trinidad, Benguet",104,PH
+v0,PH,3,6418,"Barangay Tignoan in Real town, Quezon province",100,PH
+v0,PH,4,1250,"Little Kibungan on Longlong Road in Barangay Puguis, La Trinidad township, Benguet",85,PH
+v0,PH,5,9594,Guinsaugon,84,PH
+v0,PH,6,1231,"Sitio Bulala, Kayan East village in Tadian, Mt. Province",50,PH
+v0,PH,7,1230,"Baguio City, Cordillera Region",50,PH
+v0,PH,8,4130,"Sitio Diat 1 to Diat 700 in Bgy. Napnapan in Pantukan town, Compostela Valley",41,PH
+v0,PH,9,3727,"Five villages, four municipalities and one city in Davao Oriental",31,PH
+v0,PH,10,5549,"Zambales, Central Luzon",28,PH
+v0,PK,1,9377,Khyber Pakhtunkhwa,71,PK
+v0,PK,2,2178,"Olandar village, Khyber-Pakhtunkhwa province",49,PK
+v0,PK,3,2219,"Qumara village, 20 km south of Skardu, Gilgit-Baltistan province",45,PK
+v0,PK,4,38,"Muzaffarabad, Kashmir",40,PK
+v0,PK,5,2235,"Gaisbala and Doga villages, Diamer district of Gilgit-Baltistan",40,PK
+v0,PK,6,9373,"Othar Nala area of tehsil Kandiya, nearly 55km from district headquarters Dasi",35,PK
+v0,PK,7,4520,Peshawar,32,PK
+v0,PK,8,9442,"Othar Nala, Kohistan, Pakistan",23,PK
+v0,PK,9,112,"NW Frontier Province, Gail village",23,PK
+v0,PK,10,118,"Kohistan district, NWFP",22,PK
+v0,PL,1,1953,"Tadeusz guest-house, .5 km from town center, Lanckorona",0,PL
+v0,PL,2,1874,Lanckorona,0,PL
+v0,PR,1,6712,"el sector Frío del barrio Mogote, en Villalba",0,PR
+v0,PR,2,6711,PR-123,0,PR
+v0,PR,3,6710,el sector Santas Pascuas de Ponce,0,PR
+v0,PR,4,6709,Aguada,0,PR
+v0,PR,5,6708,sector buena vista,0,PR
+v0,PR,6,2550,Many locations for landslides and flooding,0,PR
+v0,PT,1,1514,"Funchal, Madiera",42,PT
+v0,PT,2,4773,"Faial Da Terra, Sao Miquel, Azores Islands",2,PT
+v0,PT,3,1546,Azores Islands,2,PT
+v0,PT,4,7400,“barreiras” area of Santarém,0,PT
+v0,RO,1,1523,"Odaile, Buzau County, others in Romania",0,RO
+v0,RO,2,1516,Patarlagele town to Nehoiu,0,RO
+v0,RO,3,1515,"Balota, Mehedinti county",0,RO
+v0,RS,1,8909,"Lece, Serbia",0,RS
+v0,RS,2,7169,Nis-Pirot Road near Prosek,0,RS
+v0,RS,3,6880,Klisura Monastery,0,RS
+v0,RS,4,6311,the road from Tekija to Kladovo,0,RS
+v0,RU,1,4586,"Derbent, Dagestan",6,RU
+v0,RU,2,6113,"Arshan, Buryatia",1,RU
+v0,RU,3,9234,"Tkhagapsh, near Sochi, Russia",0,RU
+v0,RU,4,8500,"Transcaucasian highway, Village of Buron, Roki Tunnel, North Ossetia",0,RU
+v0,RU,5,6181,Rosa Khutor,0,RU
+v0,RU,6,6168,Rosa Khutor,0,RU
+v0,RU,7,6047,Karachay-Cherkessia,0,RU
+v0,RU,8,5858,"Molodyozhnaya ulitsa, 4, Sverdlovskaya oblast",0,RU
+v0,RU,9,3108,"Dzhubgo-Sochi road, Tuapse zone",0,RU
+v0,RU,10,1588,"Trans-Caucasus highway near Nizhny Zaramag, North Ossetia-Alana",0,RU
+v0,RW,1,7716,Gakenke,54,RW
+v0,RW,2,1593,"Mount Rubavu(?), Three cells in Rubavu sector",14,RW
+v0,RW,3,272,Rubavu,6,RW
+v0,RW,4,7717,Ngororero,0,RW
+v0,SA,1,9410,"Aldair Bani Malik governorate in Jizan region, Saudi Arabia",1,SA
+v0,SA,2,9483,"Mount Said, Jazan",0,SA
+v0,SA,3,9482,"King Abdullah, Al-Faghou, and Bardan roads, in Faifa",0,SA
+v0,SA,4,9481,Mount Habs,0,SA
+v0,SA,5,8247,Mecca,0,SA
+v0,SB,1,9312,"East Road between Auki and Atori, Malaita, Solomon Islands",0,SB
+v0,SB,2,7194,"Biche, Gatokae, Morovo Lagoon, Western province",0,SB
+v0,SB,3,6863,Aisiko community in Central Kwara’ae,0,SB
+v0,SB,4,1427,"Honiara : SOME parts of Western Province have also been affected by heavy rains, floods, and landslides, police in the province say. Recent flooding *",0,SB
+v0,SD,1,5593,"Dar Al-Salam Town, Umm Durman City",6,SD
+v0,SK,1,2259,"railway link between Margecany and Krompachy, Košice Region",0,SK
+v0,SK,2,1945,Nizna Mysla,0,SK
+v0,SL,1,2223,"Owen st, Freetown",16,SL
+v0,SL,2,5296,"King Jimmy Bridge, Freetown",10,SL
+v0,SL,3,1085,Freetown,7,SL
+v0,SL,4,6010,Gray Bush in the west of Freetown,5,SL
+v0,SL,5,2264,"Cold Water(?), Benz Garage(?), off Black Hall(Blackhall) Road, Freetown",2,SL
+v0,SV,1,4008,San SalvadorPan American HWY to  Tegucigalpa,32,SV
+v0,SV,2,1285,"Verapaz, San Vincente Province",23,SV
+v0,SV,3,1286,San Salvador,4,SV
+v0,SV,4,6685,"en la comunidad Israel del cantón Nancistepeque, en el occidental departamento de Santa Ana",3,SV
+v0,SV,5,6679,Peña del Zope de Ilobasco,1,SV
+v0,SV,6,7442,"Ilusiones, Juayúa, Sonsonate",0,SV
+v0,SV,7,7441,"Colonia Las Camelias, Lourdes, Colón",0,SV
+v0,SV,8,7440,"Santa Tecla : The landslide occurred in the ravine Las Lajas, down somewhat from the San Salvador volcano and flooded with mud, stones and sticks Mas*",0,SV
+v0,SV,9,7438,"kilometer 46 on the old road to Santa An, near Ciudad Arce, La Liberta",0,SV
+v0,SV,10,6687,Centro Internacional de Ferias y Convenciones,0,SV
+v0,SZ,1,4148,Mangwaneni,1,SZ
+v0,TH,1,3316,"Moo 7, Ban Ton Hat(Ham)(Harn)(?) and Moo 6 of Ban Huay Kaew(?) and Moo 10 of Ban Khlong Haeng(?),  Phanom Bencha mountian, tambon(subdistrict) Na Khao",12,TH
+v0,TH,2,3969,"Nam Pat, Uttaradit",8,TH
+v0,TH,3,1281,"hillside village in Tambon Si Sa Khon of Si Sakhon district, Narathiwat",8,TH
+v0,TH,4,3876,"Mae Hong Son's Sop Moei district, Thailand",7,TH
+v0,TH,5,2704,Songkla,5,TH
+v0,TH,6,2678,"Singnakorn(Singhanakhon) district, Songkhla province",5,TH
+v0,TH,7,3323,"Khao Phanom, Krabi",4,TH
+v0,TH,8,1284,"Moo 6 village in Tambon Talingchan in Bannang Sata district, Yala Province",4,TH
+v0,TH,9,647,"50 Pi Road, Patong, Phuket",3,TH
+v0,TH,10,6053,"Muang, Phuket",3,TH
+v0,TJ,1,7354,"Kulyab, Shurabad and Muminabad districts",24,TJ
+v0,TJ,2,1848,"Kilyab village (Kulob or Kulyab), Tebalai River(?), mountains 220km (by road) southeast of Dushanbe, Khatlon",21,TJ
+v0,TJ,3,134,Gorno-Badakshan area,20,TJ
+v0,TJ,4,5989,several villages in Khatlon Province,14,TJ
+v0,TJ,5,7184,"Yakabedi, Faizabad district",10,TJ
+v0,TJ,6,44,Loyoba village blocked part of the road (500 metres) between Garm and Navobod settlements,8,TJ
+v0,TJ,7,9350,"Revada, Aini District, Sughd Region , Tajikzstan",2,TJ
+v0,TJ,8,1025,Aimi Jamoat,2,TJ
+v0,TJ,9,51,Jirgital,1,TJ
+v0,TJ,10,3603,"Near the Taijik capital, Dushanbe",1,TJ
+v0,TL,1,31,"Jakarta, East Nusantara Province",12,TL
+v0,TL,2,3091,Dili area,0,TL
+v0,TR,1,2342,"Gundogdu district of Rize city, Rize province",12,TR
+v0,TR,2,4736,"Diyarbakir, Turkey",7,TR
+v0,TR,3,7776,"Yoldere, Artvin",5,TR
+v0,TR,4,5112,"Near Dortyol, Hatay, On The Turkey-Syria Border",5,TR
+v0,TR,5,783,Ormonli village of Sirvan town of Siirt province,3,TR
+v0,TR,6,7775,"Hopa, Artvin",3,TR
+v0,TR,7,1189,"Borcka, in Artvin province",3,TR
+v0,TR,8,8943,Black Sea district of Borçka,2,TR
+v0,TR,9,3350,Erzurum,2,TR
+v0,TR,10,1321,Black Sea port city of Trabzon A Northern province,2,TR
+v0,TT,1,390,Grand Riviere,3,TT
+v0,TT,2,891,"Le Platte Village, Maraval",1,TT
+v0,TT,3,4085,San souci,1,TT
+v0,TT,4,2204,"La Canoa Road, Santa Cruz",1,TT
+v0,TT,5,9539,"#1 Boissiere Village, Saddle Road, Maraval (Opposite M&M Insurance Ltd.)",0,TT
+v0,TT,6,7604,San Fernando Hill,0,TT
+v0,TT,7,6301,Guerra Trace,0,TT
+v0,TT,8,5690,"Matelot, Sangre Grande, Trinidad And Tobago",0,TT
+v0,TT,9,5641,Plymouth Road,0,TT
+v0,TT,10,5640,"“Gru Gru Patch” At Providence, Near Les Coteaux",0,TT
+v0,TW,1,1078,"Shiaolin village, Kaohsiung county ",491,TW
+v0,TW,2,2646,"Bai Yun temple(?), Suao(Su-ao) township, Ilan(Yilan) county",9,TW
+v0,TW,3,791,Near Fongciou Tunnel Sinyi township of Nantou County,7,TW
+v0,TW,4,652, Kaohsiung,7,TW
+v0,TW,5,4390,Nantou County,4,TW
+v0,TW,6,1782,No. 3 National Freeway 3 km from north end of Keelung-Pingtung freeway near Keelung,4,TW
+v0,TW,7,9536,southern Kaohsiung county,3,TW
+v0,TW,8,8442,Wulai,3,TW
+v0,TW,9,819,Yilan?; northeastern Taiwan,2,TW
+v0,TW,10,789,"Wujung village in Tahu township, Miaoli county",2,TW
+v0,TZ,1,1293,"Goha village, Same district Kilimanjaro region (",20,TZ
+v0,TZ,2,4070,"Mto Wa Mbu, Lake Manyara National Park",5,TZ
+v0,TZ,3,4056,"Kifurokweni hamlet, Mamba village, Msangeni ward in Ugweno division, Mwanga district in Kilimanjaro region",2,TZ
+v0,TZ,4,8958,"Kahama, Tanzania",1,TZ
+v0,UA,1,2347,"beach in Nikolaevka, Simferopol, Crimea",2,UA
+v0,UA,2,9228,"Khust-Dolyna-Lviv, near the village of Nyzhniy Bystryi, Khust District, Ukraine",0,UA
+v0,UA,3,7893,"highlands of Rakhiv district, between the villages of Bogdan and Luhy, near the Goverla.",0,UA
+v0,UG,1,1538,"Kubehwo, Namakansa and Nametsi villages, Bukalasi Sub-County, Mount Elgon,  Bududa district",388,UG
+v0,UG,2,3952,"Kimuli village at Bumwidisi hills, Sisiyi sub-county",40,UG
+v0,UG,3,4437,Bududa,32,UG
+v0,UG,4,9370,"Bundibugyo District, Uganda",15,UG
+v0,UG,5,3906,"North-eastern Kaabong District in Karamoja region, bordering South Sudan, Uganda",7,UG
+v0,UG,6,1217,"Kyokyezo village, Rubanda county, Kabale district",6,UG
+v0,UG,7,2244,"Bugambi village, Bukibokolo sub-county, Bududa district",5,UG
+v0,UG,8,1120,"Buhozi Parish, Busanza Sub-county, Kabale District ",5,UG
+v0,UG,9,8994,Nyeibingo village Ruhuumuro Sub-county in Bushenyi District,4,UG
+v0,UG,10,8923,"Rwenzori Mountains, Kasanzi II village, Kasanzi,  Ndugutu Sub-county, Bundibugyo District, Uganda",4,UG
+v0,US,1,5971,Oso Mudslide/ Hazel Landslide,43,US
+v0,US,2,5564,"Mt Princeton, Colorado",5,US
+v0,US,3,9277,"Logan, Utah, USA",3,US
+v0,US,4,7904,"Easton, Interstate 90 west of the Snoqualmie Pass summit",3,US
+v0,US,5,7337,Sitka,3,US
+v0,US,6,6303,Utah State University,3,US
+v0,US,7,6038,"Colbran, Colorado",3,US
+v0,US,8,5501,"Jamestown, Colorado",3,US
+v0,US,9,396,"Trafford, on Rt. 130",3,US
+v0,US,10,9183,"Harmony Mine and Mill, Crystal Springs, Mississippi, USA",2,US
+v0,UZ,1,9392,"Qamchiq pass, Uzbekistan",5,UZ
+v0,VC,1,5719,North Leeward,5,VC
+v0,VC,2,9504,Layou,0,VC
+v0,VC,3,3357,"Windward Highway(?), between Biabou and Sandy Bay(New Sany Bay Village)",0,VC
+v0,VC,4,2657,St. Vincent island,0,VC
+v0,VC,5,2543,entire island,0,VC
+v0,VE,1,896,Caracas,8,VE
+v0,VE,2,2473,"Blandin shantytown, Caracas",7,VE
+v0,VE,3,2753,"San Agustin del Sur(San Augustine) slum, Caracas",3,VE
+v0,VE,4,4087,Caracas,2,VE
+v0,VE,5,2770,"Guarataro, Caracas",2,VE
+v0,VE,6,2763,"La Vega, Caracas",2,VE
+v0,VE,7,8970,El Vigía,1,VE
+v0,VE,8,2774,"Tamanaquito(Catia)(near Miguel Antonio Caro School), Caracas",1,VE
+v0,VE,9,2769,"Sarría slum, north Caracas",1,VE
+v0,VE,10,2761,northwest side of Caracas,1,VE
+v0,VI,1,2551,"La Vallee, North Shour, St. Croix Island",0,VI
+v0,VN,1,878,"Hanoi, northern areas",92,VN
+v0,VN,2,816,"Quang Ninh, Lang Son, Bac Giang, Vinh Phuc, Lao Cai provinces",41,VN
+v0,VN,3,696,Lao Cai,37,VN
+v0,VN,4,3331,"Len Co quarry in Nghe An province, north central Vietnam",18,VN
+v0,VN,5,4545,Yen Bai,16,VN
+v0,VN,6,815,Son La,13,VN
+v0,VN,7,1280,"Bac Tra My District, Quang Nam Province",13,VN
+v0,VN,8,1200,"Kon Tum province, Central Highlands and on provincial roads 672 and 678",13,VN
+v0,VN,9,7894,Funing County,12,VN
+v0,VN,10,352,"Nam Tra My District, Quang Nam Province",12,VN
+v0,VU,1,5952,Big Bay Hwy Vanuatu,3,VU
+v0,VU,2,5616,"Paama, Vanuatu",0,VU
+v0,XX,1,10790,Deadly Mocoa Landslide,329,XX
+v0,XX,2,10029,Rapid mudslide buries homes,312,XX
+v0,XX,3,9717,Ethiopian Rubbish Dump Landslide,113,XX
+v0,XX,4,9942,20 landslides hit Rangamati Hill District,105,XX
+v0,XX,5,10026,Landslide buries village of Xinmo,103,XX
+v0,XX,6,9703,"Landslides in Bangladesh, Chittagong",50,XX
+v0,XX,7,10921,Barg-e-Matal (Bargi Matal) District Deadly Avalanches,50,XX
+v0,XX,8,9930,Landslides in Ratnapura,46,XX
+v0,XX,9,9929,Landslide buries village of Bellana,38,XX
+v0,XX,10,11191,Rigopiano Hotel Deadly Avalanche in Abruzzo Region,35,XX
+v0,YE,1,9310,"Al Lassbah, Taez Province, Yemen",20,YE
+v0,YE,2,7714,Lasbah area in al-Shamayaten district of Taiz province,20,YE
+v0,YE,3,1128,"Village of Modawar, in the province of Mahwit",11,YE
+v0,YE,4,4582,Ta'izz,8,YE
+v0,YE,5,4469,"Kahlan, Sa'dah,  Hajja",6,YE
+v0,ZA,1,977,"Umlazi, Durban",3,ZA
+v0,ZA,2,596,"Crayfish Lane, Ifafa Beach south of Durban",2,ZA
+v0,ZA,3,9389,"Ward 88, Umlazi, KwaZulu-Natal, South Africa",1,ZA
+v0,ZA,4,9188,"Cato Manor, Durban, South Africa",1,ZA
+v0,ZA,5,593,Umzinto,1,ZA
+v0,ZA,6,7945,"Centurion, South Africa",0,ZA
+v0,ZA,7,7020,"Chapman's Peak, Noordhoek end",0,ZA
+v0,ZA,8,6065,Cape Town,0,ZA
+v0,ZA,9,5649,"131 Victoria Rd, Cape Town ",0,ZA
+v0,ZA,10,5648,"R44, Capetown",0,ZA
+v0,ZM,1,1518,"Mpulungu, along Lake Tanganyika coast",9,ZM
+v0,global,1,4924,"Kedarnath (Hindu Shrine), Near Kedarnath Dome (Mountain), Uttarakhand",5000,IN
+v0,global,2,6009,"Abi Barik Village, Badakhshan",2100,AF
+v0,global,3,2218,"Zhugqu urban center and Beijie village, Bailong River, Zhouqu(Zhugqu)(Drugchu) County, Gannan Tibetan Autonomous Prefecture in northwest China's Gansu",1765,CN
+v0,global,4,1078,"Shiaolin village, Kaohsiung county ",491,TW
+v0,global,5,4652,"Barangay Andap, New Bataan, Compostela Valley",430,PH
+v0,global,6,2989,Teresópolis,424,BR
+v0,global,7,1538,"Kubehwo, Namakansa and Nametsi villages, Bukalasi Sub-County, Mount Elgon,  Bududa district",388,UG
+v0,global,8,2990,Nova Friburgo,378,BR
+v0,global,9,10790,Deadly Mocoa Landslide,329,XX
+v0,global,10,10029,Rapid mudslide buries homes,312,XX
+v5,AF,1,6009,"Abi Barik Village, Badakhshan",2100,AF
+v5,AF,2,48,"Badakhshan, Bamyan province ",114,AF
+v5,AF,3,7109,"Juerm Bella, Khawahan District",52,AF
+v5,AF,4,7626,"Chawkay district, Kunar",7,AF
+v5,AF,5,525,Qalae Girdab village of Rustaq district in northern Takhar province,6,AF
+v5,AF,6,5991,"Rustaq, Takhar",5,AF
+v5,AF,7,1029,"Balkh, Badakshan and Takhar in Hindu Kush mountain range",5,AF
+v5,AF,8,7601,Chakandi area of Chapa Dara district,4,AF
+v5,AF,9,69,Northern Afghanistan,2,AF
+v5,AF,10,6431,Chahe Abb district of Takhar province,0,AF
+v5,AL,1,2780,"Shkoder region, but affected entire country",0,AL
+v5,AM,1,4000,"near Ayrum railroad station, Vanadzor-Bagratashen highway, Lchkadzor village, Tavush Region",3,AM
+v5,AM,2,7645,8th kilometer of M-6,0,AM
+v5,AM,3,1800,tracks between Vanzador and Alaverdi,0,AM
+v5,AM,4,1750,"road to Georgia, village hovk, Ijevan region, Tavush Province",0,AM
+v5,AO,1,3338,Luanda,0,AO
+v5,AO,2,1581,"Boavista Mountian, Ingombota District, Luanda",0,AO
+v5,AO,3,1418,"Kimakienda avenue, Luanda province",0,AO
+v5,AR,1,5822,"El Rodeo, Catamarca ",3,AR
+v5,AR,2,1510,Comodoro Rivadavia in Chubut province,3,AR
+v5,AR,3,1169,"Campo La Paz, Salta Province",2,AR
+v5,AR,4,1364,Mendoza,1,AR
+v5,AR,5,982,"Tartagal, Salta",0,AR
+v5,AR,6,9242,Aconcagua,0,AR
+v5,AS,1,1374,Amouli,0,AS
+v5,AS,2,1373,Afono ,0,AS
+v5,AS,3,1372,Fatumafuti,0,AS
+v5,AS,4,1371,Asili ,0,AS
+v5,AS,5,10716,Landslide blocks road in Malota,0,AS
+v5,AT,1,5597,Kitzbühel,1,AT
+v5,AT,2,4895,St. Johann Near Salzburg,1,AT
+v5,AT,3,1903,Stickelberg,1,AT
+v5,AT,4,9964,Landslide in Rural Austria,0,AT
+v5,AT,5,4963,"Mühlbach, Hallstatt",0,AT
+v5,AT,6,4896,Taxenbach Near Salzburg,0,AT
+v5,AT,7,2301,Karwendel nature reserve,0,AT
+v5,AU,1,9512,"Lower Darlington Road, Gnarpurt between Gnarpurt Road and Collins Lane",1,AU
+v5,AU,2,8752,"Norah Head Boating and Recovery Club, Norah Head, Cabbage Tree Bay,New South Wales, Australia",1,AU
+v5,AU,3,5094,Old Bass Highway Between Ulverstone And Penguin,1,AU
+v5,AU,4,3730,"Phu Kham mine, Laos",1,AU
+v5,AU,5,3315,"Hideaway Bay, QLD",1,AU
+v5,AU,6,3085,"Bruce highway to Cardwell, QLD",1,AU
+v5,AU,7,2969,"Great Ocean Road, between Lorne and Skenes Creek",1,AU
+v5,AU,8,2941,Beechmont Road at Lower Beechmont,1,AU
+v5,AU,9,2565,"Sunshine Coast area, near Noosa Heads, QLD",1,AU
+v5,AU,10,2075,"Great Alpine rd, between Porepunkah and Bright, traffic diverted to Porepunkah Back rd, northeast Victoria",1,AU
+v5,AZ,1,1787,"Garibli(?) village, Tovuz region",4,AZ
+v5,AZ,2,10764,Landslide near Zuvand Village,1,AZ
+v5,AZ,3,9181,"106 km on Baku-Shamakhy highway, Azerbaijan",0,AZ
+v5,AZ,4,8604,Baku International Bus Terminal,0,AZ
+v5,AZ,5,6411,Shivle village of Azerbaijan’s Lerik region,0,AZ
+v5,AZ,6,5886,Aliagha Vahid Baku,0,AZ
+v5,AZ,7,2655,"Byursyulyum(Bürsülüm) village, Lerik region",0,AZ
+v5,AZ,8,1999,"Shahdag(?), Gadabay region",0,AZ
+v5,AZ,9,1998,"Ayrivang, Gadabay region",0,AZ
+v5,AZ,10,1812,"house 245, Street A. Shaig, Baku",0,AZ
+v5,BA,1,2783,Tuzla canton,3,BA
+v5,BA,2,6630,a coal mine in Kakanj,2,BA
+v5,BA,3,6830,central Bosnia,1,BA
+v5,BA,4,6790,coal mine at Dubrave,0,BA
+v5,BA,5,6646,Željezno Polje,0,BA
+v5,BA,6,6032,Kalesija,0,BA
+v5,BA,7,6027,Tuzla,0,BA
+v5,BA,8,6025,Topcic Polje,0,BA
+v5,BA,9,1389,"R-467 Zavidovici-Olovo Road, Zenica-Doboj canton",0,BA
+v5,BA,10,1388,Banovici,0,BA
+v5,BB,1,857,"East Coast Road (below Cambridge, St Joseph)",0,BB
+v5,BD,1,84,Chittagong,128,BD
+v5,BD,2,9942,20 landslides hit Rangamati Hill District,105,BD
+v5,BD,3,9703,"Landslides in Bangladesh, Chittagong",50,BD
+v5,BD,4,4430,Cox's Bazar,41,BD
+v5,BD,5,4431,Bandarban ,36,BD
+v5,BD,6,9943,5 landslides hit port of Chittagong,33,BD
+v5,BD,7,4432,Chittagong,31,BD
+v5,BD,8,1974,Cox's Bazar,31,BD
+v5,BD,9,626,"Cox's Bazar, Moheshkhali,Teknaf",20,BD
+v5,BD,10,9698,"Massive Landslides in Bangladesh, Rangmati",18,BD
+v5,BF,1,699,Boussoukoula,34,BF
+v5,BG,1,5108,Oranovo Mine Near Simitli Town,4,BG
+v5,BG,2,8912,"Krushuna waterfalls, Bulgaria",2,BG
+v5,BG,3,5599,"Mezdra, Vraca",2,BG
+v5,BG,4,6777,E-79 after the small tunnel in the direction from Blagoevgrad to Kresna,1,BG
+v5,BG,5,8685,"rayon Lyulin, Bulgaria",0,BG
+v5,BG,6,7326,Sliven-Ichera road,0,BG
+v5,BG,7,7170,Sohindol (Sohodol?)-Sevlievo Rd,0,BG
+v5,BG,8,7086,"Rudnichar, Pernik",0,BG
+v5,BG,9,7059,"Coastal alley of the marine garden, Varna, Bulgaria",0,BG
+v5,BG,10,6944,"Ancient Roman Forum, Central Square, Plovdiv",0,BG
+v5,BI,1,6929,village near Lake Tanganyika in Rumonge,10,BI
+v5,BM,1,5871,Marsh Folly Rd Bermuda,0,BM
+v5,BM,2,3957,"Paget, (Harbour Road between Tribe Road and Valley Road)",0,BM
+v5,BN,1,974,Muara District,2,BN
+v5,BN,2,3575,"Bukit Kota, Limbang",0,BN
+v5,BN,3,3126,"Simpang 248, Mentiri, Bandar Seri Begawan",0,BN
+v5,BN,4,3056,"Simpang 1026, Kampung Sungai Gana(?) Sungai Liang, Belait",0,BN
+v5,BN,5,2404,"Kampung Panchor Dulit, Tutong",0,BN
+v5,BN,6,2288,"Spg 33 of Jln 64(?), Kg Perpindahan, Lambak Kanan, Bandar Seri Begawan",0,BN
+v5,BN,7,1415,"Spg 582-30, Kg Masin, Mukim Pengkalan Batu in the Brunei-Muara District",0,BN
+v5,BN,8,1405,"Kampong Rataie, Kg Sumbiling and Kg Lepong Baru,  Jalan Belaban",0,BN
+v5,BO,1,5551,Caranavi,21,BO
+v5,BO,2,5845,"Morochata, Morochata",14,BO
+v5,BO,3,1457,"Huanu Huanuni, Bella Vista, south of La Paz",9,BO
+v5,BO,4,1553,"Road from Chulumani to La Paz, Santa Rosa, Yungas region in central Bolivia",7,BO
+v5,BO,5,5850,"Guindal, Chullpa Kasa",4,BO
+v5,BO,6,5824,El Cerrito,2,BO
+v5,BO,7,1420,Mizque : Landslides in El Sillar cut off Cochabamba from Santa Cruz almost every year. Local travel in Cochabamba was also suspended for eight hours *,1,BO
+v5,BO,8,987,La paz city,0,BO
+v5,BO,9,9201,Cochabama,0,BO
+v5,BO,10,6346,Luribay region,0,BO
+v5,BR,1,2989,Teresópolis,424,BR
+v5,BR,2,2990,Nova Friburgo,378,BR
+v5,BR,3,1740,"near Viação Santo Antônio garage, Morro do Bumba(Morro Bumba), Niteroi, Rio de Janeiro",196,BR
+v5,BR,4,903,"Itajai, Santa Catarina state",109,BR
+v5,BR,5,1621,other slides in Rio de Janeiro,63,BR
+v5,BR,6,2986,Petrópolis,56,BR
+v5,BR,7,2985,"Vale de Cuiaba, near Itaipava town",50,BR
+v5,BR,8,1381,"Ilha Grande, Angra dos Reis and Sankay Lodge",35,BR
+v5,BR,9,4775,"Quitandinha, Petropolis",31,BR
+v5,BR,10,1622,Morro dos Prazeres,25,BR
+v5,BT,1,574,"Wangkha, about 90 km south of the capital, Thimphu",12,BT
+v5,BT,2,7696,Mangdechu hydropower project,5,BT
+v5,BT,3,2110,"Phuntsholing : 22 July, 2010 - Three people have been killed and five others injured in Pasakha and Phuentsholing by landslides and heavy rains, whic*",3,BT
+v5,BT,4,239,eight kilometres from Chukha dzong,2,BT
+v5,BT,5,3816,"Bagochen near, Trongsa near, Bumthang, Bhutan",1,BT
+v5,BT,6,2117,Punakha-Gasa rd,1,BT
+v5,BT,7,1099,"Takti,(near Chukha) along Phuentsholing-Thimphu highway ",1,BT
+v5,BT,8,9681,"Thimphu-Phuentsholing highway, at Takti, between Samtse and Punakha ",0,BT
+v5,BT,9,4309,"Thumangdrak, 18 km from Trongsa",0,BT
+v5,BT,10,2312,"the lateral highway, Dzong viewpoint, Trongsa",0,BT
+v5,BZ,1,7437,road between Teakettle and Arizona,0,BZ
+v5,CA,1,1854,"near tributary of Yamaska River, Saint-Jude, Quebec",4,CA
+v5,CA,2,6241,Wreck Beach,2,CA
+v5,CA,3,9583,Benoit's Cove,1,CA
+v5,CA,4,9194,Highway 99 near Horseshoe Bay,1,CA
+v5,CA,5,7767,Three Sisters,1,CA
+v5,CA,6,7244,"Likely, BC",1,CA
+v5,CA,7,6887,Schindler Road,1,CA
+v5,CA,8,6795,holes 3 and 4 of Fauquier golf course,1,CA
+v5,CA,9,6762,Highway 31 north of Coffee Creek,1,CA
+v5,CA,10,6373,Moisie River,1,CA
+v5,CD,1,1866,"Kibumba(Kirumba)(?), 37km north of Goma, East slope of Nyiragongo(Nyrangongo) Volcano, Virunga Natl Park, Nord(North) Kivu Region",54,CD
+v5,CD,2,9357,Katanga Mining operation in the Democratic Republic of Congo,2,CD
+v5,CH,1,6385,three-story apartment building in Davesco-Soragno,2,CH
+v5,CH,2,6365,Bombinasco,2,CH
+v5,CH,3,9737,Illgrabenbach debris flow,1,CH
+v5,CH,4,9348,"Linthal, Glarus, Switzerland",1,CH
+v5,CH,5,9347,"Bern, Switzerland",0,CH
+v5,CH,6,9346,"Bern, Switzerland",0,CH
+v5,CH,7,9244,"Illhorn Mountain, Illgraben, Switzerland",0,CH
+v5,CH,8,7670,"Mel de la Niva, Evolène, Switzerland",0,CH
+v5,CH,9,7577,Disentis : turned 90 degrees and then travelled down the main valley.  Note the dust mantling the opposite valley wall.  The landslide appears to hav*,0,CH
+v5,CH,10,7408,Caux : 50 000 m3 of debris flows,0,CH
+v5,CI,1,1035,Abidjan,16,CI
+v5,CI,2,6054,Abidjan,12,CI
+v5,CI,3,2012,"Deux Plateaux, Abidjan",9,CI
+v5,CI,4,615,Abidjan,7,CI
+v5,CI,5,6050,Abidjan,6,CI
+v5,CI,6,9099,Mine in Tienko,3,CI
+v5,CI,7,9101,"southern region of Diabykro, Ivory Coast",2,CI
+v5,CL,1,7625,Tocopilla,3,CL
+v5,CL,2,548,"El Teniente copper mine, 50 miles (80 km) south of Santiago",3,CL
+v5,CL,3,10770,Multiple Landslides Close to Santiago Kill 3,3,CL
+v5,CL,4,1138,"Mapocho River in the Lo Curro district, eastern section of Santiago",2,CL
+v5,CL,5,8226,"Coquimbo Region, Chile",1,CL
+v5,CL,6,4145,Villa Santa Paulina road near Farellones,1,CL
+v5,CL,7,1145,"Marchant municipality, located 30 kilometers north of several ski centers at the Anglo Minerals plant",1,CL
+v5,CL,8,1139,"Los Bronces, Anglo Mine, Codelco, Sur division",1,CL
+v5,CL,9,10771,O'Higgins Region Landslide Swept Away Car,1,CL
+v5,CL,10,9213,"El Salvador, Chile near Atacama Desert",0,CL
+v5,CM,1,3858,"Bonanjo, Cameroon",0,CM
+v5,CM,2,1070,"The Bamenda station hill on road, crossed at C-bend area. ",0,CM
+v5,CN,1,2218,"Zhugqu urban center and Beijie village, Bailong River, Zhouqu(Zhugqu)(Drugchu) County, Gannan Tibetan Autonomous Prefecture in northwest China's Gansu",1765,CN
+v5,CN,2,781,"Taoshi, Shanxi",277,CN
+v5,CN,3,536,"Sichuan Province, Yingxiu",200,CN
+v5,CN,4,10026,Landslide buries village of Xinmo,103,CN
+v5,CN,5,4791,"Haxigang, Lhasa, Xizang (Tibet)",83,CN
+v5,CN,6,7931,"Liuxi Industrial Park, Shenzhen",69,CN
+v5,CN,7,86,Hunan Province,66,CN
+v5,CN,8,2485,"Magui(Maguizhen) township, Gaochuan city(?), Guangdong",66,CN
+v5,CN,9,7321,"a vanadium mine near the city of Shanglou, in Shanyang County",64,CN
+v5,CN,10,6450,Longtoushan,55,CN
+v5,CO,1,10790,Deadly Mocoa Landslide,330,CO
+v5,CO,2,6916,"the La Liboriana ravine, Salgar",92,CO
+v5,CO,3,2784,"below Bogota-Medellin highway, Calle Viejo(Old Street)(?), La Gabriela(?), Bello, Medellin, Antioquia state",91,CO
+v5,CO,4,4037,"Cervantes, Manizales, Caldas",48,CO
+v5,CO,5,562,Medellin,27,CO
+v5,CO,6,307,near the town of Suarez in Cauca province,24,CO
+v5,CO,7,3360,"Road between Manizales and Bogota, near El Diamante(Diamente)(?), cliff above Chinchina river, outside Manizales, Caldas department",20,CO
+v5,CO,8,10795,Mudslide kills at least 7 on Colombian highway,17,CO
+v5,CO,9,10793,"Fatal landslide in Manizales, various other slides throughout city",17,CO
+v5,CO,10,77,"NW Colombia, Pereira",13,CO
+v5,CR,1,2680,"Cerro Pico Blanco mountain, Las Lajas(?), San Antonio de Escazu, San Jose",23,CR
+v5,CR,2,301,Atenas,14,CR
+v5,CR,3,302,La Fatima de Atenas,10,CR
+v5,CR,4,299,"La Mandarina de Atenas, or road between San José and Pérez Zeledón",4,CR
+v5,CR,5,2681,San Marcos de Tarrazu,3,CR
+v5,CR,6,5591,"Nuevo Arenal De Tilaran, Guanacaste",2,CR
+v5,CR,7,2598,"Route 32, Kilometer 26, between San Jose and Limon",2,CR
+v5,CR,8,7495,Mercedes : A landslide of approximate 120 meters long fell yesterday on the street that connects Santa Teresa with Drawer Cedral.,1,CR
+v5,CR,9,7488,San Rafael de Naranjo,1,CR
+v5,CR,10,7487,"IMAS 2, Itiquís, Alajuela",1,CR
+v5,CU,1,5067,"Ojo De Agua (Road), Connecting San Cristobal And Bahia Honda, Artemisa Province",0,CU
+v5,CU,2,2706,"viaduct La Farola, Baracoa municipality, Guantanamo",0,CU
+v5,CU,3,2611,Havana,0,CU
+v5,CZ,1,1873,Becva valley,1,CZ
+v5,CZ,2,5742,"Litochovice below quarry, above highway",0,CZ
+v5,CZ,3,3561,"Stromvka Park, Prague",0,CZ
+v5,DE,1,4110,Cape Arkona on the island of Rügen in the Baltic Sea,1,DE
+v5,DE,2,8058,"Koblenz, Rhine River, Frankfurt, Germany",0,DE
+v5,DE,3,503,Rugen,0,DE
+v5,DM,1,7891,Petite Savanne,20,DM
+v5,DM,2,186,somewhere on the island,2,DM
+v5,DM,3,9644,Fond Morgan area in Riviere Cyrique,0,DM
+v5,DM,4,5754,Edward Oliver Leblanc Hwy Mero,0,DM
+v5,DM,5,5721,Segment One Of The Waitukubuli National Trail At The Summit Of Morne Crabier,0,DM
+v5,DM,6,5720,Section 13 Of The Waitukubuli National Trail From Penville To Capuchin,0,DM
+v5,DM,7,5715,Fond Cani,0,DM
+v5,DM,8,2547,"Blenhim, near village of Anse De Mai",0,DM
+v5,DM,9,1754,Boiling Lake Trail (from Laudat?),0,DM
+v5,DM,10,1747,Delices,0,DM
+v5,DO,1,343,"Entire island, Las Vega, Santiago",68,DO
+v5,DO,2,388,Santiago,17,DO
+v5,DO,3,746,north of Santo Domingo,8,DO
+v5,DO,4,333,Haina,3,DO
+v5,DO,5,9514,"Capotillo, in Santo Domingo",2,DO
+v5,DO,6,1177,La Piedra village,2,DO
+v5,DO,7,9516,La Puya,1,DO
+v5,DO,8,3736,"Outside of the capital of Santo Domingo, Dominican Republic",1,DO
+v5,DO,9,3569,"Santiago, north of Santo Domingo",1,DO
+v5,DO,10,984,"Gurabo, near Puerto Plata Palo Quemado, Yásica ",0,DO
+v5,DZ,1,968,"Chehna in Jijel province, some 360 km (225 miles) from the capital Algiers",6,DZ
+v5,DZ,2,10753,Fatal landslide at Djermouna,1,DZ
+v5,EC,1,4256,Manabi Province,20,EC
+v5,EC,2,4821,"Tabete, Chinca , Esmeraldas",14,EC
+v5,EC,3,6505,Coca Codo Sinclair hydroelectric power plant,13,EC
+v5,EC,4,4730,"Pueblo Nuevo, Azuay",10,EC
+v5,EC,5,468,Baeza,7,EC
+v5,EC,6,3403,Mountain Regions ,7,EC
+v5,EC,7,3460,"Simon Bolivar Avenue, southern Quito",5,EC
+v5,EC,8,1465,Chinchin,4,EC
+v5,EC,9,6680,"El Remolino, Zamora",3,EC
+v5,EC,10,6485,Catequilla quarry,3,EC
+v5,EG,1,9491,Muqattam cliffs,31,EG
+v5,EG,2,9767,"Landslide in Fifth Settlement, near Nasr City",0,EG
+v5,ES,1,367,Gran Canaria capital Las Palmas,16,ES
+v5,ES,2,1519,"naer Rubite, Granada",2,ES
+v5,ES,3,5786,"Calle Nuestra Señora de las Nieves, 2 29793 Torrox, Málaga",1,ES
+v5,ES,4,8336,AG-53 between Santiago and Brión,0,ES
+v5,ES,5,7558,Ondarroa,0,ES
+v5,ES,6,7256,Jou de Los Boches area of Cabrales in the Cantabrian mountains,0,ES
+v5,ES,7,3079,"Miller Bajo area, Las Palmas, Gran Canaria",0,ES
+v5,ES,8,1509,"Manilva area, Costa del Sol",0,ES
+v5,ES,9,1464,"Gran Canaria, Tenerife Island",0,ES
+v5,ES,10,1461,"26 Calle Aranburu Zabala, Eskoriatza, Basque country",0,ES
+v5,ET,1,9372,"Wolaita, Ethiopia",42,ET
+v5,ET,2,2317,"Mersa, Amhara regional state",19,ET
+v5,FJ,1,4171,"Tukaraki, near Ba ",4,FJ
+v5,FJ,2,2556,"Namosi, Central division",1,FJ
+v5,FJ,3,10711,Mudslide in Yadua Village School,1,FJ
+v5,FJ,4,10708,Valelevu Home Swept into Creek by Landslide in Nasinu,1,FJ
+v5,FJ,5,10706,Landslip Causes Schism On Road,1,FJ
+v5,FJ,6,9581,Flea Market Centre in Suva,0,FJ
+v5,FJ,7,9383,Outside Nausori toward Korovou,0,FJ
+v5,FJ,8,6624,Namuamua Rd  in Namosi,0,FJ
+v5,FJ,9,6604,"Buiduna Settlement in Lakena, Nausori",0,FJ
+v5,FJ,10,6583,Sasawira in Nakasi,0,FJ
+v5,FR,1,6985,"GR 20 trail, Cirque de la Solitude",4,FR
+v5,FR,2,6355,Saint-Blaise,2,FR
+v5,FR,3,5894,"De Colombe Immobilier (locations Isola 2000) Mercantour National Park, 06420 Isola",2,FR
+v5,FR,4,5844,"between Annot and Saint-Benoît, Alpes-de-Haute-Provence",2,FR
+v5,FR,5,9903,Landslide on Alabaster Coast,1,FR
+v5,FR,6,9888,Rockfall kills motorcyclist,1,FR
+v5,FR,7,9250,Bure,1,FR
+v5,FR,8,7915,La Tour Ronde,0,FR
+v5,FR,9,7332,Varengeville-sur-Mer,0,FR
+v5,FR,10,7259,"D76, Oô",0,FR
+v5,GA,1,5589,Libreville,3,GA
+v5,GB,1,4460,"Charmouth, Dorset",2,GB
+v5,GB,2,9608,Gardenstown,1,GB
+v5,GB,3,9395,"Railroad between Farnham and Hampshire in Wrecclesham, Surrey, England",1,GB
+v5,GB,4,9279,"Cuxton rail road station between Tonbridge and Strood, Rochester, United Kingdom",1,GB
+v5,GB,5,9128,"near Corby, Northamptonshire, England",1,GB
+v5,GB,6,6298,A82 between Fort William and Ballachulish,1,GB
+v5,GB,7,6224,"Whitby : A second, much smaller landslide has also taken place further up the coast.  It is believed after it was reported to the council, investigat*",1,GB
+v5,GB,8,5929,A83 Argyll and Bute,1,GB
+v5,GB,9,4780,"Looe, Cornwall",1,GB
+v5,GB,10,1607,"Rails between Berwick upon Tweed and Dunbar, England",1,GB
+v5,GD,1,3356,"road to Gouyave, in Clozier(?), St. John",0,GD
+v5,GD,2,3355,"road between Waltham and Victoria, St. Mark",0,GD
+v5,GE,1,6055,Mljet in the Dushetsky District,10,GE
+v5,GE,2,6030,Dariali Gorge,8,GE
+v5,GE,3,4001,Vanadzor-Bagratashen highway connecting Armenia and Georgia,7,GE
+v5,GE,4,822,Adzharia region,6,GE
+v5,GE,5,793,"Ajaria, Georgia",4,GE
+v5,GE,6,3615,Surami : Damage caused by the largest mudslide in at least fifty years at the Rikoti pass in central Georgiawill probably be more than GEL 10 million*,4,GE
+v5,GE,7,6537,Daryal Gorge,2,GE
+v5,GE,8,8687,"Akhasheni, Georgia",1,GE
+v5,GE,9,7016,"Khone, in Khevsureti",1,GE
+v5,GE,10,1781,"Tskhvarichamia village, Mtskheta-Mtianeti district, 20km from Tbilisi",1,GE
+v5,GH,1,828,"Asinema and Yensi-Akukrom in Akuapim North District of the Eastern Region (Nyensi, near Adukrom)",3,GH
+v5,GH,2,9579,"Aboabo, Koforidua",0,GH
+v5,GH,3,9554,"Danyame, New Juaben municipality",0,GH
+v5,GH,4,2013,"Takoradi to Sekondi main road, Monkey Hill area, near Vodafone office, Takoradi",0,GH
+v5,GH,5,2004,Aburi,0,GH
+v5,GN,1,5655,Siguiri,20,GN
+v5,GN,2,5972,N.17 Mandiana,8,GN
+v5,GN,3,8063,Guinea's west coast,7,GN
+v5,GN,4,7342,village of Kolonkola,7,GN
+v5,GR,1,1365,Tempi Valley,1,GR
+v5,GR,2,8969,Egremni Beach,0,GR
+v5,GR,3,7401,Tempi Valley,0,GR
+v5,GR,4,2767,"Mouzakaioi village(?), Ioannina(Janina) prefecture, Periphery of Ipiros(Epirus)",0,GR
+v5,GR,5,11195,National Road Rockfall at Kalami,0,GR
+v5,GT,1,7343,El Cambray,280,GT
+v5,GT,2,8473,Guatamala,253,GT
+v5,GT,3,2384,"(Cumbre de) Alaska(?) town, Pan-American hwy, (Santa Catarina) Nahuala, 80 km west of Guatemala City",25,GT
+v5,GT,4,656,"near LaUnion city in Zacapa province, also reported as occuring in (a tiny hamlet of El Campanario)",21,GT
+v5,GT,5,1919,Guatemala City and surroundings,17,GT
+v5,GT,6,3981,"Santa Cruz Barillas, Huehuetenango",15,GT
+v5,GT,7,1920,"San Antonio Palopo, on Lake Atitlan",14,GT
+v5,GT,8,9833,Guatemala landslide,12,GT
+v5,GT,9,1921,"Santa Apolonia or Parajbei(?), 110 km west of Guatemala City",12,GT
+v5,GT,10,9975,Landslide in Santa Isabel II,11,GT
+v5,GU,1,6315,Turner Road,0,GU
+v5,HK,1,575,"Castle Peak Road area, Hong Kong",2,HK
+v5,HK,2,9970,Landslide disrupts South Lantau Road,0,HK
+v5,HK,3,9708,"Landslide on Tai Tam road, Hong Kong",0,HK
+v5,HK,4,4870,"Sau Mau Ping, Hong Kong",0,HK
+v5,HK,5,10015,Landslide on Tai Po Road,0,HK
+v5,HN,1,855,Tegucigalpa,29,HN
+v5,HN,2,854,"Corquin in Copan, La Prensa and La Tribuna",23,HN
+v5,HN,3,6123,"San Juan de Arriba,  El Corpus, Choluteca",8,HN
+v5,HN,4,5415,El Balin In Santa Cruz De Yojoa,6,HN
+v5,HN,5,9028,"Los Alpes Victoreano, near Soledad",5,HN
+v5,HN,6,7456,"El Junco La Palma, El Rosario, Comayagua",5,HN
+v5,HN,7,2358,"14 de Marzo district(?), northeast Tegucigalpa city",5,HN
+v5,HN,8,2217,El Retiro suburb in the extreme northwest of Tegucigalpa,3,HN
+v5,HN,9,3988,Tegucigalpa,2,HN
+v5,HN,10,2062,suburb of Tegucigalpa,2,HN
+v5,HR,1,9732,Landslide on road to Dubrovnik Airport,0,HR
+v5,HR,2,9731,Landslide on road to Dubrovnik Airport,0,HR
+v5,HR,3,9140,"Dubrovnik near route 8, Croatia",0,HR
+v5,HR,4,1554,Krilo Jesenice between Split amd Omis,0,HR
+v5,HT,1,771,"Gonaives, Artibonite province",26,HT
+v5,HT,2,747,Jacmel,25,HT
+v5,HT,3,9819,Landslides in Haiti,23,HT
+v5,HT,4,303,"Cabaret, 19 km North of Port-au-Prince",23,HT
+v5,HT,5,3576,"Petionville neighborhood, Port-au-Prince",13,HT
+v5,HT,6,2604,"Leogane, sand quarry, western edge of Port-au-Prince",8,HT
+v5,HT,7,4289,"Morne Calvaire, Petionville suburb, Port-au-Prince",6,HT
+v5,HT,8,1506,Cap-Haitien,4,HT
+v5,HT,9,1266,Port-au-Prince's Carrefour slum,4,HT
+v5,HT,10,748,Port-au-Prince,3,HT
+v5,ID,1,6437,SIJERUK,240,ID
+v5,ID,2,2542,"Wasior, Teluk Wondama district, West Papua",145,ID
+v5,ID,3,6503,Jemblung village or Sampang in Banjarnegara,108,ID
+v5,ID,4,383,Bandung to Jakarta Road at Baros,78,ID
+v5,ID,5,511,"Tawangmangu, Central Java",60,ID
+v5,ID,6,8939,"Jelok Village, Kaligesing District, Purworejo Regency",47,ID
+v5,ID,7,1520,"Ciwidey area, Tenjoljaya , Pasirjambu, Bandung,  West Java province",44,ID
+v5,ID,8,399,"Karanganyar, village of Ledoksari",37,ID
+v5,ID,9,68,Mamuju regency of West Sulawesi Province,30,ID
+v5,ID,10,8,"Sungai Sariak, Sumatra",28,ID
+v5,IE,1,4026,"road between Ballyferriter and Dun Chaoin, Kerry County",2,IE
+v5,IE,2,5873,Sandhill Rd Co. Kerry,1,IE
+v5,IE,3,1301,bewteen Wicklow town and Gorey ,1,IE
+v5,IE,4,11203,Landslide on WindFarm,1,IE
+v5,IE,5,8890,"Kenmare, Kerry County, Ireland",0,IE
+v5,IE,6,8230,Rossbeigh Strand in Kerry,0,IE
+v5,IE,7,7876,N59 at Lettershea,0,IE
+v5,IE,8,6248,Derrybrien,0,IE
+v5,IE,9,6179,Doon,0,IE
+v5,IE,10,5740,Waterford,0,IE
+v5,IL,1,1270,"Kibbutz Einat, near Petah Tikva",2,IL
+v5,IL,2,1368,Highway 40 between Mitzpeh Rimon and Machtesh,1,IL
+v5,IM,1,8985,"Mountain Road, Isle of Man",0,IM
+v5,IM,2,6271,Perwick Bay,0,IM
+v5,IN,1,4924,"Kedarnath (Hindu Shrine), Near Kedarnath Dome (Mountain), Uttarakhand",5001,IN
+v5,IN,2,2206,"villages Shapoo(?), Bazgo(?) and wide area around Leh, Ladakh, Jammu and Kashmir",234,IN
+v5,IN,3,2208,"Nimoo(Nimu)(Nimmoo) village, Leh, Ladakh, Jammu and Kashmir",182,IN
+v5,IN,4,6186,"Malin, Pune, Maharashtra",151,IN
+v5,IN,5,183,"Himachal Pradesh, Shimla district, Ghanvi village",52,IN
+v5,IN,6,7036,"Mahendra village, Thana Line, Tingling Garden village in Mirik",42,IN
+v5,IN,7,1291,"Ooty and Coonoor, Tamil Nadu",42,IN
+v5,IN,8,6225,Saddal village in Pancheri block,41,IN
+v5,IN,9,797,"Rohru,Theog and Chopal sub-divisions, Shimla, Himachal Pradesh",38,IN
+v5,IN,10,481,"Nehrukund in Manali, Himachal Pradesh",25,IN
+v5,IR,1,10766,Fatal landslide on Chalus Road,4,IR
+v5,IR,2,9916,Landslide on Chalus-Karaj,1,IR
+v5,IR,3,6041,Golestan Province,0,IR
+v5,IR,4,5570,"Gulustan Avenue, Tehran",0,IR
+v5,IR,5,1468,"Torbat Heydarieh, outskirts of Sarisha village of Torbat Heydarieh(Heydariyeh)  city",0,IR
+v5,IS,1,8365,"Lake Askja, Iceland",0,IS
+v5,IS,2,6651,Askja stratovolcano,0,IS
+v5,IS,3,6134,Árneshreppur,0,IS
+v5,IS,4,4178,Ring Road at  Þvottárskriður between Höfn and Djúpivogur,0,IS
+v5,IT,1,1205,"Messina, southern Sicily",28,IT
+v5,IT,2,10045,8 climbers missing,8,IT
+v5,IT,3,560,Valle d'Agosta province and Piedmont province,4,IT
+v5,IT,4,7586,near a mountain lodge above Cortina d'Ampezzo,3,IT
+v5,IT,5,4060,"Saponara,Messina,",3,IT
+v5,IT,6,4054,"Scarcelli ,Messina, Sicily",3,IT
+v5,IT,7,2671,"Above Lavaccio, Massa(Massa-Carrara), Tuscany",3,IT
+v5,IT,8,976,South of Naples,2,IT
+v5,IT,9,8973,Molise,2,IT
+v5,IT,10,6383,Cerro di Laveno,2,IT
+v5,JE,1,9161,Grande Route de la Côte in St Martin,0,JE
+v5,JE,2,11197,Rue a l'Or Landslide in St. Saviour,0,JE
+v5,JM,1,756,"St. Andrew, St. Thomas, Portland (multiple places in each)",7,JM
+v5,JM,2,2523,"Norbrook, Constant Spring, Kingston",2,JM
+v5,JM,3,339,Bull Bay to Dallas Castle main road in St. Andrew.,1,JM
+v5,JM,4,10801,Landslide on North-South highway,1,JM
+v5,JM,5,9520,"Mount Industry district of Glengoffe, St Catherine",0,JM
+v5,JM,6,9423,"Milkbank, Portland, Jamaica",0,JM
+v5,JM,7,9280,"North South Hwy 2000 between Treadways and Unity Valley, St. Catherine, Jamaica",0,JM
+v5,JM,8,9022,North-South Link of Highway 2000,0,JM
+v5,JM,9,7474,road to Restoration Village Farm,0,JM
+v5,JM,10,7473,"Golden Grove Main Road, St. Ann's Bay",0,JM
+v5,JO,1,60,Maeen springs near the Dead Sea,13,JO
+v5,JO,2,10755,Zarqa River area Landslide Closes Road between Irbid and Amman,0,JO
+v5,JP,1,6232,Asaminami ward,72,JP
+v5,JP,2,5607,"Motomachi, Oshima, Tokyo",39,JP
+v5,JP,3,6273,Hiroshima,21,JP
+v5,JP,4,4458,"Aso, Kumamoto, Kyushu",19,JP
+v5,JP,5,586,"near Aratozawa Dam in Kurihara, Komanoyu Onsen Inn",7,JP
+v5,JP,6,6013,"Senboku, Akita Prefecture",6,JP
+v5,JP,7,1053,Hofu city in Yamaguchi prefecture,6,JP
+v5,JP,8,8294,Aso Ohashi Village,5,JP
+v5,JP,9,5656,"Yurihonjō-Shi, Akita-Ken",5,JP
+v5,JP,10,5298,Lake Tazawa In Senboku In Akita Prefecture,5,JP
+v5,KE,1,175,Malava,18,KE
+v5,KE,2,1799,"Cheptundu(?) and Kitony(?) villages, Smer river(?), Kaben location(?), Tot division, Marakwet East District.  Kakisoo(?) escarpment, Embobut Location",16,KE
+v5,KE,3,883,Cheptulel Hills in Chesegon division,14,KE
+v5,KE,4,882,"Pitrap, Pokot Central District",11,KE
+v5,KE,5,4826,"Magina, Limuru",6,KE
+v5,KE,6,4307,"Mathare, Nairobi",6,KE
+v5,KE,7,9320,"Mukhonje Village, on the Kakamega-Nandi border, Kenya",5,KE
+v5,KE,8,8951,"Narok, Kenya",5,KE
+v5,KE,9,8562,Meru,4,KE
+v5,KE,10,7101,Maganyakulo area of Matuga in Kwale County Read more at: http://www.standardmedia.co.ke/thecounties/article/2000160784/four-children-buried-alive-in-k,4,KE
+v5,KG,1,10901,Mayor landslide at Ayu village,24,KG
+v5,KG,2,7045,"Suzak : According to officials, the landslide, which was triggered by heavy rain, buried five houses in the village of Suzak, located close to the bo*",6,KG
+v5,KG,3,10906,Nichke-Sai Fatal Landslide,6,KG
+v5,KG,4,9301,"Batken region, Kyrgyzstan",5,KG
+v5,KG,5,4357,"Batken, Kyrgyzstan",2,KG
+v5,KG,6,3602,Suluktu and the Leilek district of Batken region,2,KG
+v5,KG,7,10905,Fatal landslide in Jany-Hayat village,2,KG
+v5,KG,8,9874,Mudslide in Isfara,1,KG
+v5,KG,9,7970,"At-Bashy district,  Naryn region, Kyrgyzstan",1,KG
+v5,KG,10,3483,"Bishkek-Osh road, Jalal-Abad region",1,KG
+v5,KH,1,9606,Banteay Meanchey,3,KH
+v5,KN,1,9445,"Old Road Bay, St. Kitts",0,KN
+v5,KN,2,9436,"road near Old Road Bay, Saint Kitts and Nevis,",0,KN
+v5,KP,1,9212,"North Phyongan Province, North Korea",4,KP
+v5,KP,2,9211,"North Phyongan Province, North Korea",3,KP
+v5,KP,3,9210,"North Phyongan Province, North Korea",3,KP
+v5,KP,4,3770,"South Pyongan, South and North Hwanghae, South Hamgyong and Kangwon provinces and some areas of North Pyongan and Ryanggang provinces , North Korea",0,KP
+v5,KP,5,2375,flooding and landslides across country,0,KP
+v5,KR,1,3851,"Seoul, South Korea",59,KR
+v5,KR,2,3850,"Bangbae-dong and Jeonwon village, South Korea",18,KR
+v5,KR,3,667,Yanggu county,3,KR
+v5,KR,4,3754,"Miryang, South Korea",3,KR
+v5,KR,5,670,"Chunyang village, Bongwha county",2,KR
+v5,KR,6,3753,"North/South Jeolla, South Korea",2,KR
+v5,KR,7,11007,Fatal landslide on Route 45,2,KR
+v5,KR,8,4564,"Seongju-gun, Gyeongsangbuk-do (Typhoon Sanba)",1,KR
+v5,KR,9,3677,"Seoul, South Korea",1,KR
+v5,KR,10,3676,"Gyeongii, South Korea",1,KR
+v5,KZ,1,9905,Mudslides in Almaty region,0,KZ
+v5,KZ,2,7260,"Kargaly River, Chapaevo Settlement in the Nauryzbai District, Auezov District, Almaty",0,KZ
+v5,KZ,3,10892,Landslide on slope in Talgar District,0,KZ
+v5,LA,1,5381,"Pakbeng, Oudomxay",16,LA
+v5,LA,2,718,in Vientiane and between Vientiane and Luang Prabang,4,LA
+v5,LB,1,5947,Qsaibe,1,LB
+v5,LB,2,7603,Kfarnabrakh,0,LB
+v5,LB,3,6865,"Hasroun, Bsharri",0,LB
+v5,LB,4,4199,Beit Younes area of Akkar,0,LB
+v5,LB,5,4179,Batroun’s coastal road of Al-Heri and elsewhere near Beruit,0,LB
+v5,LB,6,4173,Metn town of Beit Mery,0,LB
+v5,LB,7,4149,Besrine in Aley,0,LB
+v5,LB,8,3186,"Toula village(?), Tyre district",0,LB
+v5,LC,1,2660,"Livity Arts Studio(?), on a hill road on coast from Choiseul and Canaries to Soufriere, Saint Lucia",2,LC
+v5,LC,2,2659,"Fond St Jacques(?), road from Choiseul or Canaries to Soufriere, Saint Lucia",2,LC
+v5,LC,3,9832,Rockfall in Anse La Raye,0,LC
+v5,LC,4,2663,"Soufriere lookout point, Saint Lucia",0,LC
+v5,LC,5,2662,"Ladera Resort, Saint Lucia",0,LC
+v5,LC,6,2661,St. Lucia Island,0,LC
+v5,LC,7,2658,"roads to Vieux Fort town, St. Lucia",0,LC
+v5,LC,8,10798,Landslide at Bagatelle,0,LC
+v5,LK,1,9304,"Aranayake, Mawanella, Sri Lanka",101,LK
+v5,LK,2,9930,Landslides in Ratnapura,46,LK
+v5,LK,3,9929,Landslide buries village of Bellana,38,LK
+v5,LK,4,6325,Koslanda tea plantation,37,LK
+v5,LK,5,7707,"Siripura, Kegalle district",13,LK
+v5,LK,6,9791,Landslide at Bogahawatta Kanda,9,LK
+v5,LK,7,9788,Baduraliya Landslide,7,LK
+v5,LK,8,8501,Liliesland division of the Wedamulla tea estate at Ramboda,7,LK
+v5,LK,9,8384,"Kotmale, Sri Lanka",7,LK
+v5,LK,10,6043,Kaluthara,7,LK
+v5,LR,1,8219,Kakata-Monrovia highway linking Monterrado and Margibi counties,1,LR
+v5,LR,2,7545,Gola Konneh District,0,LR
+v5,LU,1,6441,Erpeldange,0,LU
+v5,LU,2,6230,landfill site in Mondercange,0,LU
+v5,MA,1,9368,Chefchaouen,5,MA
+v5,ME,1,6852,Montenegro,0,ME
+v5,MG,1,4233,town of Ifanadiana,73,MG
+v5,MG,2,10083,Vatomandry area landslide during Cyclone Enawo,16,MG
+v5,MG,3,9647,Antananarivo,8,MG
+v5,MG,4,1571,Mananjary District,8,MG
+v5,MG,5,9648,"Manjavela, in the district of Vohipeno",7,MG
+v5,MG,6,998,Mananjary in the southeastern coast,5,MG
+v5,MG,7,9646,Ambohidempona,4,MG
+v5,MG,8,9649,between Antananarivo and Toamasina,0,MG
+v5,MK,1,9471,Skopje,0,MK
+v5,MK,2,7592,Tetovo,0,MK
+v5,MK,3,1582,Train line between Jagunovce(Jegunovce) and Orese(Dvorse),0,MK
+v5,MK,4,1574,train tracks 7 km from Gostivar to Kicevo,0,MK
+v5,MM,1,9365,Phar Kant Jade Mining,104,MM
+v5,MM,2,6124,"Hpakan, Kachin",70,MM
+v5,MM,3,6846,between Khunkhar and Shansu village,50,MM
+v5,MM,4,1989,"Maungtaw(Maungdaw) township, bordering Bangladesh, Rakhine state",46,MM
+v5,MM,5,1051,"right bank of Phakant-Lonkhin road in Phakant, Myanmar's northern Kachin state",24,MM
+v5,MM,6,7313,Joumol of Chandel district,21,MM
+v5,MM,7,678,"Hmawzizar Jade Mine in Phakant, Pha-Kant in Kachin state",20,MM
+v5,MM,8,8708,Myanmar (Burma),17,MM
+v5,MM,9,1990,"Buthidaung, northern Arakan",17,MM
+v5,MM,10,1813,"mine near Myitkyina, near Baoshan in Yunnan Province of China, 3 km from the border",15,MM
+v5,MN,1,8928,"Bayan-Ölgii, Mongolia",2,MN
+v5,MU,1,7220,Terre Rouge - Verdun - Rd,0,MU
+v5,MW,1,3354,"Kaoneka and Mwamalange villages(?), TA Mwenemisuku(?), Chitipa district",0,MW
+v5,MW,2,10736,Landslide at Kiwira,0,MW
+v5,MX,1,5534,"La Pintada, Guerrero",71,MX
+v5,MX,2,9451,township of Huauchinango,25,MX
+v5,MX,3,342,Tabascom,18,MX
+v5,MX,4,2520,"Amatan, Chiapas",16,MX
+v5,MX,5,5486,"Tecoa, Near Coscomatepec De Bravo, Veracruz-Llave",14,MX
+v5,MX,6,5542,"Manzanatitla, Estado De Veracruz",13,MX
+v5,MX,7,5532,"Xaltepec, Altotonga, Ver",12,MX
+v5,MX,8,2514,"Santa Maria de Tlahuitoltepec(Tlahuiltolpetepec), Oaxaca",11,MX
+v5,MX,9,1477,Between kilometers 24 and 34 of the Temascaltepec-Toluca highway,11,MX
+v5,MX,10,1469,Toluca,11,MX
+v5,MY,1,401,Kapit,40,MY
+v5,MY,2,3520,"Children’s Hidayah Madrasah Al-Taqwa orphanage(?)(Rumah Anak-Anak Yatim dan Anak-Anak Hidayah Al-Taqwa)(?), Jalan Felcra Semungkus(Semungkis), Kampung",16,MY
+v5,MY,3,11044,Fatal landslide at the Milian riverbank,8,MY
+v5,MY,4,3897,"Kampung Sungai Ruil in Cameron Highlands, Malaysia",7,MY
+v5,MY,5,915,"Taman Bukit Mewah, Bukit Antarabangsa, Selangor state north of Kuala Lumpur ",5,MY
+v5,MY,6,5614,Bertam River,4,MY
+v5,MY,7,6348,Bukit Sagu,3,MY
+v5,MY,8,911,"Ulu Yam, Gombak, Selangor",2,MY
+v5,MY,9,6615,KM46 Jalan Brinchang-Tringkap,2,MY
+v5,MY,10,6048,"Tenom, Sabah",2,MY
+v5,NA,1,3226,"tracks at Avis crossing, near Windhoek",1,NA
+v5,NA,2,3253,"tracks betwenn Hoffnung and Mavis stations, Windhoek",0,NA
+v5,NG,1,5449,"Edim Otop, Calabar, Cross River",8,NG
+v5,NG,2,9811,"Mudslide in Magodo, Nigerial",6,NG
+v5,NG,3,8913,"Magodo, Lagos, Nigeria",4,NG
+v5,NG,4,8325,"Orisha area,  Isheri-Magodo, Ojodu, Lagos, Nigeria",4,NG
+v5,NG,5,5639,"Funtawa Village, Rimi Local Government Area Of Katsina State.",4,NG
+v5,NG,6,9968,Mudlside kills couple in Lagos,2,NG
+v5,NG,7,9026,"Plot 3333, Mississippi Street, Maitama, Abuja, Nigeria",2,NG
+v5,NG,8,6714,"Zaidawa Village in Garki Local Government Area, Jigawa State",2,NG
+v5,NG,9,9518,"Kuata Area by Amara Olu Street, Mechanic Village, Agidingbi, Ikeja",1,NG
+v5,NG,10,6012,"Okitipupa , Ondo State",0,NG
+v5,NI,1,826,Malacataya,9,NI
+v5,NI,2,6270,Managua,9,NI
+v5,NI,3,6417,"the hill """"El Comal"""" near Bonanza",7,NI
+v5,NI,4,2289,hill south of Managua,3,NI
+v5,NI,5,6692,volcán Concepción,1,NI
+v5,NI,6,6101,El Ayote,1,NI
+v5,NI,7,7481,"Poza del Genízaro, Laguna de Apoyo",0,NI
+v5,NI,8,7480,route from Siuna to La Madriguera,0,NI
+v5,NI,9,7478,"Vesubio, near Bonanza",0,NI
+v5,NI,10,7477,kilometer 75 of the Panamericana Norte Highway,0,NI
+v5,NO,1,114,between Flå and Nesbyen,21,NO
+v5,NO,2,10249,Mudslide in Asakveien,3,NO
+v5,NO,3,3036,"fylkesvei (main road) 42, near Gyavatnet lake, between Tonstad in Sirdal and Helleland near Egersund",1,NO
+v5,NO,4,9204,"E16 between Voss and Gudvangen, Norway",0,NO
+v5,NO,5,7742,between Troll Kone tunnel and Hyvingstunnelen on E16,0,NO
+v5,NO,6,7715,brick wall above Kleiverud school,0,NO
+v5,NO,7,7627,"Lono bridge, on the stretch between Røldal and Suldal",0,NO
+v5,NO,8,7406,"Flåmdalsvegen, Aurland",0,NO
+v5,NO,9,4259,E6 highway between Berkåk and Støren,0,NO
+v5,NO,10,4125,Bymeset near Trondheim,0,NO
+v5,NP,1,7112,Ghoratabela,250,NP
+v5,NP,2,6187,Mankha,174,NP
+v5,NP,3,4350,Pokhara,72,NP
+v5,NP,4,7090,Langtang Valley,61,NP
+v5,NP,5,6979,Taplejung,53,NP
+v5,NP,6,9261,"Wāling : Specific information was not given. Multiple landslide events triggered by monsoons across Nepal have killed up to 80 and injured up to 31, *",40,NP
+v5,NP,7,7058,Singati,28,NP
+v5,NP,8,7355,Lumle,27,NP
+v5,NP,9,803,Kailali,26,NP
+v5,NP,10,6935,Taplejung district,15,NP
+v5,NZ,1,4099,Oakura,3,NZ
+v5,NZ,2,5490,"Diana Falls, State Highway 6, Mount Aspiring National Park, West Coast",2,NZ
+v5,NZ,3,9421,"State Route 6 near Knights Point, Haast, New Zealand",1,NZ
+v5,NZ,4,6639,Mt. Haast,1,NZ
+v5,NZ,5,5151,Cliffs Between Marfells Beach And Cape Campbell,1,NZ
+v5,NZ,6,4962,"Upper Junction Road And 187 Blanket Bay Rd., Dunedin",1,NZ
+v5,NZ,7,4923,"Kaiteriteri-Sandy Bay Rd., Marahau, Near Motueka",1,NZ
+v5,NZ,8,3624,"Ohope Beach of New Zealand Bay of Plenty, near Whakatane, New Zealand",1,NZ
+v5,NZ,9,3433,communities in central Hawke's Bay area,1,NZ
+v5,NZ,10,3423,hills outside Wairoa ,1,NZ
+v5,PA,1,905,Bocas del Toro and Chiriqui,8,PA
+v5,PA,2,2795,"Portobelo, Colon",8,PA
+v5,PA,3,5246,"Cristobal, In The Community Of Villa Ludmila, Colon Province",4,PA
+v5,PA,4,4632,"Colon, Capira",2,PA
+v5,PA,5,10812,Tropical Storm Otto Mudslide West of the Capital,2,PA
+v5,PA,6,7451,"Playa Escondida, María Chiquita, en la Costa Abajo de Colón",1,PA
+v5,PA,7,8907,"road to La Yeguada, Calobre",0,PA
+v5,PA,8,8906,Santa Marta,0,PA
+v5,PA,9,8904,Potrerillos Arriba,0,PA
+v5,PA,10,8903,Río Rita Norte,0,PA
+v5,PE,1,1614,"villages of El Arroyito, Porvenir, Ambo, 16 de Noviemeber(sic) south of Huanuco in Ambo province, Huallaga River, Huanoco region",28,PE
+v5,PE,2,10782,Van Driven off Cliff by Maribamba Landslide,18,PE
+v5,PE,3,4588,"El Porvenir, San Martin,",13,PE
+v5,PE,4,1612,"Cancejos(Cancejo or Chinchao?) village, highway between Huanuco and Tingo Maria, north of Huanucu city",12,PE
+v5,PE,5,1004,Chamanacucho towns of La Libertad province.,12,PE
+v5,PE,6,992,"Huanchumay, Ituata district  in Carabaya Province",10,PE
+v5,PE,7,973,"San Ramon district, 195 miles northeast of the capital, Lima, ",10,PE
+v5,PE,8,1366,"Huamanga, Ayacucho, Peru",10,PE
+v5,PE,9,3335,"Ayajuyco hiss(?), Villa Maria Baja neighborhood, Cuzco city",9,PE
+v5,PE,10,6910,Moyopampa,8,PE
+v5,PG,1,4169,"Tari, Southern Highlands on Highlands Hwy",25,PG
+v5,PG,2,913,Kainantu mine in Eastern Highlands province,10,PG
+v5,PG,3,5621,"Kenagi Village, Eastern Highlands Province",9,PG
+v5,PG,4,993,Near Watabung on the Okuk Highway ,7,PG
+v5,PG,5,9645,Watut in Morobe Province,7,PG
+v5,PG,6,327,"Alotau, Milne Bay province",5,PG
+v5,PG,7,552,"Finschhafen district in Morobe, Siwea village in Sialum",4,PG
+v5,PG,8,10086,Fatal landslide in Latep village,4,PG
+v5,PG,9,4547,Mendi,3,PG
+v5,PG,10,10088,Landslide at Mt. Hagen,2,PG
+v5,PH,1,4652,"Barangay Andap, New Bataan, Compostela Valley",430,PH
+v5,PH,2,1249," Barangay Puguis, La Trinidad, Benguet",104,PH
+v5,PH,3,6418,"Barangay Tignoan in Real town, Quezon province",100,PH
+v5,PH,4,9594,Guinsaugon,85,PH
+v5,PH,5,1250,"Little Kibungan on Longlong Road in Barangay Puguis, La Trinidad township, Benguet",85,PH
+v5,PH,6,1231,"Sitio Bulala, Kayan East village in Tadian, Mt. Province",50,PH
+v5,PH,7,1230,"Baguio City, Cordillera Region",50,PH
+v5,PH,8,4130,"Sitio Diat 1 to Diat 700 in Bgy. Napnapan in Pantukan town, Compostela Valley",41,PH
+v5,PH,9,3727,"Five villages, four municipalities and one city in Davao Oriental",31,PH
+v5,PH,10,5549,"Zambales, Central Luzon",28,PH
+v5,PK,1,9377,Khyber Pakhtunkhwa,71,PK
+v5,PK,2,10921,Barg-e-Matal (Bargi Matal) District Deadly Avalanches,50,PK
+v5,PK,3,2178,"Olandar village, Khyber-Pakhtunkhwa province",49,PK
+v5,PK,4,2219,"Qumara village, 20 km south of Skardu, Gilgit-Baltistan province",45,PK
+v5,PK,5,38,"Muzaffarabad, Kashmir",41,PK
+v5,PK,6,2235,"Gaisbala and Doga villages, Diamer district of Gilgit-Baltistan",40,PK
+v5,PK,7,9373,"Othar Nala area of tehsil Kandiya, nearly 55km from district headquarters Dasi",35,PK
+v5,PK,8,4520,Peshawar,32,PK
+v5,PK,9,9442,"Othar Nala, Kohistan, Pakistan",23,PK
+v5,PK,10,112,"NW Frontier Province, Gail village",23,PK
+v5,PL,1,1953,"Tadeusz guest-house, .5 km from town center, Lanckorona",0,PL
+v5,PL,2,1874,Lanckorona,0,PL
+v5,PR,1,6712,"el sector Frío del barrio Mogote, en Villalba",0,PR
+v5,PR,2,6711,PR-123,0,PR
+v5,PR,3,6710,el sector Santas Pascuas de Ponce,0,PR
+v5,PR,4,6709,Aguada,0,PR
+v5,PR,5,6708,sector buena vista,0,PR
+v5,PR,6,2550,Many locations for landslides and flooding,0,PR
+v5,PT,1,1514,"Funchal, Madiera",42,PT
+v5,PT,2,4773,"Faial Da Terra, Sao Miquel, Azores Islands",3,PT
+v5,PT,3,1546,Azores Islands,2,PT
+v5,PT,4,7400,“barreiras” area of Santarém,0,PT
+v5,PT,5,10752,Rua Damasceno Monteiro Retaining Wall Collapse,0,PT
+v5,RO,1,1523,"Odaile, Buzau County, others in Romania",0,RO
+v5,RO,2,1516,Patarlagele town to Nehoiu,0,RO
+v5,RO,3,1515,"Balota, Mehedinti county",0,RO
+v5,RS,1,8909,"Lece, Serbia",0,RS
+v5,RS,2,7169,Nis-Pirot Road near Prosek,0,RS
+v5,RS,3,6880,Klisura Monastery,0,RS
+v5,RS,4,6311,the road from Tekija to Kladovo,0,RS
+v5,RU,1,4586,"Derbent, Dagestan",6,RU
+v5,RU,2,6113,"Arshan, Buryatia",1,RU
+v5,RU,3,1558,"In Buynaksk, Dagestan in North Caucasus",1,RU
+v5,RU,4,9234,"Tkhagapsh, near Sochi, Russia",0,RU
+v5,RU,5,8500,"Transcaucasian highway, Village of Buron, Roki Tunnel, North Ossetia",0,RU
+v5,RU,6,6181,Rosa Khutor,0,RU
+v5,RU,7,6168,Rosa Khutor,0,RU
+v5,RU,8,6047,Karachay-Cherkessia,0,RU
+v5,RU,9,5858,"Molodyozhnaya ulitsa, 4, Sverdlovskaya oblast",0,RU
+v5,RU,10,3108,"Dzhubgo-Sochi road, Tuapse zone",0,RU
+v5,RW,1,7716,Gakenke,54,RW
+v5,RW,2,1593,"Mount Rubavu(?), Three cells in Rubavu sector",14,RW
+v5,RW,3,272,Rubavu,6,RW
+v5,RW,4,10737,Minani Seleverien dies over landslide while illegally mining,1,RW
+v5,RW,5,7717,Ngororero,0,RW
+v5,SA,1,9410,"Aldair Bani Malik governorate in Jizan region, Saudi Arabia",1,SA
+v5,SA,2,9483,"Mount Said, Jazan",0,SA
+v5,SA,3,9482,"King Abdullah, Al-Faghou, and Bardan roads, in Faifa",0,SA
+v5,SA,4,9481,Mount Habs,0,SA
+v5,SA,5,8247,Mecca,0,SA
+v5,SB,1,9729,Landslide in Guadalcanal,0,SB
+v5,SB,2,9312,"East Road between Auki and Atori, Malaita, Solomon Islands",0,SB
+v5,SB,3,7194,"Biche, Gatokae, Morovo Lagoon, Western province",0,SB
+v5,SB,4,6863,Aisiko community in Central Kwara’ae,0,SB
+v5,SB,5,1427,"Honiara : SOME parts of Western Province have also been affected by heavy rains, floods, and landslides, police in the province say. Recent flooding *",0,SB
+v5,SB,6,10092,Landslides in Honiara,0,SB
+v5,SD,1,5593,"Dar Al-Salam Town, Umm Durman City",6,SD
+v5,SK,1,2259,"railway link between Margecany and Krompachy, Košice Region",0,SK
+v5,SK,2,1945,Nizna Mysla,0,SK
+v5,SL,1,10029,Rapid mudslide buries homes,312,SL
+v5,SL,2,2223,"Owen st, Freetown",16,SL
+v5,SL,3,5296,"King Jimmy Bridge, Freetown",10,SL
+v5,SL,4,1085,Freetown,7,SL
+v5,SL,5,6010,Gray Bush in the west of Freetown,5,SL
+v5,SL,6,2264,"Cold Water(?), Benz Garage(?), off Black Hall(Blackhall) Road, Freetown",3,SL
+v5,SL,7,787,New England in Freetown,0,SL
+v5,SV,1,4008,San SalvadorPan American HWY to  Tegucigalpa,32,SV
+v5,SV,2,1285,"Verapaz, San Vincente Province",23,SV
+v5,SV,3,1286,San Salvador,4,SV
+v5,SV,4,6685,"en la comunidad Israel del cantón Nancistepeque, en el occidental departamento de Santa Ana",3,SV
+v5,SV,5,6679,Peña del Zope de Ilobasco,1,SV
+v5,SV,6,10813,Fatal rockfall in Colon,1,SV
+v5,SV,7,7442,"Ilusiones, Juayúa, Sonsonate",0,SV
+v5,SV,8,7441,"Colonia Las Camelias, Lourdes, Colón",0,SV
+v5,SV,9,7440,"Santa Tecla : The landslide occurred in the ravine Las Lajas, down somewhat from the San Salvador volcano and flooded with mud, stones and sticks Mas*",0,SV
+v5,SV,10,7438,"kilometer 46 on the old road to Santa An, near Ciudad Arce, La Liberta",0,SV
+v5,SZ,1,4148,Mangwaneni,1,SZ
+v5,TH,1,3316,"Moo 7, Ban Ton Hat(Ham)(Harn)(?) and Moo 6 of Ban Huay Kaew(?) and Moo 10 of Ban Khlong Haeng(?),  Phanom Bencha mountian, tambon(subdistrict) Na Khao",12,TH
+v5,TH,2,3969,"Nam Pat, Uttaradit",8,TH
+v5,TH,3,3876,"Mae Hong Son's Sop Moei district, Thailand",8,TH
+v5,TH,4,1281,"hillside village in Tambon Si Sa Khon of Si Sakhon district, Narathiwat",8,TH
+v5,TH,5,2704,Songkla,5,TH
+v5,TH,6,2678,"Singnakorn(Singhanakhon) district, Songkhla province",5,TH
+v5,TH,7,3323,"Khao Phanom, Krabi",4,TH
+v5,TH,8,1284,"Moo 6 village in Tambon Talingchan in Bannang Sata district, Yala Province",4,TH
+v5,TH,9,647,"50 Pi Road, Patong, Phuket",3,TH
+v5,TH,10,6053,"Muang, Phuket",3,TH
+v5,TJ,1,7354,"Kulyab, Shurabad and Muminabad districts",24,TJ
+v5,TJ,2,1848,"Kilyab village (Kulob or Kulyab), Tebalai River(?), mountains 220km (by road) southeast of Dushanbe, Khatlon",21,TJ
+v5,TJ,3,134,Gorno-Badakshan area,20,TJ
+v5,TJ,4,5989,several villages in Khatlon Province,14,TJ
+v5,TJ,5,7184,"Yakabedi, Faizabad district",10,TJ
+v5,TJ,6,44,Loyoba village blocked part of the road (500 metres) between Garm and Navobod settlements,8,TJ
+v5,TJ,7,9350,"Revada, Aini District, Sughd Region , Tajikzstan",2,TJ
+v5,TJ,8,1025,Aimi Jamoat,2,TJ
+v5,TJ,9,9907,Fatal mudslide in Ayni District,1,TJ
+v5,TJ,10,51,Jirgital,1,TJ
+v5,TL,1,31,"Jakarta, East Nusantara Province",12,TL
+v5,TL,2,3091,Dili area,0,TL
+v5,TR,1,2342,"Gundogdu district of Rize city, Rize province",12,TR
+v5,TR,2,4736,"Diyarbakir, Turkey",7,TR
+v5,TR,3,7776,"Yoldere, Artvin",5,TR
+v5,TR,4,5112,"Near Dortyol, Hatay, On The Turkey-Syria Border",5,TR
+v5,TR,5,10756,Landslide at Turkish Copper Mine,4,TR
+v5,TR,6,783,Ormonli village of Sirvan town of Siirt province,3,TR
+v5,TR,7,7775,"Hopa, Artvin",3,TR
+v5,TR,8,1189,"Borcka, in Artvin province",3,TR
+v5,TR,9,8943,Black Sea district of Borçka,2,TR
+v5,TR,10,3350,Erzurum,2,TR
+v5,TT,1,390,Grand Riviere,3,TT
+v5,TT,2,891,"Le Platte Village, Maraval",1,TT
+v5,TT,3,5640,"“Gru Gru Patch” At Providence, Near Les Coteaux",1,TT
+v5,TT,4,4085,San souci,1,TT
+v5,TT,5,2204,"La Canoa Road, Santa Cruz",1,TT
+v5,TT,6,2158,"Lady Young Road, ",1,TT
+v5,TT,7,2157,Western Main Road,1,TT
+v5,TT,8,9978,Landslide damages house in Cocorite,0,TT
+v5,TT,9,9910,Landslide on Saddle Road,0,TT
+v5,TT,10,9539,"#1 Boissiere Village, Saddle Road, Maraval (Opposite M&M Insurance Ltd.)",0,TT
+v5,TW,1,1078,"Shiaolin village, Kaohsiung county ",491,TW
+v5,TW,2,2646,"Bai Yun temple(?), Suao(Su-ao) township, Ilan(Yilan) county",9,TW
+v5,TW,3,791,Near Fongciou Tunnel Sinyi township of Nantou County,7,TW
+v5,TW,4,652, Kaohsiung,7,TW
+v5,TW,5,4390,Nantou County,4,TW
+v5,TW,6,1782,No. 3 National Freeway 3 km from north end of Keelung-Pingtung freeway near Keelung,4,TW
+v5,TW,7,9536,southern Kaohsiung county,3,TW
+v5,TW,8,8442,Wulai,3,TW
+v5,TW,9,819,Yilan?; northeastern Taiwan,2,TW
+v5,TW,10,789,"Wujung village in Tahu township, Miaoli county",2,TW
+v5,TZ,1,1293,"Goha village, Same district Kilimanjaro region (",20,TZ
+v5,TZ,2,4070,"Mto Wa Mbu, Lake Manyara National Park",5,TZ
+v5,TZ,3,4056,"Kifurokweni hamlet, Mamba village, Msangeni ward in Ugweno division, Mwanga district in Kilimanjaro region",2,TZ
+v5,TZ,4,8958,"Kahama, Tanzania",1,TZ
+v5,UA,1,2347,"beach in Nikolaevka, Simferopol, Crimea",2,UA
+v5,UA,2,7893,"highlands of Rakhiv district, between the villages of Bogdan and Luhy, near the Goverla.",1,UA
+v5,UA,3,11189,Mukachevo - Rohatyn Road Mudflow in Bilyn,1,UA
+v5,UA,4,9228,"Khust-Dolyna-Lviv, near the village of Nyzhniy Bystryi, Khust District, Ukraine",0,UA
+v5,UA,5,11188,Avalaches between Dilove and Roztoky,0,UA
+v5,UG,1,1538,"Kubehwo, Namakansa and Nametsi villages, Bukalasi Sub-County, Mount Elgon,  Bududa district",388,UG
+v5,UG,2,3952,"Kimuli village at Bumwidisi hills, Sisiyi sub-county",40,UG
+v5,UG,3,4437,Bududa,32,UG
+v5,UG,4,9370,"Bundibugyo District, Uganda",15,UG
+v5,UG,5,3906,"North-eastern Kaabong District in Karamoja region, bordering South Sudan, Uganda",7,UG
+v5,UG,6,1217,"Kyokyezo village, Rubanda county, Kabale district",6,UG
+v5,UG,7,2244,"Bugambi village, Bukibokolo sub-county, Bududa district",5,UG
+v5,UG,8,1120,"Buhozi Parish, Busanza Sub-county, Kabale District ",5,UG
+v5,UG,9,8994,Nyeibingo village Ruhuumuro Sub-county in Bushenyi District,4,UG
+v5,UG,10,8923,"Rwenzori Mountains, Kasanzi II village, Kasanzi,  Ndugutu Sub-county, Bundibugyo District, Uganda",4,UG
+v5,US,1,5971,Oso Mudslide/ Hazel Landslide,43,US
+v5,US,2,5564,"Mt Princeton, Colorado",5,US
+v5,US,3,6303,Utah State University,4,US
+v5,US,4,9277,"Logan, Utah, USA",3,US
+v5,US,5,7904,"Easton, Interstate 90 west of the Snoqualmie Pass summit",3,US
+v5,US,6,7337,Sitka,3,US
+v5,US,7,6038,"Colbran, Colorado",3,US
+v5,US,8,5501,"Jamestown, Colorado",3,US
+v5,US,9,4872,"Lilydale/Harriet Island Regional Park, Saint Paul, Mn,",3,US
+v5,US,10,396,"Trafford, on Rt. 130",3,US
+v5,UZ,1,9392,"Qamchiq pass, Uzbekistan",5,UZ
+v5,VC,1,5719,North Leeward,5,VC
+v5,VC,2,10799,Landslide in Mesopotamia,1,VC
+v5,VC,3,9504,Layou,0,VC
+v5,VC,4,3357,"Windward Highway(?), between Biabou and Sandy Bay(New Sany Bay Village)",0,VC
+v5,VC,5,2657,St. Vincent island,0,VC
+v5,VC,6,2543,entire island,0,VC
+v5,VE,1,896,Caracas,8,VE
+v5,VE,2,2473,"Blandin shantytown, Caracas",7,VE
+v5,VE,3,2753,"San Agustin del Sur(San Augustine) slum, Caracas",3,VE
+v5,VE,4,4087,Caracas,2,VE
+v5,VE,5,2774,"Tamanaquito(Catia)(near Miguel Antonio Caro School), Caracas",2,VE
+v5,VE,6,2770,"Guarataro, Caracas",2,VE
+v5,VE,7,2763,"La Vega, Caracas",2,VE
+v5,VE,8,8970,El Vigía,1,VE
+v5,VE,9,2769,"Sarría slum, north Caracas",1,VE
+v5,VE,10,2766,"El Hatillo, Caracas",1,VE
+v5,VI,1,2551,"La Vallee, North Shour, St. Croix Island",0,VI
+v5,VN,1,878,"Hanoi, northern areas",92,VN
+v5,VN,2,816,"Quang Ninh, Lang Son, Bac Giang, Vinh Phuc, Lao Cai provinces",41,VN
+v5,VN,3,696,Lao Cai,37,VN
+v5,VN,4,3331,"Len Co quarry in Nghe An province, north central Vietnam",18,VN
+v5,VN,5,4545,Yen Bai,16,VN
+v5,VN,6,815,Son La,13,VN
+v5,VN,7,1280,"Bac Tra My District, Quang Nam Province",13,VN
+v5,VN,8,1200,"Kon Tum province, Central Highlands and on provincial roads 672 and 678",13,VN
+v5,VN,9,7894,Funing County,12,VN
+v5,VN,10,352,"Nam Tra My District, Quang Nam Province",12,VN
+v5,VU,1,5952,Big Bay Hwy Vanuatu,3,VU
+v5,VU,2,5616,"Paama, Vanuatu",0,VU
+v5,XX,1,9717,Ethiopian Rubbish Dump Landslide,113,XX
+v5,XX,2,11191,Rigopiano Hotel Deadly Avalanche in Abruzzo Region,35,XX
+v5,XX,3,10738,Landslide in South Kivu,20,XX
+v5,XX,4,10735,Landslide at Tenke Mine,14,XX
+v5,XX,5,11006,Construction site landslide kills five in North China,5,XX
+v5,XX,6,10754,Abu-Gaadai Quarry landslide,5,XX
+v5,XX,7,10739,Burundi Floods and Landslides in Mabayi,5,XX
+v5,XX,8,9686,Massive landslide triggers tsunami,4,XX
+v5,XX,9,10757,Fatal landslide in Saqqez,4,XX
+v5,XX,10,10093,Landslides Across New Caledonia Kill 4,4,XX
+v5,YE,1,9310,"Al Lassbah, Taez Province, Yemen",20,YE
+v5,YE,2,7714,Lasbah area in al-Shamayaten district of Taiz province,20,YE
+v5,YE,3,1128,"Village of Modawar, in the province of Mahwit",11,YE
+v5,YE,4,4582,Ta'izz,8,YE
+v5,YE,5,4469,"Kahlan, Sa'dah,  Hajja",6,YE
+v5,ZA,1,977,"Umlazi, Durban",3,ZA
+v5,ZA,2,596,"Crayfish Lane, Ifafa Beach south of Durban",2,ZA
+v5,ZA,3,9389,"Ward 88, Umlazi, KwaZulu-Natal, South Africa",1,ZA
+v5,ZA,4,9188,"Cato Manor, Durban, South Africa",1,ZA
+v5,ZA,5,593,Umzinto,1,ZA
+v5,ZA,6,9689,Chapman's Peak rock slide,0,ZA
+v5,ZA,7,9688,Burst Pipe Causes Mudslide,0,ZA
+v5,ZA,8,7945,"Centurion, South Africa",0,ZA
+v5,ZA,9,7020,"Chapman's Peak, Noordhoek end",0,ZA
+v5,ZA,10,6065,Cape Town,0,ZA
+v5,ZM,1,1518,"Mpulungu, along Lake Tanganyika coast",9,ZM
+v5,global,1,4924,"Kedarnath (Hindu Shrine), Near Kedarnath Dome (Mountain), Uttarakhand",5001,IN
+v5,global,2,6009,"Abi Barik Village, Badakhshan",2100,AF
+v5,global,3,2218,"Zhugqu urban center and Beijie village, Bailong River, Zhouqu(Zhugqu)(Drugchu) County, Gannan Tibetan Autonomous Prefecture in northwest China's Gansu",1765,CN
+v5,global,4,1078,"Shiaolin village, Kaohsiung county ",491,TW
+v5,global,5,4652,"Barangay Andap, New Bataan, Compostela Valley",430,PH
+v5,global,6,2989,Teresópolis,424,BR
+v5,global,7,1538,"Kubehwo, Namakansa and Nametsi villages, Bukalasi Sub-County, Mount Elgon,  Bududa district",388,UG
+v5,global,8,2990,Nova Friburgo,378,BR
+v5,global,9,10790,Deadly Mocoa Landslide,330,CO
+v5,global,10,10029,Rapid mudslide buries homes,312,SL

@@ -1,0 +1,25 @@
+# Tanggal UTC 2026-11-23T01:43:48.802045+00:00
+# Pelaksana Project Lead bersama asisten, peran Performance Analyst
+# Komit tidak tersedia di container
+# Perintah python analitik/cek_agregat.py --versi v0 --log docs/bukti/uas/T5_cek_v0.log
+# SHA256 kode analitik/cek_agregat.py 8bac9c445b4d6d28f55635df585e41704f226a26eb83fdb1da10e15138836b9b
+# SHA256 kode analitik/agregat.py 12424068e0f2cd999a6a84d5d552eea67292d5f34f959a065219fd7e66de3b28
+# Dir_hasil /app/results/analitik
+[ LULUS ] K1 a1 v0 sama dengan hitungan independen: cocok penuh 112 baris
+[ LULUS ] K1 a2 v0 sama dengan hitungan independen: cocok penuh 754 baris
+[ LULUS ] K1 a3 v0 sama dengan hitungan independen: cocok penuh 141 baris
+[ LULUS ] K1 a4 v0 sama dengan hitungan independen: cocok penuh 836 baris
+[ LULUS ] K1 a5 v0 sama dengan hitungan independen: cocok penuh 81 baris
+[ LULUS ] K1 b1 v0 sama dengan hitungan independen: cocok penuh 124 baris
+[ LULUS ] K1 b2 v0 sama dengan hitungan independen: cocok penuh 11 baris
+[ LULUS ] K1 b4 v0 sama dengan hitungan independen: cocok penuh 141 baris
+[ LULUS ] K1 kubus v0 sama dengan hitungan independen: cocok penuh 4341 baris
+[ LULUS ] K1 akurasi v0 sama dengan hitungan independen: cocok penuh 569 baris
+[ LULUS ] K2 angka kunci v0: kejadian=11033 korban=31061 kubus=4341 akurasi=569 a1=112
+[ LULUS ] A3 lima kode teratas v0: [('US', 2992), ('IN', 1265), ('PH', 675), ('NP', 481), ('CN', 426)]
+[ LULUS ] A4 10 teratas global v0: teratas=[(1, 4924, 5000), (2, 6009, 2100), (3, 2218, 1765)]
+[ LULUS ] A5 pemicu teratas v0: {'downpour': 4680, 'rain': 2592, 'unknown': 1691, 'continuous_rain': 748, 'tropical_cyclone': 561, 'kosong': 23}
+[ LULUS ] B1 dasar hitung v0: terisi=9648 lebih_dari_0=2442 nol=7206
+[ LULUS ] B2 sumber per tahun dan total 2007 sampai 2017: total=10988 tahun=11
+KESIMPULAN T5 cek_agregat: LULUS
+# Kode keluar 0

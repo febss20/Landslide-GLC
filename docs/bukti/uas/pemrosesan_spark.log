@@ -1,0 +1,76 @@
+# Tanggal UTC 2026-11-23T01:42:31.448175+00:00
+# Pelaksana Project Lead bersama asisten, peran Performance Analyst
+# Komit tidak tersedia di container
+# Perintah python benchmark/q4.py --skenario s4 --storage delta --versi v0 --bukti-p02 --log docs/bukti/uas/pemrosesan_spark.log
+# UAS_ROOT=/glc/uas_demo
+# AGREGAT_ROOT=/glc/agregat_demo
+# REDIS_DB_UAS=3
+# SHA256 kode benchmark/q4.py d4c5e3958b44eeb84a7d05c1b2ed07e4f3ac0c3b00c83c523aa6804b3ae51278
+# SHA256 kode common/config.py 22cb881bad91b6719776052e32d3a1967dea8f423c740755cfc84903bbcd00de
+# SHA256 kode common/spark.py 15b1d111f361840bae69ca5fff26d0cf44ab3149b47e12efc86056d12000c02f
+# SHA256 kode benchmark/catat.py 76decc0dc98d8778302c87dfc38d111330ef1adb8ed03d6f063c177f3a64c8c1
+# Target hdfs://namenode:8020/glc/uas_demo/s4/delta
+# P02 skenario=s4 storage=delta versi=v0 filter=semua_baris
+# P02 master=local[*] defaultParallelism=2 partisi_input=2
+# P02 konfigurasi shuffle_partitions=8 adaptive_enabled=true timeZone=UTC uiWebUrl=http://f44631587fcd:4040
+# P02 hasil_action kelompok=112 total_baris=1103300 total_korban=3106100 durasi_ms=1632.292
+# P02 bukti_berkas docs/bukti/uas/pemrosesan/q4_s4_delta_v0_explain.txt, _jobs.json, _stages.json
+# P02 catatan testbed satu host dengan Spark lokal (local[*]), tidak menguji komputasi antarmesin
+# P02 rencana_fisik_mulai
+== Physical Plan ==
+AdaptiveSparkPlan (5)
++- HashAggregate (4)
+   +- Exchange (3)
+      +- HashAggregate (2)
+         +- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [3]: [landslide_category#972, fatality_count#976, tahun#968]
+Batched: true
+Location: PreparedDeltaFileIndex [hdfs://namenode:8020/glc/uas_demo/s4/delta]
+ReadSchema: struct<landslide_category:string,fatality_count:int>
+
+(2) HashAggregate
+Input [3]: [landslide_category#972, fatality_count#976, tahun#968]
+Keys [2]: [tahun#968, landslide_category#972]
+Functions [2]: [partial_count(1), partial_sum(fatality_count#976)]
+Aggregate Attributes [2]: [count#1150L, sum#1151L]
+Results [4]: [tahun#968, landslide_category#972, count#1152L, sum#1153L]
+
+(3) Exchange
+Input [4]: [tahun#968, landslide_category#972, count#1152L, sum#1153L]
+Arguments: hashpartitioning(tahun#968, landslide_category#972, 8), ENSURE_REQUIREMENTS, [plan_id=202]
+
+(4) HashAggregate
+Input [4]: [tahun#968, landslide_category#972, count#1152L, sum#1153L]
+Keys [2]: [tahun#968, landslide_category#972]
+Functions [2]: [count(1), sum(fatality_count#976)]
+Aggregate Attributes [2]: [count(1)#1035L, sum(fatality_count#976)#1037L]
+Results [4]: [tahun#968, landslide_category#972, count(1)#1035L AS jumlah#1036L, sum(fatality_count#976)#1037L AS korban#1038L]
+
+(5) AdaptiveSparkPlan
+Output [4]: [tahun#968, landslide_category#972, jumlah#1036L, korban#1038L]
+Arguments: isFinalPlan=false
+# P02 rencana_fisik_selesai
+# P02 stage id=15 status=COMPLETE tasks_selesai=1 maks_bersamaan=1 input_records=0 shuffle_write_records=0 shuffle_read_records=112 nama=collect at /app/benchmark/q4.py:104
+# P02 stage id=14 status=SKIPPED tasks_selesai=0 maks_bersamaan=0 input_records=0 shuffle_write_records=0 shuffle_read_records=0 nama=collect at /app/benchmark/q4.py:104
+# P02 stage id=13 status=COMPLETE tasks_selesai=2 maks_bersamaan=2 input_records=1103300 shuffle_write_records=112 shuffle_read_records=0 nama=collect at /app/benchmark/q4.py:104
+# P02 stage id=12 status=COMPLETE tasks_selesai=50 maks_bersamaan=4 input_records=23 shuffle_write_records=0 shuffle_read_records=0 nama=collect at /app/benchmark/q4.py:104
+# P02 stage id=11 status=SKIPPED tasks_selesai=0 maks_bersamaan=0 input_records=0 shuffle_write_records=0 shuffle_read_records=0 nama=$anonfun$recordDeltaOperationInternal$1 at DatabricksLogging.scala:128
+# P02 stage id=10 status=COMPLETE tasks_selesai=50 maks_bersamaan=4 input_records=23 shuffle_write_records=0 shuffle_read_records=0 nama=$anonfun$recordDeltaOperationInternal$1 at DatabricksLogging.scala:128
+# P02 stage id=9 status=SKIPPED tasks_selesai=0 maks_bersamaan=0 input_records=0 shuffle_write_records=0 shuffle_read_records=0 nama=$anonfun$recordDeltaOperationInternal$1 at DatabricksLogging.scala:128
+# P02 stage id=8 status=COMPLETE tasks_selesai=50 maks_bersamaan=4 input_records=23 shuffle_write_records=0 shuffle_read_records=0 nama=$anonfun$recordDeltaOperationInternal$1 at DatabricksLogging.scala:128
+# P02 stage id=7 status=SKIPPED tasks_selesai=0 maks_bersamaan=0 input_records=0 shuffle_write_records=0 shuffle_read_records=0 nama=$anonfun$recordDeltaOperationInternal$1 at DatabricksLogging.scala:128
+# P02 stage id=6 status=COMPLETE tasks_selesai=1 maks_bersamaan=1 input_records=0 shuffle_write_records=0 shuffle_read_records=50 nama=$anonfun$recordDeltaOperationInternal$1 at DatabricksLogging.scala:128
+# P02 stage id=5 status=SKIPPED tasks_selesai=0 maks_bersamaan=0 input_records=0 shuffle_write_records=0 shuffle_read_records=0 nama=$anonfun$recordDeltaOperationInternal$1 at DatabricksLogging.scala:128
+# P02 stage id=4 status=SKIPPED tasks_selesai=0 maks_bersamaan=0 input_records=0 shuffle_write_records=0 shuffle_read_records=0 nama=$anonfun$recordDeltaOperationInternal$1 at DatabricksLogging.scala:128
+# P02 stage id=3 status=COMPLETE tasks_selesai=50 maks_bersamaan=4 input_records=0 shuffle_write_records=50 shuffle_read_records=24 nama=$anonfun$recordDeltaOperationInternal$1 at DatabricksLogging.scala:128
+# P02 stage id=2 status=SKIPPED tasks_selesai=0 maks_bersamaan=0 input_records=0 shuffle_write_records=0 shuffle_read_records=0 nama=$anonfun$recordDeltaOperationInternal$1 at DatabricksLogging.scala:128
+# P02 stage id=1 status=COMPLETE tasks_selesai=1 maks_bersamaan=1 input_records=24 shuffle_write_records=24 shuffle_read_records=0 nama=$anonfun$recordDeltaOperationInternal$1 at DatabricksLogging.scala:128
+# P02 stage id=0 status=COMPLETE tasks_selesai=1 maks_bersamaan=1 input_records=24 shuffle_write_records=0 shuffle_read_records=0 nama=$anonfun$recordDeltaOperationInternal$1 at DatabricksLogging.scala:128
+[ LULUS ] P02 hasil action cocok acuan independen: kelompok=112 baris=1103300 korban=3106100
+[ LULUS ] P02 bukti stage dan task selesai: stages=16 total_task_selesai=206
+[ LULUS ] P02 task berjalan bersamaan: maks_bersamaan=4
+KESIMPULAN Q4: LULUS
+# Kode keluar 0

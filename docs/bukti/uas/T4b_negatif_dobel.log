@@ -1,0 +1,15 @@
+# Tanggal UTC 2026-11-21T06:19:35.408455+00:00
+# Pelaksana Project Lead bersama asisten, peran Storage Engineer B
+# Komit tidak tersedia di container
+# Perintah python delta/revisi.py --skenario s1 --putaran r3 --log docs/bukti/uas/T4b_negatif_dobel.log
+# UAS_ROOT=/glc/uas_plan
+# AGREGAT_ROOT=/glc/agregat_plan
+# REDIS_DB_UAS=2
+# SHA256 kode delta/revisi.py b338420394e74f6d40be199249d2d1dd4fcdcfc2537c5ff50c815bce104ecb30
+# SHA256 kode common/config.py d7b0c9d13d7ebe99ee86bb9646b176cbe9c0db5e20dce8abea244576abbf1045
+# SHA256 kode common/kolom.py d4af00b1c7bb5a07e59e9f8f94cd3e7cc417afda9dd98226d8adbcb1f6541553
+# SHA256 kode common/spark.py 945527fe2e9b17e4f536846bca43107ed1c7d7ddb8193a5747f4a6f423db076b
+# Target hdfs://namenode:8020/glc/uas_plan/s1/delta varian=tersebar tabel=utama putaran=r3 catat=False
+[ GAGAL ] Penolakan urutan putaran r3: versi Delta saat ini v5, harus v2 (mencegah putaran dobel atau lompat)
+KESIMPULAN T4b: GAGAL
+# Kode keluar 2

@@ -1,0 +1,26 @@
+# Tanggal UTC 2026-11-23T03:03:52.636181+00:00
+# Pelaksana Project Lead bersama asisten, peran Performance Analyst
+# Komit b8fff2799c7e10dee41d24d83356d152f98ecb15
+# Perintah python benchmark/nilai_hipotesis.py --log docs/bukti/uas/H_hipotesis.log
+# SHA256 kode benchmark/nilai_hipotesis.py cf2b7b51a1111b51635e3492aa5983e3ed31cfe4da9c668b5828c91481e139d2
+[ LULUS ] H1=Tidak didukung: Seluruh 16 pasangan (skenario, query) memiliki p50 Redis lebih rendah dari Delta dan Parquet (True), dan seluruh 8 rasio p50 Spark/Redis di S4 lebih besar dari S1 (False). Perilaku banyak klien (K1) tidak dikerjakan pada uji inti sehingga tidak dinilai.
+[ LULUS ] H2=Tidak didukung: Selisih relatif abs(p50 Delta - p50 Parquet) / p50 Parquet berkisar 12.80% sampai 81.68% (ambang < 10,00% pada setiap skenario dan versi). Jumlah pasangan lulus ambang: 0 dari 8.
+[ LULUS ] H3=Belum bisa dinilai: Data kurang di results/q5.csv atau results/ukuran.csv (18 sel, contoh ['q5:s2/r3/terkumpul/delta', 'q5:s2/r3/terkumpul/parquet', 'q5:s2/r4/terkumpul/delta', 'q5:s2/r4/terkumpul/parquet', 'q5:s2/r5/terkumpul/delta']).
+[ LULUS ] H4=Didukung: Seluruh 52 baris Delta di results/q6.csv memiliki persiapan_byte kosong (True), dan rasio persiapan_byte Parquet terhadap byte_total Parquet tahap r2 berada di [0,8; 1,2] pada S1 sampai S4 (True).
+[ LULUS ] H5=Didukung: Median waktu muat Redis S4 v5 dari database kosong = 40.151 detik (ambang <= 600,000 detik, lulus=True), dan used_memory = 719499256 byte (719.50 MB desimal, ambang < 1.000.000.000 byte, lulus=True). Kehilangan data saat container mati (P1) tidak dikerjakan pada uji inti sehingga tidak dinilai.
+# Menulis D:\KULIAH\KULIAH Y4\BIGDATA\uji-readme-uas\longsor-glc-v2\results\hipotesis.md (SHA256=dee8bd00c6d734206c8be4fc4ace0af437aed3dc54d4160cffb352dffd089a2a)
+KESIMPULAN NILAI_HIPOTESIS: LULUS
+# Kode keluar 0
+# Tanggal UTC 2026-11-23T03:39:54.739050+00:00
+# Pelaksana Project Lead bersama asisten, peran Performance Analyst
+# Komit b8fff2799c7e10dee41d24d83356d152f98ecb15
+# Perintah python benchmark/nilai_hipotesis.py --log docs/bukti/uas/H_hipotesis.log
+# SHA256 kode benchmark/nilai_hipotesis.py cf2b7b51a1111b51635e3492aa5983e3ed31cfe4da9c668b5828c91481e139d2
+[ LULUS ] H1=Tidak didukung: Seluruh 16 pasangan (skenario, query) memiliki p50 Redis lebih rendah dari Delta dan Parquet (True), dan seluruh 8 rasio p50 Spark/Redis di S4 lebih besar dari S1 (False). Hasil banyak klien (K1, 1 sampai 50 klien pada S4 v5) ikut tercatat pada bagian H1.
+[ LULUS ] H2=Tidak didukung: Selisih relatif abs(p50 Delta - p50 Parquet) / p50 Parquet berkisar 12.80% sampai 81.68% (ambang < 10,00% pada setiap skenario dan versi). Jumlah pasangan lulus ambang: 0 dari 8.
+[ LULUS ] H3=Tidak didukung: Pada S2 sampai S4 (R3 sampai R5): rasio tersebar dalam [0,8; 1,25] = True, rasio terkumpul <= 0,5 = False, dan byte_total Delta > Parquet pada r5 = True. Pada varian terkumpul (partisi tunggal tahun=2010), Parquet juga hanya menulis ulang satu partisi terdampak yang berisi satu berkas data sehingga rasio file_ditambah Delta terhadap Parquet bernilai 1,000 (> 0,5).
+[ LULUS ] H4=Didukung: Seluruh 52 baris Delta di results/q6.csv memiliki persiapan_byte kosong (True), dan rasio persiapan_byte Parquet terhadap byte_total Parquet tahap r2 berada di [0,8; 1,2] pada S1 sampai S4 (True).
+[ LULUS ] H5=Didukung: Median waktu muat Redis S4 v5 dari database kosong = 40.151 detik (ambang <= 600,000 detik, lulus=True), dan used_memory = 719499256 byte (719.50 MB desimal, ambang < 1.000.000.000 byte, lulus=True). Pada uji SIGKILL P1 S4, kunci bertahan 1103725/1103725 (hilang 0 kunci, pulih dalam 4.702 detik).
+# Menulis D:\KULIAH\KULIAH Y4\BIGDATA\uji-readme-uas\longsor-glc-v2\results\hipotesis.md (SHA256=00f22a4e459f556b3b0fe5110e3a64b0660839c941a86a3e4661123ff698c4ac)
+KESIMPULAN NILAI_HIPOTESIS: LULUS
+# Kode keluar 0

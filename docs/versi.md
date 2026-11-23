@@ -11,6 +11,8 @@ Dikunci Project Lead pada hari 1. Versi hanya boleh berubah lewat pull request d
 | redis-py | 5.0.8 | Ya | Storage Engineer A, 30 Okt 2026. Diulang Project Lead di layanan Compose | Versi terpasang 5.0.8. Tulis dan baca HASH, sorted set, dan STRING lulus lewat `redis/smoke_test.py` (`docs/bukti/smoke_redis.log`) |
 | Python di container | 3.11 | Ya | Project Lead, 29 Okt 2026 | Python 3.11.18. Menjalankan `uji_baca_csv.py` dengan benar |
 | Java di container | 17 | Ya | Project Lead, 29 Okt 2026 | OpenJDK 17.0.21. Job Spark berjalan tanpa kesalahan Java |
+| Streamlit | 1.67.0 | Ya untuk halaman minimal T0 | Project Lead, 20 Nov 2026 | Python 3.11, AppTest menampilkan judul tanpa pengecualian dan HTTP 200. Bukti `docs/bukti/uas/T0_lingkungan.log`. Pembacaan Redis dan halaman analitik belum diuji, menunggu T7 |
+| matplotlib (host) | 3.10.1 | Ya untuk grafik v0 T5 | Project Lead, 21 Nov 2026 | Python host, menjalankan `python analitik/grafik.py --versi v0` menghasilkan 8 PNG v0 di `results/analitik/grafik/` dari CSV `results/analitik/` tanpa mengubah image `spark` |
 
 Catatan: percobaan `docker compose up -d` pada 29 Oktober 2026 pertama gagal karena Docker Desktop belum berjalan. Setelah Docker menyala, keempat layanan naik tanpa perubahan konfigurasi.
 

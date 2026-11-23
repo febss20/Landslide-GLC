@@ -1,0 +1,172 @@
+# Tanggal UTC 2026-11-23T01:39:40.500686+00:00
+# Pelaksana Project Lead bersama asisten, peran Performance Analyst
+# Komit tidak tersedia di container
+# Perintah python benchmark/q4.py --skenario s4 --storage delta --versi v0 --cache hangat --catat --log docs/bukti/uas/Q4_v0_s4.log
+# UAS_ROOT=/glc/uas_demo
+# AGREGAT_ROOT=/glc/agregat_demo
+# REDIS_DB_UAS=3
+# SHA256 kode benchmark/q4.py d4c5e3958b44eeb84a7d05c1b2ed07e4f3ac0c3b00c83c523aa6804b3ae51278
+# SHA256 kode common/config.py 22cb881bad91b6719776052e32d3a1967dea8f423c740755cfc84903bbcd00de
+# SHA256 kode common/spark.py 15b1d111f361840bae69ca5fff26d0cf44ab3149b47e12efc86056d12000c02f
+# SHA256 kode benchmark/catat.py 76decc0dc98d8778302c87dfc38d111330ef1adb8ed03d6f063c177f3a64c8c1
+# Target hdfs://namenode:8020/glc/uas_demo/s4/delta
+# Pemanasan: ms=10675.157 baris_hasil=112
+# Hangat 1/10: ms=1157.219 baris_hasil=112
+# Hangat 2/10: ms=838.389 baris_hasil=112
+# Hangat 3/10: ms=839.752 baris_hasil=112
+# Hangat 4/10: ms=740.725 baris_hasil=112
+# Hangat 5/10: ms=690.003 baris_hasil=112
+# Hangat 6/10: ms=709.341 baris_hasil=112
+# Hangat 7/10: ms=700.016 baris_hasil=112
+# Hangat 8/10: ms=689.126 baris_hasil=112
+# Hangat 9/10: ms=597.318 baris_hasil=112
+# Hangat 10/10: ms=603.629 baris_hasil=112
+# Tercatat 10 baris di results/q4.csv
+[ LULUS ] s4 delta v0 hangat K1 jumlah kelompok v0: terbaca=112 target=112
+[ LULUS ] s4 delta v0 hangat K2 isi v0 sama dengan f kali S1: selisih_kunci=0 selisih_nilai=0 faktor=100
+[ LULUS ] s4 delta v0 hangat K3 delta sama dengan parquet: kelompok_delta=112 kelompok_parquet=112
+KESIMPULAN Q4: LULUS
+# Kode keluar 0
+# Tanggal UTC 2026-11-23T01:40:07.798731+00:00
+# Pelaksana Project Lead bersama asisten, peran Performance Analyst
+# Komit tidak tersedia di container
+# Perintah python benchmark/q4.py --skenario s4 --storage delta --versi v0 --cache dingin --ulangan-ke 1 --catat --log docs/bukti/uas/Q4_v0_s4.log
+# UAS_ROOT=/glc/uas_demo
+# AGREGAT_ROOT=/glc/agregat_demo
+# REDIS_DB_UAS=3
+# SHA256 kode benchmark/q4.py d4c5e3958b44eeb84a7d05c1b2ed07e4f3ac0c3b00c83c523aa6804b3ae51278
+# SHA256 kode common/config.py 22cb881bad91b6719776052e32d3a1967dea8f423c740755cfc84903bbcd00de
+# SHA256 kode common/spark.py 15b1d111f361840bae69ca5fff26d0cf44ab3149b47e12efc86056d12000c02f
+# SHA256 kode benchmark/catat.py 76decc0dc98d8778302c87dfc38d111330ef1adb8ed03d6f063c177f3a64c8c1
+# Target hdfs://namenode:8020/glc/uas_demo/s4/delta
+# Dingin ulangan_ke=1: ms=11382.477 baris_hasil=112
+# Tercatat 1 baris di results/q4.csv
+[ LULUS ] s4 delta v0 dingin K1 jumlah kelompok v0: terbaca=112 target=112
+[ LULUS ] s4 delta v0 dingin K2 isi v0 sama dengan f kali S1: selisih_kunci=0 selisih_nilai=0 faktor=100
+[ LULUS ] s4 delta v0 dingin K3 delta sama dengan parquet: kelompok_delta=112 kelompok_parquet=112
+KESIMPULAN Q4: LULUS
+# Kode keluar 0
+# Tanggal UTC 2026-11-23T01:40:26.922372+00:00
+# Pelaksana Project Lead bersama asisten, peran Performance Analyst
+# Komit tidak tersedia di container
+# Perintah python benchmark/q4.py --skenario s4 --storage delta --versi v0 --cache dingin --ulangan-ke 2 --catat --log docs/bukti/uas/Q4_v0_s4.log
+# UAS_ROOT=/glc/uas_demo
+# AGREGAT_ROOT=/glc/agregat_demo
+# REDIS_DB_UAS=3
+# SHA256 kode benchmark/q4.py d4c5e3958b44eeb84a7d05c1b2ed07e4f3ac0c3b00c83c523aa6804b3ae51278
+# SHA256 kode common/config.py 22cb881bad91b6719776052e32d3a1967dea8f423c740755cfc84903bbcd00de
+# SHA256 kode common/spark.py 15b1d111f361840bae69ca5fff26d0cf44ab3149b47e12efc86056d12000c02f
+# SHA256 kode benchmark/catat.py 76decc0dc98d8778302c87dfc38d111330ef1adb8ed03d6f063c177f3a64c8c1
+# Target hdfs://namenode:8020/glc/uas_demo/s4/delta
+# Dingin ulangan_ke=2: ms=11652.481 baris_hasil=112
+# Tercatat 1 baris di results/q4.csv
+[ LULUS ] s4 delta v0 dingin K1 jumlah kelompok v0: terbaca=112 target=112
+[ LULUS ] s4 delta v0 dingin K2 isi v0 sama dengan f kali S1: selisih_kunci=0 selisih_nilai=0 faktor=100
+[ LULUS ] s4 delta v0 dingin K3 delta sama dengan parquet: kelompok_delta=112 kelompok_parquet=112
+KESIMPULAN Q4: LULUS
+# Kode keluar 0
+# Tanggal UTC 2026-11-23T01:40:48.285619+00:00
+# Pelaksana Project Lead bersama asisten, peran Performance Analyst
+# Komit tidak tersedia di container
+# Perintah python benchmark/q4.py --skenario s4 --storage delta --versi v0 --cache dingin --ulangan-ke 3 --catat --log docs/bukti/uas/Q4_v0_s4.log
+# UAS_ROOT=/glc/uas_demo
+# AGREGAT_ROOT=/glc/agregat_demo
+# REDIS_DB_UAS=3
+# SHA256 kode benchmark/q4.py d4c5e3958b44eeb84a7d05c1b2ed07e4f3ac0c3b00c83c523aa6804b3ae51278
+# SHA256 kode common/config.py 22cb881bad91b6719776052e32d3a1967dea8f423c740755cfc84903bbcd00de
+# SHA256 kode common/spark.py 15b1d111f361840bae69ca5fff26d0cf44ab3149b47e12efc86056d12000c02f
+# SHA256 kode benchmark/catat.py 76decc0dc98d8778302c87dfc38d111330ef1adb8ed03d6f063c177f3a64c8c1
+# Target hdfs://namenode:8020/glc/uas_demo/s4/delta
+# Dingin ulangan_ke=3: ms=11251.571 baris_hasil=112
+# Tercatat 1 baris di results/q4.csv
+[ LULUS ] s4 delta v0 dingin K1 jumlah kelompok v0: terbaca=112 target=112
+[ LULUS ] s4 delta v0 dingin K2 isi v0 sama dengan f kali S1: selisih_kunci=0 selisih_nilai=0 faktor=100
+[ LULUS ] s4 delta v0 dingin K3 delta sama dengan parquet: kelompok_delta=112 kelompok_parquet=112
+KESIMPULAN Q4: LULUS
+# Kode keluar 0
+# Tanggal UTC 2026-11-23T01:41:07.877457+00:00
+# Pelaksana Project Lead bersama asisten, peran Performance Analyst
+# Komit tidak tersedia di container
+# Perintah python benchmark/q4.py --skenario s4 --storage parquet --versi v0 --cache hangat --catat --log docs/bukti/uas/Q4_v0_s4.log
+# UAS_ROOT=/glc/uas_demo
+# AGREGAT_ROOT=/glc/agregat_demo
+# REDIS_DB_UAS=3
+# SHA256 kode benchmark/q4.py d4c5e3958b44eeb84a7d05c1b2ed07e4f3ac0c3b00c83c523aa6804b3ae51278
+# SHA256 kode common/config.py 22cb881bad91b6719776052e32d3a1967dea8f423c740755cfc84903bbcd00de
+# SHA256 kode common/spark.py 15b1d111f361840bae69ca5fff26d0cf44ab3149b47e12efc86056d12000c02f
+# SHA256 kode benchmark/catat.py 76decc0dc98d8778302c87dfc38d111330ef1adb8ed03d6f063c177f3a64c8c1
+# Target hdfs://namenode:8020/glc/uas_demo/s4/parquet
+# Pemanasan: ms=4142.121 baris_hasil=112
+# Hangat 1/10: ms=784.934 baris_hasil=112
+# Hangat 2/10: ms=620.582 baris_hasil=112
+# Hangat 3/10: ms=698.387 baris_hasil=112
+# Hangat 4/10: ms=695.690 baris_hasil=112
+# Hangat 5/10: ms=703.861 baris_hasil=112
+# Hangat 6/10: ms=675.344 baris_hasil=112
+# Hangat 7/10: ms=488.622 baris_hasil=112
+# Hangat 8/10: ms=443.712 baris_hasil=112
+# Hangat 9/10: ms=414.160 baris_hasil=112
+# Hangat 10/10: ms=459.537 baris_hasil=112
+# Tercatat 10 baris di results/q4.csv
+[ LULUS ] s4 parquet v0 hangat K1 jumlah kelompok v0: terbaca=112 target=112
+[ LULUS ] s4 parquet v0 hangat K2 isi v0 sama dengan f kali S1: selisih_kunci=0 selisih_nilai=0 faktor=100
+[ LULUS ] s4 parquet v0 hangat K3 parquet sama dengan delta: kelompok_parquet=112 kelompok_delta=112
+KESIMPULAN Q4: LULUS
+# Kode keluar 0
+# Tanggal UTC 2026-11-23T01:41:32.472774+00:00
+# Pelaksana Project Lead bersama asisten, peran Performance Analyst
+# Komit tidak tersedia di container
+# Perintah python benchmark/q4.py --skenario s4 --storage parquet --versi v0 --cache dingin --ulangan-ke 1 --catat --log docs/bukti/uas/Q4_v0_s4.log
+# UAS_ROOT=/glc/uas_demo
+# AGREGAT_ROOT=/glc/agregat_demo
+# REDIS_DB_UAS=3
+# SHA256 kode benchmark/q4.py d4c5e3958b44eeb84a7d05c1b2ed07e4f3ac0c3b00c83c523aa6804b3ae51278
+# SHA256 kode common/config.py 22cb881bad91b6719776052e32d3a1967dea8f423c740755cfc84903bbcd00de
+# SHA256 kode common/spark.py 15b1d111f361840bae69ca5fff26d0cf44ab3149b47e12efc86056d12000c02f
+# SHA256 kode benchmark/catat.py 76decc0dc98d8778302c87dfc38d111330ef1adb8ed03d6f063c177f3a64c8c1
+# Target hdfs://namenode:8020/glc/uas_demo/s4/parquet
+# Dingin ulangan_ke=1: ms=3838.900 baris_hasil=112
+# Tercatat 1 baris di results/q4.csv
+[ LULUS ] s4 parquet v0 dingin K1 jumlah kelompok v0: terbaca=112 target=112
+[ LULUS ] s4 parquet v0 dingin K2 isi v0 sama dengan f kali S1: selisih_kunci=0 selisih_nilai=0 faktor=100
+[ LULUS ] s4 parquet v0 dingin K3 parquet sama dengan delta: kelompok_parquet=112 kelompok_delta=112
+KESIMPULAN Q4: LULUS
+# Kode keluar 0
+# Tanggal UTC 2026-11-23T01:41:53.256859+00:00
+# Pelaksana Project Lead bersama asisten, peran Performance Analyst
+# Komit tidak tersedia di container
+# Perintah python benchmark/q4.py --skenario s4 --storage parquet --versi v0 --cache dingin --ulangan-ke 2 --catat --log docs/bukti/uas/Q4_v0_s4.log
+# UAS_ROOT=/glc/uas_demo
+# AGREGAT_ROOT=/glc/agregat_demo
+# REDIS_DB_UAS=3
+# SHA256 kode benchmark/q4.py d4c5e3958b44eeb84a7d05c1b2ed07e4f3ac0c3b00c83c523aa6804b3ae51278
+# SHA256 kode common/config.py 22cb881bad91b6719776052e32d3a1967dea8f423c740755cfc84903bbcd00de
+# SHA256 kode common/spark.py 15b1d111f361840bae69ca5fff26d0cf44ab3149b47e12efc86056d12000c02f
+# SHA256 kode benchmark/catat.py 76decc0dc98d8778302c87dfc38d111330ef1adb8ed03d6f063c177f3a64c8c1
+# Target hdfs://namenode:8020/glc/uas_demo/s4/parquet
+# Dingin ulangan_ke=2: ms=4383.073 baris_hasil=112
+# Tercatat 1 baris di results/q4.csv
+[ LULUS ] s4 parquet v0 dingin K1 jumlah kelompok v0: terbaca=112 target=112
+[ LULUS ] s4 parquet v0 dingin K2 isi v0 sama dengan f kali S1: selisih_kunci=0 selisih_nilai=0 faktor=100
+[ LULUS ] s4 parquet v0 dingin K3 parquet sama dengan delta: kelompok_parquet=112 kelompok_delta=112
+KESIMPULAN Q4: LULUS
+# Kode keluar 0
+# Tanggal UTC 2026-11-23T01:42:13.793933+00:00
+# Pelaksana Project Lead bersama asisten, peran Performance Analyst
+# Komit tidak tersedia di container
+# Perintah python benchmark/q4.py --skenario s4 --storage parquet --versi v0 --cache dingin --ulangan-ke 3 --catat --log docs/bukti/uas/Q4_v0_s4.log
+# UAS_ROOT=/glc/uas_demo
+# AGREGAT_ROOT=/glc/agregat_demo
+# REDIS_DB_UAS=3
+# SHA256 kode benchmark/q4.py d4c5e3958b44eeb84a7d05c1b2ed07e4f3ac0c3b00c83c523aa6804b3ae51278
+# SHA256 kode common/config.py 22cb881bad91b6719776052e32d3a1967dea8f423c740755cfc84903bbcd00de
+# SHA256 kode common/spark.py 15b1d111f361840bae69ca5fff26d0cf44ab3149b47e12efc86056d12000c02f
+# SHA256 kode benchmark/catat.py 76decc0dc98d8778302c87dfc38d111330ef1adb8ed03d6f063c177f3a64c8c1
+# Target hdfs://namenode:8020/glc/uas_demo/s4/parquet
+# Dingin ulangan_ke=3: ms=4088.707 baris_hasil=112
+# Tercatat 1 baris di results/q4.csv
+[ LULUS ] s4 parquet v0 dingin K1 jumlah kelompok v0: terbaca=112 target=112
+[ LULUS ] s4 parquet v0 dingin K2 isi v0 sama dengan f kali S1: selisih_kunci=0 selisih_nilai=0 faktor=100
+[ LULUS ] s4 parquet v0 dingin K3 parquet sama dengan delta: kelompok_parquet=112 kelompok_delta=112
+KESIMPULAN Q4: LULUS
+# Kode keluar 0

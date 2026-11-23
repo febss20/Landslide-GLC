@@ -1,0 +1,20 @@
+﻿# Tanggal UTC 2026-11-21T05:57:34Z
+# Pelaksana Project Lead bersama asisten, peran Data Collection Engineer
+# Komit fbcadd0d175bb2a9728b9ab37bb883afa5195905
+# Perintah python -B -m unittest -v tests.test_revisi
+# SHA256 kode scripts/data/revisi.py f082f3eb10e7e71d9d60fc0a8374a865b43118f7016289672a7c290284f4d3f8
+# SHA256 dokumen docs/hasil-revisi.md fd81b520f4b942bd741fe6b51abd352d1e28d2f7e8f4bdd8d59444d1e6e184f6
+# SHA256 uji tests/test_revisi.py 91739acbf031c693b07673a297374431abcae354a3dd3acbc0bbfa9f53569067
+test_daftar_putaran_dan_penolakan_terkumpul_r1_r2 (tests.test_revisi.UjiRevisiT4a) ... ok
+test_kolom_koreksi_hanya_event_id_tahun_dan_kolom_ubah (tests.test_revisi.UjiRevisiT4a) ... ok
+test_pembulatan_baku_seluruh_skenario_k1_sampai_k5 (tests.test_revisi.UjiRevisiT4a) ... ok
+test_periksa_dokumen_hasil_revisi_asli_lulus_k12 (tests.test_revisi.UjiRevisiT4a) ... ok
+test_periksa_dokumen_hasil_revisi_mendeteksi_kurang (tests.test_revisi.UjiRevisiT4a) ... ok
+test_validasi_akar_dan_jalur_log (tests.test_revisi.UjiRevisiT4a) ... ok
+System.Management.Automation.RemoteException
+----------------------------------------------------------------------
+Ran 6 tests in 0.009s
+System.Management.Automation.RemoteException
+OK
+KESIMPULAN T4a pengujian: LULUS
+# Kode keluar 0

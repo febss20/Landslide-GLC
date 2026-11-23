@@ -1,0 +1,27 @@
+# Tanggal UTC 2026-11-23T01:28:40.478606+00:00
+# Pelaksana Project Lead bersama asisten, peran Storage Engineer B
+# Komit tidak tersedia di container
+# Perintah python delta/muat_skenario.py --skenario s3 --ulangan 3 --catat --log docs/bukti/uas/T3b_s3.log
+# UAS_ROOT=/glc/uas_demo
+# AGREGAT_ROOT=/glc/agregat_demo
+# REDIS_DB_UAS=3
+# SHA256 kode delta/muat_skenario.py b790debfe70c70c85ffd2efd81d031d09a10a25c0af6bc9d17f42980a889e09f
+# SHA256 kode common/baca_csv.py c85780d063b74e682ee9a75fb08d996d1b2a06aa7beb1605db57cf07615b610c
+# SHA256 kode common/config.py 22cb881bad91b6719776052e32d3a1967dea8f423c740755cfc84903bbcd00de
+# SHA256 kode common/spark.py 15b1d111f361840bae69ca5fff26d0cf44ab3149b47e12efc86056d12000c02f
+# Sumber hdfs://namenode:8020/glc/uas_demo/s3/csv/data.csv
+# Tujuan hdfs://namenode:8020/glc/uas_demo/s3/delta
+# Ulangan 1/3: baris=551650 detik=13.315 baris_per_detik=41431.141
+# Ulangan 2/3: baris=551650 detik=6.584 baris_per_detik=83784.816
+# Ulangan 3/3: baris=551650 detik=5.503 baris_per_detik=100249.463
+[ LULUS ] s3 K1 jumlah baris: terbaca=551650 target=551650
+[ LULUS ] s3 K2 riwayat satu commit WRITE v0: [(0, 'WRITE')]
+[ LULUS ] s3 K3 skema 23 kolom: 23 kolom cocok nama, urutan, dan tipe
+[ LULUS ] s3 K4 partisi 21 tahun: distinct_tahun=21 folder_partisi=21
+[ LULUS ] s3 K5 isi sama dengan CSV sumber: tabel_minus_csv=0 csv_minus_tabel=0
+[ LULUS ] s3 K6 baris asli: baris_asli=11033 korban_asli=31061
+[ LULUS ] s3 K7 total korban: terbaca=1553050 target=1553050
+[ LULUS ] s3 K8 replikasi HDFS: healthy=True files=22 under_replicated=0 missing=0 corrupt=0
+[ LULUS ] s3 K9 L1 tercatat di results/load.csv: baris_sesuai=3 minimal=3 baris_cocok=True detik_positif=True
+KESIMPULAN T3b: LULUS
+# Kode keluar 0

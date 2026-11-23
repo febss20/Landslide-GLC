@@ -1,0 +1,9 @@
+# Tanggal UTC 2026-11-23T03:39:24.274891+00:00
+# Pelaksana Project Lead bersama asisten, peran Performance Analyst
+# Perintah python benchmark/periksa_uas.py --cek C47 --log docs/bukti/uas/Q6_periksa.log
+# Root D:\KULIAH\KULIAH Y4\BIGDATA\uji-readme-uas\longsor-glc-v2
+[ LULUS ] C47 kelengkapan 104 baris results/q6.csv: baris=104 kurang=[]
+[ LULUS ] C47 Delta sama dengan Parquet dan kolom persiapan sah: beda_dp=[] salah_prep=0 salah_ms=0
+STATUS IMPLEMENTASI: LULUS
+KESIMPULAN PERIKSA_UAS: LULUS
+# Kode keluar 0

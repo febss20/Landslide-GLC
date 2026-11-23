@@ -1,0 +1,271 @@
+# Tanggal 20 November 2026, Project Lead bersama asisten, peran DCE
+# Komit 288b4b322ad72b1a94d07fcf31244169614f8309 dengan perubahan T1 belum dikomit
+# Perintah docker compose exec -T -e UAS_ROOT=/glc/uas_plan -e AGREGAT_ROOT=/glc/agregat_plan -e REDIS_DB_UAS=2 spark python -B -m unittest tests.test_bersihkan
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/11/20 04:48:32 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+/usr/local/lib/python3.11/socket.py:789: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 52092), raddr=('127.0.0.1', 37999)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./usr/local/lib/python3.11/socket.py:789: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 54796), raddr=('127.0.0.1', 45915)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.11/socket.py:789: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 40952), raddr=('127.0.0.1', 39795)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.11/socket.py:789: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 50992), raddr=('127.0.0.1', 42893)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.11/socket.py:789: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 54068), raddr=('127.0.0.1', 45659)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+26/11/20 04:48:38 ERROR Executor: Exception in task 0.0 in stage 12.0 (TID 13)
+java.lang.IllegalArgumentException: Number of column in CSV header is not equal to number of fields in the schema:
+ Header length: 24, schema size: 23
+CSV file: file:///tmp/tmpo_szadho/rusak.csv
+	at org.apache.spark.sql.catalyst.csv.CSVHeaderChecker.$anonfun$checkHeaderColumnNames$2(CSVHeaderChecker.scala:95)
+	at org.apache.spark.sql.catalyst.csv.CSVHeaderChecker.$anonfun$checkHeaderColumnNames$2$adapted(CSVHeaderChecker.scala:91)
+	at scala.Option.foreach(Option.scala:407)
+	at org.apache.spark.sql.catalyst.csv.CSVHeaderChecker.checkHeaderColumnNames(CSVHeaderChecker.scala:91)
+	at org.apache.spark.sql.catalyst.csv.CSVHeaderChecker.checkHeaderColumnNames(CSVHeaderChecker.scala:114)
+	at org.apache.spark.sql.catalyst.csv.UnivocityParser$.$anonfun$parseStream$2(UnivocityParser.scala:406)
+	at org.apache.spark.sql.catalyst.csv.UnivocityParser$$anon$1.<init>(UnivocityParser.scala:422)
+	at org.apache.spark.sql.catalyst.csv.UnivocityParser$.convertStream(UnivocityParser.scala:418)
+	at org.apache.spark.sql.catalyst.csv.UnivocityParser$.parseStream(UnivocityParser.scala:408)
+	at org.apache.spark.sql.execution.datasources.csv.MultiLineCSVDataSource$.readFile(CSVDataSource.scala:184)
+	at org.apache.spark.sql.execution.datasources.csv.CSVFileFormat.$anonfun$buildReader$2(CSVFileFormat.scala:137)
+	at org.apache.spark.sql.execution.datasources.FileFormat$$anon$1.apply(FileFormat.scala:155)
+	at org.apache.spark.sql.execution.datasources.FileFormat$$anon$1.apply(FileFormat.scala:140)
+	at org.apache.spark.sql.execution.datasources.FileScanRDD$$anon$1.org$apache$spark$sql$execution$datasources$FileScanRDD$$anon$$readCurrentFile(FileScanRDD.scala:217)
+	at org.apache.spark.sql.execution.datasources.FileScanRDD$$anon$1.nextIterator(FileScanRDD.scala:279)
+	at org.apache.spark.sql.execution.datasources.FileScanRDD$$anon$1.hasNext(FileScanRDD.scala:129)
+	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460)
+	at org.apache.spark.sql.execution.SparkPlan.$anonfun$getByteArrayRdd$1(SparkPlan.scala:388)
+	at org.apache.spark.rdd.RDD.$anonfun$mapPartitionsInternal$2(RDD.scala:893)
+	at org.apache.spark.rdd.RDD.$anonfun$mapPartitionsInternal$2$adapted(RDD.scala:893)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
+	at org.apache.spark.scheduler.ResultTask.runTask(ResultTask.scala:93)
+	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:166)
+	at org.apache.spark.scheduler.Task.run(Task.scala:141)
+	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:620)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61)
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:623)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+26/11/20 04:48:38 ERROR TaskSetManager: Task 0 in stage 12.0 failed 1 times; aborting job
+./usr/local/lib/python3.11/socket.py:789: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 35220), raddr=('127.0.0.1', 41799)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.11/socket.py:789: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 55406), raddr=('127.0.0.1', 40947)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.11/socket.py:789: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 56072), raddr=('127.0.0.1', 34715)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./usr/local/lib/python3.11/socket.py:789: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 52342), raddr=('127.0.0.1', 36815)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.11/socket.py:789: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 43602), raddr=('127.0.0.1', 36755)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.11/socket.py:789: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 40102), raddr=('127.0.0.1', 34409)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./usr/local/lib/python3.11/socket.py:789: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 59094), raddr=('127.0.0.1', 38081)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.11/socket.py:789: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 48760), raddr=('127.0.0.1', 34185)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.
+----------------------------------------------------------------------
+Ran 5 tests in 12.341s
+
+OK
+
+# Kode keluar 0
+# Perintah docker compose exec -T -e UAS_ROOT=/glc/uas_plan -e AGREGAT_ROOT=/glc/agregat_plan -e REDIS_DB_UAS=2 spark python -B scripts/bersihkan.py --log docs/bukti/uas/T1_s1.log
+# Tanggal UTC 2026-11-20T04:48:43.438355+00:00
+# Pelaksana Project Lead bersama asisten, tugas Data Collection Engineer
+# Komit lihat kepala log pengujian host
+# Perintah scripts/bersihkan.py --log docs/bukti/uas/T1_s1.log
+# SHA256 common/baca_csv.py 3897041c866cc17b2bd69a5c429783cb1502b3cc59676f757e16b82de731ca9b
+# SHA256 scripts/bersihkan.py a626d3cadc79650cdced9439b08ea42103a6ae12eb97d2120c8f9d54ea3f9dee
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/11/20 04:48:45 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[ LULUS ] K1 baris: 11033
+[ LULUS ] K2 header: ['event_id', 'event_date', 'tahun', 'bulan', 'event_title', 'event_description', 'landslide_category', 'landslide_trigger', 'landslide_size', 'landslide_setting', 'fatality_count', 'injury_count', 'country_name', 'country_code', 'admin_division_name', 'location_accuracy', 'latitude', 'longitude', 'storm_name', 'source_name', 'event_import_source', 'is_synthetic', 'source_event_id']
+[ LULUS ] K3 event_id: 11033
+[ LULUS ] K4 tanggal: 2008-08-01 00:00:00
+[ LULUS ] K5 tahun: {'1988': 1, '1993': 1, '1995': 1, '1996': 2, '1997': 10, '1998': 12, '2003': 2, '2004': 1, '2005': 2, '2006': 13, '2007': 412, '2008': 553, '2009': 423, '2010': 1536, '2011': 1324, '2012': 794, '2013': 1132, '2014': 1035, '2015': 1341, '2016': 1183, '2017': 1255}
+[ LULUS ] K6 bulan: {'1': 968, '2': 805, '3': 987, '4': 843, '5': 796, '6': 988, '7': 1294, '8': 1149, '9': 887, '10': 736, '11': 643, '12': 937}
+[ LULUS ] K7 kosong: {'event_id': 0, 'event_date': 0, 'tahun': 0, 'bulan': 0, 'event_title': 0, 'event_description': 862, 'landslide_category': 1, 'landslide_trigger': 23, 'landslide_size': 9, 'landslide_setting': 69, 'fatality_count': 1385, 'injury_count': 5674, 'country_name': 1562, 'country_code': 1562, 'admin_division_name': 1637, 'location_accuracy': 2, 'latitude': 0, 'longitude': 0, 'storm_name': 10456, 'source_name': 0, 'event_import_source': 1563, 'is_synthetic': 0, 'source_event_id': 0}
+[ LULUS ] K8 korban dan cedera: (9648, 31061, 5359)
+[ LULUS ] K9 sintetis: 11033
+[ LULUS ] K10 teks dan multiline: ([], ['10276', '10568', '10799', '10979', '4713', '7148', '955'])
+KESIMPULAN T1: LULUS
+
+# Kode keluar 0
+
+# Perintah docker compose exec -T -e UAS_ROOT=/glc/uas_plan -e AGREGAT_ROOT=/glc/agregat_plan -e REDIS_DB_UAS=2 spark python -B -
+from pathlib import Path
+import csv, io, hashlib
+from scripts.bersihkan import periksa_csv
+p=Path("data/generated/s1.csv")
+asli=p.read_bytes()
+try:
+    rows=list(csv.reader(io.StringIO(asli.decode("utf-8"), newline="")))
+    with p.open("w",encoding="utf-8",newline="") as f:
+        csv.writer(f,lineterminator="\n").writerows(rows[:-1])
+    hasil=periksa_csv(p,"data/raw/Global_Landslide_Catalog_Export_rows.csv")
+    for n,ok,r in hasil:
+        if n.startswith(("K1 ","K3 ")): print(n, "LULUS" if ok else "GAGAL", r)
+    assert not hasil[0][1] and not hasil[2][1]
+finally:
+    p.write_bytes(asli)
+print("Pemulihan byte",p.read_bytes()==asli)
+assert all(ok for _,ok,_ in periksa_csv(p,"data/raw/Global_Landslide_Catalog_Export_rows.csv"))
+print("Pemeriksaan setelah pemulihan LULUS")
+print("Ukuran byte",p.stat().st_size,"SHA256",hashlib.sha256(asli).hexdigest())
+
+K1 baris GAGAL 11032
+K3 event_id GAGAL 11032
+Pemulihan byte True
+Pemeriksaan setelah pemulihan LULUS
+Ukuran byte 6060311 SHA256 a309b5a89e01c4a942cd32177db49052212d4e86e3c12cb6ab5eb286efba6bab
+
+# Kode keluar 0
+
+# Perintah docker compose exec -T -e UAS_ROOT=/glc/uas_plan -e AGREGAT_ROOT=/glc/agregat_plan -e REDIS_DB_UAS=2 spark python -B scripts/bersihkan.py
+[ GAGAL ] Keluaran sudah ada, gunakan --muat-ulang
+
+# Kode keluar 2
+
+# Perintah docker compose exec -T -e UAS_ROOT=/glc/uas_plan -e AGREGAT_ROOT=/glc/agregat_plan -e REDIS_DB_UAS=2 spark python -B scripts/bersihkan.py --muat-ulang --log docs/bukti/uas/T1_s1.log
+# Tanggal UTC 2026-11-20T04:49:18.601306+00:00
+# Pelaksana Project Lead bersama asisten, tugas Data Collection Engineer
+# Komit lihat kepala log pengujian host
+# Perintah scripts/bersihkan.py --muat-ulang --log docs/bukti/uas/T1_s1.log
+# SHA256 common/baca_csv.py 3897041c866cc17b2bd69a5c429783cb1502b3cc59676f757e16b82de731ca9b
+# SHA256 scripts/bersihkan.py a626d3cadc79650cdced9439b08ea42103a6ae12eb97d2120c8f9d54ea3f9dee
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/11/20 04:49:20 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[ LULUS ] K1 baris: 11033
+[ LULUS ] K2 header: ['event_id', 'event_date', 'tahun', 'bulan', 'event_title', 'event_description', 'landslide_category', 'landslide_trigger', 'landslide_size', 'landslide_setting', 'fatality_count', 'injury_count', 'country_name', 'country_code', 'admin_division_name', 'location_accuracy', 'latitude', 'longitude', 'storm_name', 'source_name', 'event_import_source', 'is_synthetic', 'source_event_id']
+[ LULUS ] K3 event_id: 11033
+[ LULUS ] K4 tanggal: 2008-08-01 00:00:00
+[ LULUS ] K5 tahun: {'1988': 1, '1993': 1, '1995': 1, '1996': 2, '1997': 10, '1998': 12, '2003': 2, '2004': 1, '2005': 2, '2006': 13, '2007': 412, '2008': 553, '2009': 423, '2010': 1536, '2011': 1324, '2012': 794, '2013': 1132, '2014': 1035, '2015': 1341, '2016': 1183, '2017': 1255}
+[ LULUS ] K6 bulan: {'1': 968, '2': 805, '3': 987, '4': 843, '5': 796, '6': 988, '7': 1294, '8': 1149, '9': 887, '10': 736, '11': 643, '12': 937}
+[ LULUS ] K7 kosong: {'event_id': 0, 'event_date': 0, 'tahun': 0, 'bulan': 0, 'event_title': 0, 'event_description': 862, 'landslide_category': 1, 'landslide_trigger': 23, 'landslide_size': 9, 'landslide_setting': 69, 'fatality_count': 1385, 'injury_count': 5674, 'country_name': 1562, 'country_code': 1562, 'admin_division_name': 1637, 'location_accuracy': 2, 'latitude': 0, 'longitude': 0, 'storm_name': 10456, 'source_name': 0, 'event_import_source': 1563, 'is_synthetic': 0, 'source_event_id': 0}
+[ LULUS ] K8 korban dan cedera: (9648, 31061, 5359)
+[ LULUS ] K9 sintetis: 11033
+[ LULUS ] K10 teks dan multiline: ([], ['10276', '10568', '10799', '10979', '4713', '7148', '955'])
+KESIMPULAN T1: LULUS
+
+# Kode keluar 0
+
+# Perintah docker compose exec -T -e UAS_ROOT=/glc/uas_plan -e AGREGAT_ROOT=/glc/agregat_plan -e REDIS_DB_UAS=2 spark python -B -m unittest discover -s tests
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/11/20 04:49:32 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+/usr/local/lib/python3.11/socket.py:789: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 58012), raddr=('127.0.0.1', 34433)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./usr/local/lib/python3.11/socket.py:789: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 34340), raddr=('127.0.0.1', 43385)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.11/socket.py:789: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 50608), raddr=('127.0.0.1', 37257)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.11/socket.py:789: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 46026), raddr=('127.0.0.1', 40671)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.11/socket.py:789: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 35316), raddr=('127.0.0.1', 46577)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+26/11/20 04:49:39 ERROR Executor: Exception in task 0.0 in stage 12.0 (TID 13)
+java.lang.IllegalArgumentException: Number of column in CSV header is not equal to number of fields in the schema:
+ Header length: 24, schema size: 23
+CSV file: file:///tmp/tmpskz3mx6n/rusak.csv
+	at org.apache.spark.sql.catalyst.csv.CSVHeaderChecker.$anonfun$checkHeaderColumnNames$2(CSVHeaderChecker.scala:95)
+	at org.apache.spark.sql.catalyst.csv.CSVHeaderChecker.$anonfun$checkHeaderColumnNames$2$adapted(CSVHeaderChecker.scala:91)
+	at scala.Option.foreach(Option.scala:407)
+	at org.apache.spark.sql.catalyst.csv.CSVHeaderChecker.checkHeaderColumnNames(CSVHeaderChecker.scala:91)
+	at org.apache.spark.sql.catalyst.csv.CSVHeaderChecker.checkHeaderColumnNames(CSVHeaderChecker.scala:114)
+	at org.apache.spark.sql.catalyst.csv.UnivocityParser$.$anonfun$parseStream$2(UnivocityParser.scala:406)
+	at org.apache.spark.sql.catalyst.csv.UnivocityParser$$anon$1.<init>(UnivocityParser.scala:422)
+	at org.apache.spark.sql.catalyst.csv.UnivocityParser$.convertStream(UnivocityParser.scala:418)
+	at org.apache.spark.sql.catalyst.csv.UnivocityParser$.parseStream(UnivocityParser.scala:408)
+	at org.apache.spark.sql.execution.datasources.csv.MultiLineCSVDataSource$.readFile(CSVDataSource.scala:184)
+	at org.apache.spark.sql.execution.datasources.csv.CSVFileFormat.$anonfun$buildReader$2(CSVFileFormat.scala:137)
+	at org.apache.spark.sql.execution.datasources.FileFormat$$anon$1.apply(FileFormat.scala:155)
+	at org.apache.spark.sql.execution.datasources.FileFormat$$anon$1.apply(FileFormat.scala:140)
+	at org.apache.spark.sql.execution.datasources.FileScanRDD$$anon$1.org$apache$spark$sql$execution$datasources$FileScanRDD$$anon$$readCurrentFile(FileScanRDD.scala:217)
+	at org.apache.spark.sql.execution.datasources.FileScanRDD$$anon$1.nextIterator(FileScanRDD.scala:279)
+	at org.apache.spark.sql.execution.datasources.FileScanRDD$$anon$1.hasNext(FileScanRDD.scala:129)
+	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460)
+	at org.apache.spark.sql.execution.SparkPlan.$anonfun$getByteArrayRdd$1(SparkPlan.scala:388)
+	at org.apache.spark.rdd.RDD.$anonfun$mapPartitionsInternal$2(RDD.scala:893)
+	at org.apache.spark.rdd.RDD.$anonfun$mapPartitionsInternal$2$adapted(RDD.scala:893)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
+	at org.apache.spark.scheduler.ResultTask.runTask(ResultTask.scala:93)
+	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:166)
+	at org.apache.spark.scheduler.Task.run(Task.scala:141)
+	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:620)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61)
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:623)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+26/11/20 04:49:39 ERROR TaskSetManager: Task 0 in stage 12.0 failed 1 times; aborting job
+./usr/local/lib/python3.11/socket.py:789: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 32832), raddr=('127.0.0.1', 44893)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.11/socket.py:789: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 33362), raddr=('127.0.0.1', 44305)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.11/socket.py:789: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 42338), raddr=('127.0.0.1', 33299)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./usr/local/lib/python3.11/socket.py:789: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 59620), raddr=('127.0.0.1', 36977)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.11/socket.py:789: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 57612), raddr=('127.0.0.1', 41361)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.11/socket.py:789: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 39458), raddr=('127.0.0.1', 41249)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./usr/local/lib/python3.11/socket.py:789: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 47526), raddr=('127.0.0.1', 38669)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.11/socket.py:789: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 39228), raddr=('127.0.0.1', 33663)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+...................ssssssssss.........................................................................................................
+----------------------------------------------------------------------
+Ran 138 tests in 32.865s
+
+OK (skipped=10)
+
+# Kode keluar 0
+
+# SHA256 keluaran setelah muat ulang a309b5a89e01c4a942cd32177db49052212d4e86e3c12cb6ab5eb286efba6bab
+# Ukuran byte 6060311
+# Perintah docker compose exec -T redis redis-cli -n 0 DBSIZE
+11035
+# Kode keluar 0
+# Perintah docker compose exec -T redis redis-cli -n 1 DBSIZE
+0
+# Kode keluar 0

@@ -1,0 +1,45 @@
+# Tanggal UTC 2026-11-23T03:27:53.087507+00:00
+# Pelaksana Project Lead bersama asisten, peran Performance Analyst
+# Komit tidak tersedia di container
+# Perintah python parquet/revisi.py --skenario s1 --putaran semua --varian terkumpul --tabel q5_terkumpul --catat --log docs/bukti/uas/Q5_terkumpul_parquet_s1.log
+# UAS_ROOT=/glc/uas_demo
+# AGREGAT_ROOT=/glc/agregat_demo
+# REDIS_DB_UAS=3
+# SHA256 kode parquet/revisi.py 157f8b5cbffe26cded5a9dc33856486ec29553bbdd6b6a11fa716e421f85642e
+# SHA256 kode parquet/salin_versi.py 1b188cc78923f102aeb8b5cdde0fc0bc600ab39df90090855225d7cdbeafdf48
+# SHA256 kode common/config.py 22cb881bad91b6719776052e32d3a1967dea8f423c740755cfc84903bbcd00de
+# SHA256 kode common/kolom.py fb9a0cc8b9f1e71884bf2a3f808e8504393deb9e3be49146bdd74c52244ef3ef
+# SHA256 kode common/spark.py 15b1d111f361840bae69ca5fff26d0cf44ab3149b47e12efc86056d12000c02f
+# Target hdfs://namenode:8020/glc/uas_demo/s1/q5_terkumpul/parquet varian=terkumpul tabel=q5_terkumpul putaran=r1,r2,r3,r4,r5 catat=True
+# s1 parquet r1 (terkumpul): tahun_kena=7 baris_koreksi=1508 baris_partisi_ulang=7556 file+=7 file-=7 detik=2.413
+# s1 parquet r2 (terkumpul): tahun_kena=8 baris_koreksi=90 baris_partisi_ulang=7209 file+=8 file-=8 detik=1.626
+# s1 parquet r3 (terkumpul): tahun_kena=1 baris_koreksi=110 baris_partisi_ulang=1536 file+=1 file-=1 detik=0.637
+# s1 parquet r4 (terkumpul): tahun_kena=1 baris_koreksi=552 baris_partisi_ulang=1536 file+=1 file-=1 detik=0.587
+# s1 parquet r5 (terkumpul): tahun_kena=1 baris_koreksi=1103 baris_partisi_ulang=1536 file+=1 file-=1 detik=0.527
+[ LULUS ] s1 Q5-K2 r1 baris koreksi sama dengan T4a: koreksi=1508 target=1508
+[ LULUS ] s1 Q5-K3 r1 file ditambah dan dihapus positif: file_ditambah=7 file_dihapus=7
+[ LULUS ] s1 K3 r1 partisi lain tidak disentuh: partisi_lain=14 mtime_tetap=True
+[ LULUS ] s1 K4 r1 jalur antara bersih: antara_bersih=True
+[ LULUS ] s1 Q5-K2 r2 baris koreksi sama dengan T4a: koreksi=90 target=90
+[ LULUS ] s1 Q5-K3 r2 file ditambah dan dihapus positif: file_ditambah=8 file_dihapus=8
+[ LULUS ] s1 K3 r2 partisi lain tidak disentuh: partisi_lain=13 mtime_tetap=True
+[ LULUS ] s1 K4 r2 jalur antara bersih: antara_bersih=True
+[ LULUS ] s1 Q5-K2 r3 baris koreksi sama dengan T4a: koreksi=110 target=110
+[ LULUS ] s1 Q5-K3 r3 file ditambah dan dihapus positif: file_ditambah=1 file_dihapus=1
+[ LULUS ] s1 K3 r3 partisi lain tidak disentuh: partisi_lain=20 mtime_tetap=True
+[ LULUS ] s1 K4 r3 jalur antara bersih: antara_bersih=True
+[ LULUS ] s1 Q5-K4 r3 terkumpul hanya satu partisi tahun=2010: tahun_terkena=[2010] file_dihapus=1 file_tahun_2010=1
+[ LULUS ] s1 Q5-K2 r4 baris koreksi sama dengan T4a: koreksi=552 target=552
+[ LULUS ] s1 Q5-K3 r4 file ditambah dan dihapus positif: file_ditambah=1 file_dihapus=1
+[ LULUS ] s1 K3 r4 partisi lain tidak disentuh: partisi_lain=20 mtime_tetap=True
+[ LULUS ] s1 K4 r4 jalur antara bersih: antara_bersih=True
+[ LULUS ] s1 Q5-K4 r4 terkumpul hanya satu partisi tahun=2010: tahun_terkena=[2010] file_dihapus=1 file_tahun_2010=1
+[ LULUS ] s1 Q5-K2 r5 baris koreksi sama dengan T4a: koreksi=1103 target=1103
+[ LULUS ] s1 Q5-K3 r5 file ditambah dan dihapus positif: file_ditambah=1 file_dihapus=1
+[ LULUS ] s1 K3 r5 partisi lain tidak disentuh: partisi_lain=20 mtime_tetap=True
+[ LULUS ] s1 K4 r5 jalur antara bersih: antara_bersih=True
+[ LULUS ] s1 Q5-K4 r5 terkumpul hanya satu partisi tahun=2010: tahun_terkena=[2010] file_dihapus=1 file_tahun_2010=1
+[ LULUS ] s1 K2 jumlah baris Parquet sesudah R5 tetap 11.033 x f: baris=11033 target=11033
+[ LULUS ] s1 K1 exceptAll dua arah antara Parquet sesudah R5 dan Delta v5: parquet_minus_delta=0 delta_minus_parquet=0
+KESIMPULAN T4c: LULUS
+# Kode keluar 0

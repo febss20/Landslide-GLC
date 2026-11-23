@@ -1,0 +1,20 @@
+# Tanggal UTC 2026-11-23T02:00:52.546459+00:00
+# Pelaksana Project Lead bersama asisten, peran Performance Analyst
+# Komit tidak tersedia di container
+# Perintah python parquet/salin_versi.py --skenario s3 --catat --log docs/bukti/uas/Q6_salin_s3.log
+# UAS_ROOT=/glc/uas_demo
+# AGREGAT_ROOT=/glc/agregat_demo
+# REDIS_DB_UAS=3
+# SHA256 kode parquet/salin_versi.py 1b188cc78923f102aeb8b5cdde0fc0bc600ab39df90090855225d7cdbeafdf48
+# SHA256 kode common/config.py 22cb881bad91b6719776052e32d3a1967dea8f423c740755cfc84903bbcd00de
+# SHA256 kode common/kolom.py fb9a0cc8b9f1e71884bf2a3f808e8504393deb9e3be49146bdd74c52244ef3ef
+# SHA256 kode common/spark.py 15b1d111f361840bae69ca5fff26d0cf44ab3149b47e12efc86056d12000c02f
+# Sumber hdfs://namenode:8020/glc/uas_demo/s3/parquet -> Tujuan hdfs://namenode:8020/glc/uas_demo/s3/parquet_salinan_v2
+# Status _putaran Parquet sumber: r2
+# Salinan selesai: persiapan_detik=0.583 persiapan_byte=18178864 sumber_byte=18178864 jumlah_file=23
+# Metadata ditulis ke hdfs://namenode:8020/glc/uas_demo/s3/parquet_salinan_v2/_persiapan.json
+[ LULUS ] s3 jumlah baris salinan v2: baris=551650 target=551650
+[ LULUS ] s3 persiapan_byte sama dengan byte sumber r2: persiapan_byte=18178864 sumber_byte=18178864
+[ LULUS ] s3 salinan Parquet v2 identik dengan Delta versionAsOf 2: parquet_minus_delta=0 delta_minus_parquet=0
+KESIMPULAN salin_versi: LULUS
+# Kode keluar 0

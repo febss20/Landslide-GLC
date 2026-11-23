@@ -1,0 +1,94 @@
+# Tanggal UTC 2026-11-23T02:25:18.188389+00:00
+# Pelaksana Project Lead bersama asisten, peran Performance Analyst
+# Komit tidak tersedia di container
+# Perintah python parquet/time_travel.py --skenario s4 --cache hangat --catat --log docs/bukti/uas/Q6_parquet_s4.log
+# UAS_ROOT=/glc/uas_demo
+# AGREGAT_ROOT=/glc/agregat_demo
+# REDIS_DB_UAS=3
+# SHA256 kode parquet/time_travel.py d7f37bcffabbc09c62cdc97edc9c224bf45efd48085e254d01cd170a7285146f
+# SHA256 kode parquet/salin_versi.py 1b188cc78923f102aeb8b5cdde0fc0bc600ab39df90090855225d7cdbeafdf48
+# SHA256 kode common/config.py 22cb881bad91b6719776052e32d3a1967dea8f423c740755cfc84903bbcd00de
+# SHA256 kode common/kolom.py fb9a0cc8b9f1e71884bf2a3f808e8504393deb9e3be49146bdd74c52244ef3ef
+# SHA256 kode common/spark.py 15b1d111f361840bae69ca5fff26d0cf44ab3149b47e12efc86056d12000c02f
+# Sumber lama=hdfs://namenode:8020/glc/uas_demo/s4/parquet_salinan_v2 baru=hdfs://namenode:8020/glc/uas_demo/s4/parquet cache=hangat catat=True
+# Metadata persiapan: persiapan_detik=0.565 persiapan_byte=33300011
+# Pemanasan: ms=9998.389 selisih_korban=48288 baris_berubah=169516
+# Hangat 1/10: ms=5741.343 selisih_korban=48288 baris_berubah=169516
+# Hangat 2/10: ms=4578.682 selisih_korban=48288 baris_berubah=169516
+# Hangat 3/10: ms=4475.844 selisih_korban=48288 baris_berubah=169516
+# Hangat 4/10: ms=4355.619 selisih_korban=48288 baris_berubah=169516
+# Hangat 5/10: ms=4229.724 selisih_korban=48288 baris_berubah=169516
+# Hangat 6/10: ms=4252.377 selisih_korban=48288 baris_berubah=169516
+# Hangat 7/10: ms=4119.026 selisih_korban=48288 baris_berubah=169516
+# Hangat 8/10: ms=4145.937 selisih_korban=48288 baris_berubah=169516
+# Hangat 9/10: ms=3863.918 selisih_korban=48288 baris_berubah=169516
+# Hangat 10/10: ms=4306.496 selisih_korban=48288 baris_berubah=169516
+[ LULUS ] s4 K1 Parquet sama dengan Delta: parquet=(48288,169516) delta=(48288,169516)
+[ LULUS ] s4 K2 nilai selisih_korban dan baris_berubah cocok koreksi R3..R5: selisih_korban=48288 (target 48288) baris_berubah=169516 (target 169516)
+[ LULUS ] s4 K4 persiapan_byte dan persiapan_detik positif: persiapan_byte=33300011 persiapan_detik=0.565
+# Ditulis 10 baris ke results/q6.csv
+KESIMPULAN Q6 parquet: LULUS
+# Kode keluar 0
+# Tanggal UTC 2026-11-23T02:27:18.312317+00:00
+# Pelaksana Project Lead bersama asisten, peran Performance Analyst
+# Komit tidak tersedia di container
+# Perintah python parquet/time_travel.py --skenario s4 --cache dingin --ulangan-ke 1 --catat --log docs/bukti/uas/Q6_parquet_s4.log
+# UAS_ROOT=/glc/uas_demo
+# AGREGAT_ROOT=/glc/agregat_demo
+# REDIS_DB_UAS=3
+# SHA256 kode parquet/time_travel.py d7f37bcffabbc09c62cdc97edc9c224bf45efd48085e254d01cd170a7285146f
+# SHA256 kode parquet/salin_versi.py 1b188cc78923f102aeb8b5cdde0fc0bc600ab39df90090855225d7cdbeafdf48
+# SHA256 kode common/config.py 22cb881bad91b6719776052e32d3a1967dea8f423c740755cfc84903bbcd00de
+# SHA256 kode common/kolom.py fb9a0cc8b9f1e71884bf2a3f808e8504393deb9e3be49146bdd74c52244ef3ef
+# SHA256 kode common/spark.py 15b1d111f361840bae69ca5fff26d0cf44ab3149b47e12efc86056d12000c02f
+# Sumber lama=hdfs://namenode:8020/glc/uas_demo/s4/parquet_salinan_v2 baru=hdfs://namenode:8020/glc/uas_demo/s4/parquet cache=dingin catat=True
+# Metadata persiapan: persiapan_detik=0.565 persiapan_byte=33300011
+# Dingin ulangan_ke=1: ms=9667.973 selisih_korban=48288 baris_berubah=169516
+[ LULUS ] s4 K1 Parquet sama dengan Delta: parquet=(48288,169516) delta=(48288,169516)
+[ LULUS ] s4 K2 nilai selisih_korban dan baris_berubah cocok koreksi R3..R5: selisih_korban=48288 (target 48288) baris_berubah=169516 (target 169516)
+[ LULUS ] s4 K4 persiapan_byte dan persiapan_detik positif: persiapan_byte=33300011 persiapan_detik=0.565
+# Ditulis 1 baris ke results/q6.csv
+KESIMPULAN Q6 parquet: LULUS
+# Kode keluar 0
+# Tanggal UTC 2026-11-23T02:28:32.827605+00:00
+# Pelaksana Project Lead bersama asisten, peran Performance Analyst
+# Komit tidak tersedia di container
+# Perintah python parquet/time_travel.py --skenario s4 --cache dingin --ulangan-ke 2 --catat --log docs/bukti/uas/Q6_parquet_s4.log
+# UAS_ROOT=/glc/uas_demo
+# AGREGAT_ROOT=/glc/agregat_demo
+# REDIS_DB_UAS=3
+# SHA256 kode parquet/time_travel.py d7f37bcffabbc09c62cdc97edc9c224bf45efd48085e254d01cd170a7285146f
+# SHA256 kode parquet/salin_versi.py 1b188cc78923f102aeb8b5cdde0fc0bc600ab39df90090855225d7cdbeafdf48
+# SHA256 kode common/config.py 22cb881bad91b6719776052e32d3a1967dea8f423c740755cfc84903bbcd00de
+# SHA256 kode common/kolom.py fb9a0cc8b9f1e71884bf2a3f808e8504393deb9e3be49146bdd74c52244ef3ef
+# SHA256 kode common/spark.py 15b1d111f361840bae69ca5fff26d0cf44ab3149b47e12efc86056d12000c02f
+# Sumber lama=hdfs://namenode:8020/glc/uas_demo/s4/parquet_salinan_v2 baru=hdfs://namenode:8020/glc/uas_demo/s4/parquet cache=dingin catat=True
+# Metadata persiapan: persiapan_detik=0.565 persiapan_byte=33300011
+# Dingin ulangan_ke=2: ms=10692.932 selisih_korban=48288 baris_berubah=169516
+[ LULUS ] s4 K1 Parquet sama dengan Delta: parquet=(48288,169516) delta=(48288,169516)
+[ LULUS ] s4 K2 nilai selisih_korban dan baris_berubah cocok koreksi R3..R5: selisih_korban=48288 (target 48288) baris_berubah=169516 (target 169516)
+[ LULUS ] s4 K4 persiapan_byte dan persiapan_detik positif: persiapan_byte=33300011 persiapan_detik=0.565
+# Ditulis 1 baris ke results/q6.csv
+KESIMPULAN Q6 parquet: LULUS
+# Kode keluar 0
+# Tanggal UTC 2026-11-23T02:29:49.076420+00:00
+# Pelaksana Project Lead bersama asisten, peran Performance Analyst
+# Komit tidak tersedia di container
+# Perintah python parquet/time_travel.py --skenario s4 --cache dingin --ulangan-ke 3 --catat --log docs/bukti/uas/Q6_parquet_s4.log
+# UAS_ROOT=/glc/uas_demo
+# AGREGAT_ROOT=/glc/agregat_demo
+# REDIS_DB_UAS=3
+# SHA256 kode parquet/time_travel.py d7f37bcffabbc09c62cdc97edc9c224bf45efd48085e254d01cd170a7285146f
+# SHA256 kode parquet/salin_versi.py 1b188cc78923f102aeb8b5cdde0fc0bc600ab39df90090855225d7cdbeafdf48
+# SHA256 kode common/config.py 22cb881bad91b6719776052e32d3a1967dea8f423c740755cfc84903bbcd00de
+# SHA256 kode common/kolom.py fb9a0cc8b9f1e71884bf2a3f808e8504393deb9e3be49146bdd74c52244ef3ef
+# SHA256 kode common/spark.py 15b1d111f361840bae69ca5fff26d0cf44ab3149b47e12efc86056d12000c02f
+# Sumber lama=hdfs://namenode:8020/glc/uas_demo/s4/parquet_salinan_v2 baru=hdfs://namenode:8020/glc/uas_demo/s4/parquet cache=dingin catat=True
+# Metadata persiapan: persiapan_detik=0.565 persiapan_byte=33300011
+# Dingin ulangan_ke=3: ms=10673.299 selisih_korban=48288 baris_berubah=169516
+[ LULUS ] s4 K1 Parquet sama dengan Delta: parquet=(48288,169516) delta=(48288,169516)
+[ LULUS ] s4 K2 nilai selisih_korban dan baris_berubah cocok koreksi R3..R5: selisih_korban=48288 (target 48288) baris_berubah=169516 (target 169516)
+[ LULUS ] s4 K4 persiapan_byte dan persiapan_detik positif: persiapan_byte=33300011 persiapan_detik=0.565
+# Ditulis 1 baris ke results/q6.csv
+KESIMPULAN Q6 parquet: LULUS
+# Kode keluar 0

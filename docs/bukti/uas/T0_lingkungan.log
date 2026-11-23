@@ -1,0 +1,154 @@
+# Tanggal 20 November 2026
+# Pelaksana Project Lead bersama asisten
+# Komit sumber 8eed491ff89f583f8f6f0388a214e1d96fe2a42a, perubahan T0 belum dikomit
+# Log persiapan dan verifikasi T0, tanpa angka kinerja
+# Perintah docker info dan docker compose version
+29.1.3 CPU=12 RAM_byte=16574578688
+Docker Compose version v2.40.3-desktop.1
+# Perintah pengukuran host Get-CimInstance
+
+Model               : ASUS TUF Dash F15 FX517ZC_FX517ZC
+TotalPhysicalMemory : 33962700800
+
+
+
+Name                      : 12th Gen Intel(R) Core(TM) i5-12450H
+NumberOfCores             : 8
+NumberOfLogicalProcessors : 12
+
+
+
+Caption : Microsoft Windows 11 Home Single Language
+Version : 10.0.26300
+
+
+
+DeviceID         Size    FreeSpace
+--------         ----    ---------
+C:       475145793536  46842077184
+D:       314853814272  73672228864
+E:       172292902912 102094061568
+
+
+
+# Perintah docker compose ps -a
+NAME                 IMAGE                 COMMAND                  SERVICE    CREATED          STATUS                    PORTS
+glc-uts-datanode-1   apache/hadoop:3.3.6   "/usr/local/bin/dumbâ€¦"   datanode   21 seconds ago   Up 20 seconds             
+glc-uts-namenode-1   apache/hadoop:3.3.6   "/usr/local/bin/dumbâ€¦"   namenode   23 seconds ago   Up 20 seconds (healthy)   0.0.0.0:9870->9870/tcp, [::]:9870->9870/tcp
+glc-uts-redis-1      redis:7               "docker-entrypoint.sâ€¦"   redis      23 seconds ago   Up 20 seconds (healthy)   0.0.0.0:6379->6379/tcp, [::]:6379->6379/tcp
+glc-uts-spark-1      glc-uts-spark         "sleep infinity"         spark      21 seconds ago   Up 15 seconds             0.0.0.0:4040->4040/tcp, [::]:4040->4040/tcp
+
+# Kode keluar 0
+
+# Perintah docker compose exec -T namenode hdfs dfs -ls /glc
+ls: `/glc': No such file or directory
+
+# Kode keluar 1
+
+# Perintah docker compose exec -T redis redis-cli -n 0 DBSIZE
+11035
+
+# Kode keluar 0
+
+# Perintah docker compose exec -T redis redis-cli -n 1 DBSIZE
+0
+
+# Kode keluar 0
+
+# Perintah docker compose exec -T -e UAS_ROOT=/glc/uas_plan -e AGREGAT_ROOT=/glc/agregat_plan -e REDIS_DB_UAS=2 spark python -B -m unittest tests.test_t0
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.003s
+
+OK
+
+# Kode keluar 0
+
+# Perintah docker compose exec -T -e UAS_ROOT=/glc/uas_plan -e AGREGAT_ROOT=/glc/agregat_plan -e REDIS_DB_UAS=2 spark python -B benchmark/periksa_uas.py --cek C01
+[ LULUS ] C01 urutan kolom: ['event_id', 'event_date', 'tahun', 'bulan', 'event_title', 'event_description', 'landslide_category', 'landslide_trigger', 'landslide_size', 'landslide_setting', 'fatality_count', 'injury_count', 'country_name', 'country_code', 'admin_division_name', 'location_accuracy', 'latitude', 'longitude', 'storm_name', 'source_name', 'event_import_source', 'is_synthetic', 'source_event_id']
+[ LULUS ] C01 jumlah kolom: 23
+[ LULUS ] C01 faktor: {'s1': 1, 's2': 10, 's3': 50, 's4': 100}
+[ LULUS ] C01 database efektif: 2
+KESIMPULAN C01: LULUS
+
+# Kode keluar 0
+
+# Perintah docker compose exec -T -e UAS_ROOT=/glc/uas_plan -e AGREGAT_ROOT=/glc/agregat_plan -e REDIS_DB_UAS=2 spark python -B benchmark/periksa_uas.py --cek C01
+[ GAGAL ] C01 urutan kolom: ['event_date', 'event_id', 'tahun', 'bulan', 'event_title', 'event_description', 'landslide_category', 'landslide_trigger', 'landslide_size', 'landslide_setting', 'fatality_count', 'injury_count', 'country_name', 'country_code', 'admin_division_name', 'location_accuracy', 'latitude', 'longitude', 'storm_name', 'source_name', 'event_import_source', 'is_synthetic', 'source_event_id']
+[ LULUS ] C01 jumlah kolom: 23
+[ LULUS ] C01 faktor: {'s1': 1, 's2': 10, 's3': 50, 's4': 100}
+[ LULUS ] C01 database efektif: 2
+KESIMPULAN C01: GAGAL
+
+# Kode keluar 1
+
+# Perintah docker compose exec -T -e UAS_ROOT=/glc/uas_plan -e AGREGAT_ROOT=/glc/agregat_plan -e REDIS_DB_UAS=2 spark python -B benchmark/periksa_uas.py --cek C01
+[ LULUS ] C01 urutan kolom: ['event_id', 'event_date', 'tahun', 'bulan', 'event_title', 'event_description', 'landslide_category', 'landslide_trigger', 'landslide_size', 'landslide_setting', 'fatality_count', 'injury_count', 'country_name', 'country_code', 'admin_division_name', 'location_accuracy', 'latitude', 'longitude', 'storm_name', 'source_name', 'event_import_source', 'is_synthetic', 'source_event_id']
+[ LULUS ] C01 jumlah kolom: 23
+[ LULUS ] C01 faktor: {'s1': 1, 's2': 10, 's3': 50, 's4': 100}
+[ LULUS ] C01 database efektif: 2
+KESIMPULAN C01: LULUS
+
+# Kode keluar 0
+
+# Perintah docker compose exec -T spark python -B -c "from common.kolom import KOLOM_BERSIH; from common.config import REDIS_DB_UAS; print(len(KOLOM_BERSIH), REDIS_DB_UAS); assert REDIS_DB_UAS == 1"
+23 1
+
+# Kode keluar 0
+
+# Perintah docker compose --profile dashboard up -d --no-deps dashboard
+ Container glc-uts-dashboard-1  Creating
+ Container glc-uts-dashboard-1  Created
+ Container glc-uts-dashboard-1  Starting
+ Container glc-uts-dashboard-1  Started
+
+# Kode keluar 0
+
+# Perintah docker compose --profile dashboard exec -T dashboard python -B -c "import streamlit, os; from streamlit.testing.v1 import AppTest; a=AppTest.from_file(\"dashboard/app.py\").run(); print(\"Streamlit\", streamlit.__version__, \"DB\", os.environ[\"REDIS_DB\"], \"judul\", a.title[0].value, \"exception\",len(a.exception)); assert not a.exception; assert os.environ[\"REDIS_DB\"]==\"2\""
+2026-11-20 04:35:52.249 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+Streamlit 1.67.0 DB 2 judul Katalog Longsor NASA GLC exception 0
+
+# Kode keluar 0
+
+# Perintah docker inspect glc-uts-namenode-1 glc-uts-datanode-1 glc-uts-redis-1 glc-uts-spark-1 glc-uts-dashboard-1 --format "{{.Name}} Memory={{.HostConfig.Memory}} NanoCpus={{.HostConfig.NanoCpus}}"
+/glc-uts-namenode-1 Memory=4294967296 NanoCpus=2000000000
+/glc-uts-datanode-1 Memory=4294967296 NanoCpus=2000000000
+/glc-uts-redis-1 Memory=4294967296 NanoCpus=2000000000
+/glc-uts-spark-1 Memory=4294967296 NanoCpus=2000000000
+/glc-uts-dashboard-1 Memory=4294967296 NanoCpus=2000000000
+
+# Kode keluar 0
+
+# Perintah docker inspect glc-uts-dashboard-1 --format "{{json .Mounts}}"
+[{"Type":"bind","Source":"D:\\KULIAH\\KULIAH Y4\\BIGDATA\\longsor-glc-v2","Destination":"/app","Mode":"ro","RW":false,"Propagation":"rprivate"}]
+
+# Kode keluar 0
+
+# Perintah docker compose exec -T -e UAS_ROOT=/glc/uas_plan -e AGREGAT_ROOT=/glc/agregat_plan -e REDIS_DB_UAS=2 spark python -B -m unittest discover -s tests
+..................ssssssssss....................................................................................Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/11/20 04:36:04 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+.
+[Stage 0:>                                                          (0 + 1) / 1]
+
+                                                                                
+....................
+----------------------------------------------------------------------
+Ran 133 tests in 25.103s
+
+OK (skipped=10)
+
+# Kode keluar 0
+# HTTP halaman dashboard
+HTTP 200
+# Redis setelah uji
+11035
+0
+
+# Perintah docker compose exec -T -e UAS_ROOT=/glc/uas_plan -e AGREGAT_ROOT=/glc/agregat_plan -e REDIS_DB_UAS=2 spark python -B -c "from common.spark import buat_spark; s=buat_spark(\"T0-zona-waktu\", delta=False); print(\"Zona waktu\",s.conf.get(\"spark.sql.session.timeZone\")); assert s.conf.get(\"spark.sql.session.timeZone\")==\"UTC\"; s.stop()"
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/11/20 04:37:30 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Zona waktu UTC
+
+# Kode keluar 0

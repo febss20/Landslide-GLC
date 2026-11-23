@@ -1,0 +1,30 @@
+# Tanggal UTC 2026-11-23T03:17:07.617847+00:00
+# Pelaksana Project Lead bersama asisten, peran Performance Analyst
+# Komit tidak tersedia di container
+# Perintah python benchmark/konkurensi.py --skenario s4 --storage parquet --klien 1 10 50 --durasi 60 --catat --log docs/bukti/uas/K1_parquet.log
+# UAS_ROOT=/glc/uas_demo
+# AGREGAT_ROOT=/glc/agregat_demo
+# REDIS_DB_UAS=3
+# Spark scheduler.mode=FAIR
+# Acuan tunggal s4 parquet siap: Q1 korban=5000, Q2g=10, Q2n=10, Q3 terbaru=20
+# Mulai parquet klien=1 durasi=60.0s
+[ LULUS ] K3 parquet klien=1: durasi=60.058s diperiksa=4 salah=0 galat=0
+# parquet klien=1 Q1: jumlah=58 durasi=60.058s qps=0.966 p50=176.309ms p95=353.355ms
+# parquet klien=1 Q2g: jumlah=58 durasi=60.058s qps=0.966 p50=191.435ms p95=391.084ms
+# parquet klien=1 Q2n: jumlah=58 durasi=60.058s qps=0.966 p50=189.156ms p95=340.024ms
+# parquet klien=1 Q3: jumlah=57 durasi=60.058s qps=0.949 p50=356.964ms p95=648.313ms
+# Mulai parquet klien=10 durasi=60.0s
+[ LULUS ] K3 parquet klien=10: durasi=61.299s diperiksa=44 salah=0 galat=0
+# parquet klien=10 Q1: jumlah=90 durasi=61.299s qps=1.468 p50=1088.555ms p95=2145.893ms
+# parquet klien=10 Q2g: jumlah=88 durasi=61.299s qps=1.436 p50=1051.685ms p95=1683.654ms
+# parquet klien=10 Q2n: jumlah=87 durasi=61.299s qps=1.419 p50=1049.845ms p95=1744.913ms
+# parquet klien=10 Q3: jumlah=86 durasi=61.299s qps=1.403 p50=2023.490ms p95=3209.145ms
+# Mulai parquet klien=50 durasi=60.0s
+[ LULUS ] K3 parquet klien=50: durasi=65.847s diperiksa=202 salah=0 galat=0
+# parquet klien=50 Q1: jumlah=100 durasi=65.847s qps=1.519 p50=7077.749ms p95=7702.007ms
+# parquet klien=50 Q2g: jumlah=100 durasi=65.847s qps=1.519 p50=6235.566ms p95=6664.342ms
+# parquet klien=50 Q2n: jumlah=100 durasi=65.847s qps=1.519 p50=6565.015ms p95=6927.350ms
+# parquet klien=50 Q3: jumlah=100 durasi=65.847s qps=1.519 p50=12361.108ms p95=13473.905ms
+# Tercatat 12 baris di results/konkurensi.csv
+KESIMPULAN K1: LULUS
+# Kode keluar 0

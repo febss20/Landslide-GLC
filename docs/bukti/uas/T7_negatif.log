@@ -1,0 +1,29 @@
+﻿# Tanggal UTC 2026-11-21T05:01:55Z
+# Pelaksana Project Lead bersama asisten, peran Storage Engineer A
+# Komit 3b946d70acb75ea5c70c77c87f8529196c7c41d6
+# Uji gagal T7: menyisipkan sementara r.set("x", 1) pada dashboard/data.py lalu menjalankan uji K2
+test_k2_hanya_baca_tanpa_perintah_tulis_redis (tests.test_dashboard.UjiDashboardKontrak.test_k2_hanya_baca_tanpa_perintah_tulis_redis) ... FAIL
+System.Management.Automation.RemoteException
+======================================================================
+FAIL: test_k2_hanya_baca_tanpa_perintah_tulis_redis (tests.test_dashboard.UjiDashboardKontrak.test_k2_hanya_baca_tanpa_perintah_tulis_redis)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/app/tests/test_dashboard.py", line 112, in test_k2_hanya_baca_tanpa_perintah_tulis_redis
+    self.assertEqual(temuan, [], f"Perintah tulis Redis terlarang ditemukan: {temuan}")
+AssertionError: Lists differ: ['data.py:229 memanggil .set()'] != []
+System.Management.Automation.RemoteException
+First list contains 1 additional elements.
+First extra element 0:
+'data.py:229 memanggil .set()'
+System.Management.Automation.RemoteException
+- ['data.py:229 memanggil .set()']
++ [] : Perintah tulis Redis terlarang ditemukan: ['data.py:229 memanggil .set()']
+System.Management.Automation.RemoteException
+----------------------------------------------------------------------
+Ran 1 test in 0.045s
+System.Management.Automation.RemoteException
+FAILED (failures=1)
+KESIMPULAN T7 uji gagal: 
+GAGAL sesuai harapan
+# Kode keluar 1
+# SHA256 dashboard/data.py setelah dipulihkan: 29d63f35445b0be077df884017c75f879889b3c2d0a975430e9ff74ec521408d (identik=True)

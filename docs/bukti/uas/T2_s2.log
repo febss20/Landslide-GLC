@@ -1,0 +1,38 @@
+# Tanggal UTC 2026-11-23T01:16:02.761239+00:00
+# Pelaksana Project Lead bersama asisten, peran DCE
+# Komit lihat log pengujian host
+# Perintah scripts/data/generate.py --skenario s2 --log docs/bukti/uas/T2_s2.log
+# SHA256 kode scripts/data/generate.py 92594393df3c92d91373939e72131ca3e3c620c4711f387e55e8f2c216349f57
+# SHA256 kode scripts/data/periksa_skenario.py 763976443c4531660ff6c5b069a5dfb9d6ed323b9b78b0c9feccd11f97d3293f
+[ LULUS ] K1 jumlah: 110330
+[ LULUS ] K2 ID unik: 110330
+[ LULUS ] K3 byte asli: True
+[ LULUS ] K4 rumus: 0
+[ LULUS ] K5 sintetis: 99297
+[ LULUS ] K6 korban: 310610
+[ LULUS ] K7 distribusi: {'tahun': 21, 'country_code': 141, 'landslide_category': 15}
+[ LULUS ] K8 tanggal: 0
+[ LULUS ] K9 koordinat: 0
+[ LULUS ] K10 kolom lain: 0
+KESIMPULAN T2: LULUS
+Ukuran byte 60928456
+SHA256 e3cf0f5bc5e6c72a994d29b53002c3d65e3eacdfda7547eff2f12604a148b798
+# Tanggal UTC 2026-11-23T01:16:13.362801+00:00
+# Pelaksana Project Lead bersama asisten, peran DCE
+# Komit lihat log pengujian host
+# Perintah scripts/data/periksa_skenario.py --skenario s2 --log docs/bukti/uas/T2_s2.log
+# SHA256 kode scripts/data/generate.py 92594393df3c92d91373939e72131ca3e3c620c4711f387e55e8f2c216349f57
+# SHA256 kode scripts/data/periksa_skenario.py 763976443c4531660ff6c5b069a5dfb9d6ed323b9b78b0c9feccd11f97d3293f
+Ukuran byte 60928456
+SHA256 e3cf0f5bc5e6c72a994d29b53002c3d65e3eacdfda7547eff2f12604a148b798
+[ LULUS ] K1 jumlah: 110330
+[ LULUS ] K2 ID unik: 110330
+[ LULUS ] K3 byte asli: True
+[ LULUS ] K4 rumus: 0
+[ LULUS ] K5 sintetis: 99297
+[ LULUS ] K6 korban: 310610
+[ LULUS ] K7 distribusi: {'tahun': 21, 'country_code': 141, 'landslide_category': 15}
+[ LULUS ] K8 tanggal: 0
+[ LULUS ] K9 koordinat: 0
+[ LULUS ] K10 kolom lain: 0
+KESIMPULAN T2: LULUS

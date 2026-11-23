@@ -1,0 +1,38 @@
+﻿# Tanggal UTC 2026-11-21T05:01:55Z
+# Pelaksana Project Lead bersama asisten, peran Storage Engineer A
+# Komit 3b946d70acb75ea5c70c77c87f8529196c7c41d6
+# Perintah docker compose --profile dashboard exec -T -e REDIS_DB=2 -e REDIS_DB_UAS=2 dashboard python -m unittest -v tests.test_dashboard
+# UAS_ROOT=/glc/uas_plan
+# AGREGAT_ROOT=/glc/agregat_plan
+# REDIS_DB_UAS=2
+# SHA256 kode dashboard/app.py d3245b9805a92848b85c5f503417e220f0706200e85c8a85ae7960c3e78cc7b0
+# SHA256 kode dashboard/data.py 29d63f35445b0be077df884017c75f879889b3c2d0a975430e9ff74ec521408d
+# SHA256 kode tests/test_dashboard.py f1f63b10a8530b383859e4297741319cad62056ac60a600ad06dd9b343415191
+test_d33_label_versi_salah_ditolak (tests.test_dashboard.UjiDashboardAppTest.test_d33_label_versi_salah_ditolak) ... 2026-11-21 05:01:58.942 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-21 05:01:59.052 
+  [33m[1mWarning:[0m to view this Streamlit app on a browser, run it with the following
+  command:
+System.Management.Automation.RemoteException
+    streamlit run python -m unittest [ARGUMENTS]
+2026-11-21 05:01:59.052 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-21 05:01:59.052 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-21 05:01:59.052 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-21 05:01:59.052 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-21 05:01:59.052 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_k1_dan_k4_lima_halaman_dengan_redis_nyata (tests.test_dashboard.UjiDashboardAppTest.test_k1_dan_k4_lima_halaman_dengan_redis_nyata) ... 2026-11-21 05:01:59.118 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_k1_dan_k4_lima_halaman_tanpa_pengecualian_dengan_tiruan (tests.test_dashboard.UjiDashboardAppTest.test_k1_dan_k4_lima_halaman_tanpa_pengecualian_dengan_tiruan) ... 2026-11-21 05:01:59.508 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_k2_hanya_baca_tanpa_perintah_tulis_redis (tests.test_dashboard.UjiDashboardKontrak.test_k2_hanya_baca_tanpa_perintah_tulis_redis) ... ok
+test_k2_uji_gagal_perintah_tulis_terdeteksi (tests.test_dashboard.UjiDashboardKontrak.test_k2_uji_gagal_perintah_tulis_terdeteksi) ... ok
+test_k3_bawaan_database_1_dan_tolak_db_0 (tests.test_dashboard.UjiDashboardKontrak.test_k3_bawaan_database_1_dan_tolak_db_0) ... ok
+test_k4_pilihan_versi_dan_fungsi_baca_data (tests.test_dashboard.UjiDashboardKontrak.test_k4_pilihan_versi_dan_fungsi_baca_data) ... ok
+System.Management.Automation.RemoteException
+----------------------------------------------------------------------
+Ran 7 tests in 1.483s
+System.Management.Automation.RemoteException
+OK
+KESIMPULAN T7: 
+LULUS
+# Kode keluar 0

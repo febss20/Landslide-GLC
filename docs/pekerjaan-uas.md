@@ -1,6 +1,6 @@
 # Pekerjaan UAS
 
-Revisi 13 November 2026 mengikuti D28. Versi sebelumnya hanya berdasar D27. Acuan lengkapnya ada di tab Rencana dan Progres UAS (bagian A sampai L), dan berkas ini meringkas isinya untuk repositori. Tidak satu pun pekerjaan di bawah ini dikerjakan di repositori pada tahap UTS.
+Revisi 20 November 2026 mengikuti D28 sampai D33. Acuan implementasi repo adalah `docs/rencana-implementasi-uas.md`. Penyesuaian terbaru dari materi dan transkrip 19 November ada di `docs/rencana-penyesuaian-uas-19-11-2026.md`. GDocs dan slide belum disinkronkan atas arahan Project Lead. Tidak satu pun pekerjaan di bawah ini dikerjakan di repositori pada tahap UTS.
 
 ## Lingkup
 
@@ -9,9 +9,9 @@ UTS membahas bagaimana data disimpan (D27). UAS melanjutkan alur big data pada d
 | Tahap UAS | Isi | Keluaran |
 |---|---|---|
 | Pre-processing | Cleaning per kolom, generator S2 sampai S4, revisi R1 sampai R5, Delta v1 sampai v5 | Data bersih S1 sampai S4, Delta v0 sampai v5, Parquet setara v5, `docs/hasil-revisi.md` |
-| Pemrosesan batch | Agregasi Spark pada Delta v0 dan v5, baris asli saja | Tabel agregat Delta di `/glc/agregat` (usulan jalur) dan CSV di `results/analitik/` |
+| Pemrosesan batch | Agregasi Spark pada Delta v0 dan v5, baris asli saja | Tabel agregat Delta di `/glc/agregat` (D30) dan CSV di `results/analitik/` |
 | Analitik | Deskriptif (A1 sampai A5) dan diagnostik (B1 sampai B4), tanpa prediktif dan tanpa ML | Tabel dan grafik di laporan dan dashboard |
-| Visualisasi | Dashboard Streamlit berfilter yang membaca Redis, grafik statis dari tabel agregat yang sama | Dashboard di port 8501 (usulan), grafik laporan |
+| Visualisasi | Dashboard Streamlit berfilter yang membaca Redis, grafik statis dari tabel agregat yang sama | Dashboard di port 8501 (D30), grafik laporan |
 | Benchmark | Uji inti dan cadangan pada S1 sampai S4 | Berkas di `results/` |
 
 Seluruh pemrosesan berjalan sebagai batch. Katalog GLC statis dengan kejadian terakhir 28 September 2017 dan perubahannya datang per putaran revisi, jadi stream, Lambda, dan Kappa tidak diperlukan. Uji resmi memakai satu DataNode. Profil compose tiga DataNode hanya opsi demo setelah G1.
@@ -65,7 +65,7 @@ Kunci UAS mengikuti Tabel 9 Rancangan (D23): `glc:current`, `glc:v{n}:ev:{event_
 |---|---|---|
 | Ringkasan | Angka utama, A1, A5, pencarian satu kejadian (Q1) | Tahun, kategori, pemicu, versi data |
 | Negara | A3, A4, Q2, Q3 | Negara, tahun |
-| Pola dan penyebab | A2, B1, B4 | Negara, kategori |
+| Pola dan keterkaitan | A2, B1, B4 | Negara, kategori |
 | Pelaporan | B2 | Rentang tahun |
 | Versi data | B3 | Ukuran pembanding (negara, pemicu, korban) |
 
@@ -88,7 +88,7 @@ Satu pemanasan lalu 10 pengulangan per query, dilaporkan sebagai p50 dan p95. Ba
 
 ## Tugas per peran
 
-Jadwal disusun dari asumsi presentasi paling cepat 30 November 2026 dan digeser kalau tanggalnya berubah.
+Paket dokumentasi disiapkan untuk 30 November 2026 (D33), kandidat dibekukan 28 November dan diperiksa 29 November. Tanggal presentasi mengikuti koordinasi PJ, bukan ditetapkan dari dokumen ini. Jadwal pemulihan pekerjaan tersisa ada di bagian 6 rencana implementasi. Tanggal awal minggu 1 di bawah adalah riwayat rencana, bukan klaim pelaksanaan.
 
 | Minggu | Peran | Tugas |
 |---|---|---|
@@ -97,17 +97,17 @@ Jadwal disusun dari asumsi presentasi paling cepat 30 November 2026 dan digeser 
 | 1 | Storage Engineer A | Loader kunci UAS, muat Redis S4 lebih dulu untuk mengukur memori, pencatat M1 |
 | 1 | Storage Engineer B | Muat v0 S1 sampai S4 ke Delta, L1 dan U1 bagian Delta |
 | 1 | Performance Analyst | Muat v0 S1 sampai S4 ke Parquet, Q4 pada v0, kerangka dashboard dari S1 v0 |
-| 2 (23 sampai 29 Nov) | Project Lead dan QA | Deck gabungan, kerangka laporan, periksa angka terhadap `results/` |
+| 2 (23 sampai 29 Nov) | Project Lead dan QA | Paket dokumentasi, lifecycle, sumber angka, kandidat 28 November dan pemeriksaan 29 November. GDocs dan slide masih ditunda |
 | 2 | Data Collection Engineer | Skrip R1 sampai R5, validasi baris terkena, B2 dan B4 |
 | 2 | Storage Engineer A | Q1 sampai Q3 di Redis S1 sampai S4, muat ulang Redis S1 v0 dan v5, halaman Negara dan Versi data |
 | 2 | Storage Engineer B | R1 sampai R5 (MERGE) pada S1 sampai S4, Q5, Q6, B3 |
 | 2 | Performance Analyst | Tulis ulang partisi Parquet per putaran, Q4 pada v5, Q1 sampai Q3 di Delta dan Parquet, grafik A1 sampai B4 |
-| 3 (30 Nov sampai 6 Des) | Project Lead dan QA | Presentasi bila jadwalnya 30 November, lengkapi laporan |
-| 3 | Data Collection Engineer | Bagian laporan dataset, pre-processing, keterbatasan data |
+| 3 (30 Nov sampai 6 Des) | Project Lead dan QA | Kumpulkan paket 30 November, presentasi sesuai jadwal kelas, simpan revisi terpisah |
+| 3 | Data Collection Engineer | Revisi bagian dataset dan keterbatasan setelah paket pengumpulan tersedia |
 | 3 | Storage Engineer A | Cadangan P1 setelah G1, bagian laporan Redis dan dashboard |
 | 3 | Storage Engineer B | Cadangan G1, bagian laporan Delta dan baseline |
-| 3 | Performance Analyst | Nilai H1 sampai H5, cadangan K1 bila waktu cukup |
-| 4 (7 sampai 13 Des) | Project Lead dan QA | Laporan final, tag `uas-final`, README cara mengulang hasil dan menjalankan dashboard |
+| 3 | Performance Analyst | Revisi penilaian H1 sampai H5 bila ada hasil tambahan, cadangan K1 bila waktu cukup. Penilaian kandidat paket dibuat 28 November |
+| 4 (7 sampai 13 Des) | Project Lead dan QA | Revisi pascapengumpulan, penutupan dan tag `uas-final` hanya setelah syarat terpenuhi dan diizinkan |
 | 4 | Data Collection Engineer | Periksa ulang angka laporan terhadap `results/` |
 | 4 | Storage Engineer A | Opsional, demo profil tiga DataNode setelah G1 |
 | 4 | Storage Engineer B | Sisa cadangan |
@@ -115,9 +115,22 @@ Jadwal disusun dari asumsi presentasi paling cepat 30 November 2026 dan digeser 
 
 ## Sisa UTS yang ditutup lebih dulu
 
+Tabel di bawah mempertahankan jejak rencana lama. Perubahan media eksternal ditunda sesuai arahan terbaru, bukan dianggap sudah diverifikasi dalam pelaksanaan D33.
+
 | Pekerjaan | Tindakan | Peran dan target |
 |---|---|---|
 | Gate 1 | Selesai 13 November 2026. README dijalankan dari clone baru `main` di komputer Project Lead (D29), log di `docs/bukti/uji_gate1_clone_baru.log` | Project Lead dan QA |
 | Tag `uts-siap-uji` | Dipasang pada komit `main` yang memuat bukti gate 1 | Project Lead dan QA |
 | Gambar 1 dan 4 di tab Laporan Progres UTS | Diganti dengan gambar yang sudah dirapikan | Project Lead dan QA, 18 November 2026 |
 | D27 dan D28 | Ditinjau lalu di-commit | Project Lead dan QA, 16 November 2026 |
+
+## Kriteria tambahan D33
+
+1. Bukti Spark pada T5 atau Q4 menunjukkan rencana dan eksekusi nyata, task, stage, partisi, konfigurasi dan hasil. Testbed tetap satu host dengan Spark lokal.
+2. A1 sampai B4 dilengkapi pertanyaan, metode, cakupan, sumber angka, interpretasi, keterbatasan, dan pemanfaatan pada `docs/analisis-uas.md`.
+3. B1 menyebut jumlah kosong dan penyebut terisi. B3 tidak menganggap simulasi revisi sebagai koreksi faktual NASA. Median dan scatter plot tambahan ditunda sesuai rekomendasi UJ07.
+4. Dashboard menampilkan versi, filter, jumlah observasi, keterangan baris asli, dan sifat hasil batch. Label versi yang tidak cocok dengan sumber harus ditolak dalam uji.
+5. Sembilan tahap lifecycle, 5V, pemanfaatan dan tata kelola ditelusuri pada `docs/lifecycle-uas.md`.
+6. Laporan utama disiapkan maksimal 10 halaman termasuk cover, presentasi inti 10 menit termasuk video. Ini persiapan konservatif, bukan penetapan aturan kelas yang bertentangan. X01 sampai X05 tetap tercatat.
+7. `docs/paket-pengumpulan-uas.md` memisahkan kesiapan paket dari penutupan implementasi. DOC01 sampai DOC06 akan diterapkan bersama kartu V. Saat ini pemeriksa baru menyediakan C01.
+8. S1 sampai S4, matriks inti dan ambang H1 sampai H5 tetap. T0 sampai T2 tidak perlu diulang akibat D33. Tugas 4 Materi 12 dipantau terpisah dari proyek tanpa ML.

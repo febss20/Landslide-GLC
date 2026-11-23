@@ -1,0 +1,21 @@
+﻿# Tanggal UTC 2026-11-21T06:22:17Z
+# Pelaksana Project Lead bersama asisten, peran Storage Engineer B dan Performance Analyst
+# Komit 1107d31ba91a6cf68ae895573e044a48e4322bb6
+# Perintah python -B -m unittest -v tests.test_revisi_storage
+# SHA256 kode delta/revisi.py b338420394e74f6d40be199249d2d1dd4fcdcfc2537c5ff50c815bce104ecb30
+# SHA256 kode parquet/revisi.py 4c72ea10bc61a405684fb04744174d8fbaf5dcf333525d4cb5dfe0936bfd31c7
+# SHA256 kode parquet/salin_versi.py 1b188cc78923f102aeb8b5cdde0fc0bc600ab39df90090855225d7cdbeafdf48
+# SHA256 uji tests/test_revisi_storage.py 047026c4d09310814cf24b33d4e30247e167031f71c9c4d6c0f731bf3e60badf
+test_jalur_koreksi_dan_catat_q5_terkumpul_hanya_r3_r5 (tests.test_revisi_storage.UjiRevisiStorage) ... ok
+test_jalur_tabel_parquet_dan_antara (tests.test_revisi_storage.UjiRevisiStorage) ... ok
+test_kondisi_merge_memuat_literal_tahun_terurut (tests.test_revisi_storage.UjiRevisiStorage) ... ok
+test_penolakan_log_di_results (tests.test_revisi_storage.UjiRevisiStorage) ... ok
+test_penolakan_terkumpul_di_tabel_utama (tests.test_revisi_storage.UjiRevisiStorage) ... ok
+test_urai_putaran_sah_dan_tolak_tidak_berurutan (tests.test_revisi_storage.UjiRevisiStorage) ... ok
+System.Management.Automation.RemoteException
+----------------------------------------------------------------------
+Ran 6 tests in 0.002s
+System.Management.Automation.RemoteException
+OK
+KESIMPULAN T4bc pengujian: LULUS
+# Kode keluar 0

@@ -1,0 +1,30 @@
+# Tanggal UTC 2026-11-23T03:13:21.786538+00:00
+# Pelaksana Project Lead bersama asisten, peran Performance Analyst
+# Komit tidak tersedia di container
+# Perintah python benchmark/konkurensi.py --skenario s4 --storage delta --klien 1 10 50 --durasi 60 --catat --log docs/bukti/uas/K1_delta.log
+# UAS_ROOT=/glc/uas_demo
+# AGREGAT_ROOT=/glc/agregat_demo
+# REDIS_DB_UAS=3
+# Spark scheduler.mode=FAIR
+# Acuan tunggal s4 delta siap: Q1 korban=5000, Q2g=10, Q2n=10, Q3 terbaru=20
+# Mulai delta klien=1 durasi=60.0s
+[ LULUS ] K3 delta klien=1: durasi=60.333s diperiksa=4 salah=0 galat=0
+# delta klien=1 Q1: jumlah=33 durasi=60.333s qps=0.547 p50=335.863ms p95=672.814ms
+# delta klien=1 Q2g: jumlah=33 durasi=60.333s qps=0.547 p50=360.707ms p95=603.907ms
+# delta klien=1 Q2n: jumlah=32 durasi=60.333s qps=0.530 p50=336.356ms p95=544.946ms
+# delta klien=1 Q3: jumlah=32 durasi=60.333s qps=0.530 p50=675.019ms p95=1144.662ms
+# Mulai delta klien=10 durasi=60.0s
+[ LULUS ] K3 delta klien=10: durasi=61.266s diperiksa=41 salah=0 galat=0
+# delta klien=10 Q1: jumlah=47 durasi=61.266s qps=0.767 p50=2923.153ms p95=3339.709ms
+# delta klien=10 Q2g: jumlah=46 durasi=61.266s qps=0.751 p50=2951.399ms p95=3205.069ms
+# delta klien=10 Q2n: jumlah=44 durasi=61.266s qps=0.718 p50=2962.606ms p95=12136.724ms
+# delta klien=10 Q3: jumlah=37 durasi=61.266s qps=0.604 p50=5607.501ms p95=6211.166ms
+# Mulai delta klien=50 durasi=60.0s
+[ LULUS ] K3 delta klien=50: durasi=70.546s diperiksa=200 salah=0 galat=0
+# delta klien=50 Q1: jumlah=50 durasi=70.546s qps=0.709 p50=13819.734ms p95=16180.187ms
+# delta klien=50 Q2g: jumlah=50 durasi=70.546s qps=0.709 p50=13950.702ms p95=14170.481ms
+# delta klien=50 Q2n: jumlah=50 durasi=70.546s qps=0.709 p50=14399.022ms p95=14525.017ms
+# delta klien=50 Q3: jumlah=50 durasi=70.546s qps=0.709 p50=26782.077ms p95=28266.747ms
+# Tercatat 12 baris di results/konkurensi.csv
+KESIMPULAN K1: LULUS
+# Kode keluar 0

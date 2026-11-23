@@ -13,6 +13,11 @@
 | `ringkasan-uts.md` | Ringkasan progres UTS satu halaman | Project Lead |
 | `risiko.md` | Risiko dan cadangan | Project Lead |
 | `pekerjaan-uas.md` | Pekerjaan yang ditunda ke UAS | Project Lead |
+| `rencana-implementasi-uas.md` | Kontrak, kartu, kriteria terima dan rubrik implementasi UAS, termasuk D33 | Project Lead |
+| `rencana-penyesuaian-uas-19-11-2026.md` | Dasar D33, perubahan dari materi terbaru dan status penerapannya | Project Lead |
+| `lifecycle-uas.md` | Lifecycle, 5V, pemanfaatan dan tata kelola dengan status bukti | Project Lead dan Data Collection Engineer |
+| `analisis-uas.md` | Catatan A1 sampai B4, metode, sumber hasil dan batas interpretasi | Pemilik analitik dan Performance Analyst |
+| `paket-pengumpulan-uas.md` | Paket 30 November, manifest, format laporan dan status yang terpisah dari penutupan implementasi | Project Lead |
 | `progres/` | Checklist dan laporan harian hari 1 sampai 5 | Project Lead dan pemilik tugas |
 | `bukti/` | Laporan round-trip dan bukti lain | Performance Analyst dan Project Lead |
 | `profil-data.md` | Profil CSV hasil `profil_csv.py` (dibuat hari 1) | Data Collection Engineer |

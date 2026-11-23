@@ -1,0 +1,29 @@
+# Tanggal UTC 2026-11-23T03:10:06.789963+00:00
+# Pelaksana Project Lead bersama asisten, peran Performance Analyst
+# Komit tidak tersedia di container
+# Perintah python benchmark/konkurensi.py --skenario s4 --storage redis --klien 1 10 50 --durasi 60 --catat --log docs/bukti/uas/K1_redis.log
+# UAS_ROOT=/glc/uas_demo
+# AGREGAT_ROOT=/glc/agregat_demo
+# REDIS_DB_UAS=3
+# Acuan tunggal s4 redis siap: Q1 korban=5000, Q2g=10, Q2n=10, Q3 terbaru=20
+# Mulai redis klien=1 durasi=60.0s
+[ LULUS ] K3 redis klien=1: durasi=60.009s diperiksa=5278 salah=0 galat=0
+# redis klien=1 Q1: jumlah=131587 durasi=60.009s qps=2192.795 p50=0.077ms p95=0.137ms
+# redis klien=1 Q2g: jumlah=131587 durasi=60.009s qps=2192.795 p50=0.077ms p95=0.137ms
+# redis klien=1 Q2n: jumlah=131587 durasi=60.009s qps=2192.795 p50=0.077ms p95=0.137ms
+# redis klien=1 Q3: jumlah=131586 durasi=60.009s qps=2192.778 p50=0.153ms p95=0.267ms
+# Mulai redis klien=10 durasi=60.0s
+[ LULUS ] K3 redis klien=10: durasi=60.009s diperiksa=3391 salah=0 galat=0
+# redis klien=10 Q1: jumlah=85772 durasi=60.009s qps=1429.318 p50=1.324ms p95=2.344ms
+# redis klien=10 Q2g: jumlah=85771 durasi=60.009s qps=1429.302 p50=1.315ms p95=2.321ms
+# redis klien=10 Q2n: jumlah=85769 durasi=60.009s qps=1429.268 p50=1.314ms p95=2.338ms
+# redis klien=10 Q3: jumlah=85767 durasi=60.009s qps=1429.235 p50=2.693ms p95=4.116ms
+# Mulai redis klien=50 durasi=60.0s
+[ LULUS ] K3 redis klien=50: durasi=60.015s diperiksa=3504 salah=0 galat=0
+# redis klien=50 Q1: jumlah=84775 durasi=60.015s qps=1412.563 p50=6.728ms p95=12.886ms
+# redis klien=50 Q2g: jumlah=84761 durasi=60.015s qps=1412.330 p50=6.696ms p95=12.648ms
+# redis klien=50 Q2n: jumlah=84751 durasi=60.015s qps=1412.163 p50=6.701ms p95=12.683ms
+# redis klien=50 Q3: jumlah=84740 durasi=60.015s qps=1411.980 p50=13.590ms p95=22.303ms
+# Tercatat 12 baris di results/konkurensi.csv
+KESIMPULAN K1: LULUS
+# Kode keluar 0

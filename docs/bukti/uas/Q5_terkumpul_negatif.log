@@ -1,0 +1,21 @@
+# Tanggal UTC 2026-11-21T07:28:16.447051+00:00
+# Pelaksana Project Lead bersama asisten, peran Performance Analyst
+# Komit tidak tersedia di container
+# Perintah python parquet/revisi.py --skenario s1 --putaran r3 --varian terkumpul --tabel q5_terkumpul --prefix-koreksi koreksi --log docs/bukti/uas/Q5_terkumpul_negatif.log
+# UAS_ROOT=/glc/uas_plan
+# AGREGAT_ROOT=/glc/agregat_plan
+# REDIS_DB_UAS=2
+# SHA256 kode parquet/revisi.py 157f8b5cbffe26cded5a9dc33856486ec29553bbdd6b6a11fa716e421f85642e
+# SHA256 kode parquet/salin_versi.py 1b188cc78923f102aeb8b5cdde0fc0bc600ab39df90090855225d7cdbeafdf48
+# SHA256 kode common/config.py d7b0c9d13d7ebe99ee86bb9646b176cbe9c0db5e20dce8abea244576abbf1045
+# SHA256 kode common/kolom.py d4af00b1c7bb5a07e59e9f8f94cd3e7cc417afda9dd98226d8adbcb1f6541553
+# SHA256 kode common/spark.py 945527fe2e9b17e4f536846bca43107ed1c7d7ddb8193a5747f4a6f423db076b
+# Target hdfs://namenode:8020/glc/uas_plan/s1/q5_terkumpul/parquet varian=terkumpul tabel=q5_terkumpul putaran=r3 catat=False
+# s1 parquet r3 (terkumpul): tahun_kena=12 baris_koreksi=110 baris_partisi_ulang=11000 file+=12 file-=12 detik=3.466
+[ LULUS ] s1 Q5-K2 r3 baris koreksi sama dengan T4a: koreksi=110 target=110
+[ LULUS ] s1 Q5-K3 r3 file ditambah dan dihapus positif: file_ditambah=12 file_dihapus=12
+[ LULUS ] s1 K3 r3 partisi lain tidak disentuh: partisi_lain=9 mtime_tetap=True
+[ LULUS ] s1 K4 r3 jalur antara bersih: antara_bersih=True
+[ GAGAL ] s1 Q5-K4 r3 terkumpul hanya satu partisi tahun=2010: tahun_terkena=[1998, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017] file_dihapus=12 file_tahun_2010=1
+KESIMPULAN T4c: GAGAL
+# Kode keluar 1

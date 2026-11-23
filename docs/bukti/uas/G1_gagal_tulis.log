@@ -1,0 +1,46 @@
+# Tanggal UTC 2026-11-23T03:05:03.593512+00:00
+# Pelaksana Project Lead bersama asisten, peran Storage Engineer B
+# Komit tidak tersedia di container
+# Perintah python delta/gagal_tulis.py --storage delta --tahap siapkan --log docs/bukti/uas/G1_gagal_tulis.log
+# UAS_ROOT=/glc/uas_demo target=hdfs://namenode:8020/glc/uas_demo/s2/g1/delta
+# SIAPKAN delta: baris_sebelum=110330 jumlah_part_awal=21
+# SIAPKAN delta versi_sebelum=[(0, 'WRITE')]
+KESIMPULAN G1: LULUS
+# Kode keluar 0
+# KILL_DELTA waktu_utc=2026-11-23T03:05:48+00:00 part_baru_sebelum_kill=38 job_selesai_sebelum_kill=False
+# Tanggal UTC 2026-11-23T03:05:49.667294+00:00
+# Pelaksana Project Lead bersama asisten, peran Storage Engineer B
+# Komit tidak tersedia di container
+# Perintah python delta/gagal_tulis.py --storage delta --tahap periksa --log docs/bukti/uas/G1_gagal_tulis.log
+# UAS_ROOT=/glc/uas_demo target=hdfs://namenode:8020/glc/uas_demo/s2/g1/delta
+# PERIKSA delta: total_part=90 part_utama=90 part_temporary=0
+# PERIKSA delta: baris_sesudah=110330 baca_berhasil=True
+# PERIKSA delta versi_sesudah=[(0, 'WRITE')]
+KESIMPULAN G1: LULUS
+# Kode keluar 0
+# Tanggal UTC 2026-11-23T03:06:02.822189+00:00
+# Pelaksana Project Lead bersama asisten, peran Storage Engineer B
+# Komit tidak tersedia di container
+# Perintah python delta/gagal_tulis.py --storage parquet --tahap siapkan --log docs/bukti/uas/G1_gagal_tulis.log
+# UAS_ROOT=/glc/uas_demo target=hdfs://namenode:8020/glc/uas_demo/s2/g1/parquet
+# SIAPKAN parquet: baris_sebelum=110330 jumlah_part_awal=21
+KESIMPULAN G1: LULUS
+# Kode keluar 0
+# KILL_PARQUET waktu_utc=2026-11-23T03:06:40+00:00 part_baru_sebelum_kill=2 job_selesai_sebelum_kill=False
+# Tanggal UTC 2026-11-23T03:06:40.129832+00:00
+# Pelaksana Project Lead bersama asisten, peran Storage Engineer B
+# Komit tidak tersedia di container
+# Perintah python delta/gagal_tulis.py --storage parquet --tahap periksa --log docs/bukti/uas/G1_gagal_tulis.log
+# UAS_ROOT=/glc/uas_demo target=hdfs://namenode:8020/glc/uas_demo/s2/g1/parquet
+# PERIKSA parquet: total_part=21 part_utama=21 part_temporary=0
+# PERIKSA parquet: baris_sesudah=110330 baca_berhasil=True
+KESIMPULAN G1: LULUS
+# Kode keluar 0
+# Tanggal UTC 2026-11-23T03:06:49.679219+00:00
+# Pelaksana Project Lead bersama asisten, peran Storage Engineer B
+# Komit tidak tersedia di container
+# Perintah python delta/gagal_tulis.py --storage delta --tahap bersihkan --log docs/bukti/uas/G1_gagal_tulis.log
+# UAS_ROOT=/glc/uas_demo target=hdfs://namenode:8020/glc/uas_demo/s2/g1/delta
+[ LULUS ] K4 bersihkan s2/g1: masih_ada=False
+KESIMPULAN G1: LULUS
+# Kode keluar 0

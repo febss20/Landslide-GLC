@@ -1,0 +1,29 @@
+# Tanggal UTC 2026-11-23T01:42:52.668928+00:00
+# Pelaksana Project Lead bersama asisten, peran Performance Analyst
+# Komit tidak tersedia di container
+# Perintah python analitik/agregat.py --versi v0 --log docs/bukti/uas/T5_v0.log
+# UAS_ROOT=/glc/uas_demo
+# AGREGAT_ROOT=/glc/agregat_demo
+# REDIS_DB_UAS=3
+# SHA256 kode analitik/agregat.py 12424068e0f2cd999a6a84d5d552eea67292d5f34f959a065219fd7e66de3b28
+# SHA256 kode common/config.py 22cb881bad91b6719776052e32d3a1967dea8f423c740755cfc84903bbcd00de
+# SHA256 kode common/kolom.py fb9a0cc8b9f1e71884bf2a3f808e8504393deb9e3be49146bdd74c52244ef3ef
+# SHA256 kode common/spark.py 15b1d111f361840bae69ca5fff26d0cf44ab3149b47e12efc86056d12000c02f
+# Sumber hdfs://namenode:8020/glc/uas_demo/s1/delta filter_asli=True
+# Tujuan_HDFS /glc/agregat_demo
+# Tujuan_CSV /app/results/analitik
+# v0 a1: ditulis 112 baris ke /app/results/analitik/a1.csv
+# v0 a2: ditulis 754 baris ke /app/results/analitik/a2.csv
+# v0 a3: ditulis 141 baris ke /app/results/analitik/a3.csv
+# v0 a4: ditulis 836 baris ke /app/results/analitik/a4.csv
+# v0 a5: ditulis 81 baris ke /app/results/analitik/a5.csv
+# v0 b1: ditulis 124 baris ke /app/results/analitik/b1.csv
+# v0 b2: ditulis 11 baris ke /app/results/analitik/b2.csv
+# v0 b4: ditulis 141 baris ke /app/results/analitik/b4.csv
+# v0 kubus: ditulis 4341 baris ke /app/results/analitik/kubus.csv
+# v0 akurasi: ditulis 569 baris ke /app/results/analitik/akurasi.csv
+[ LULUS ] s1 K2 total kejadian dan korban v0: kejadian=11033 korban=31061
+[ LULUS ] s1 K2 jumlah baris a1, kubus, akurasi v0: a1=112 kubus=4341 akurasi=569
+[ LULUS ] s1 K2 kejadian B2 2007 sampai 2017: jumlah=10988 target=10988
+KESIMPULAN T5: LULUS
+# Kode keluar 0
