@@ -1,0 +1,141 @@
+# Tanggal UTC 2026-11-23T04:51:54.312138+00:00
+# Pelaksana Project Lead bersama asisten, peran Performance Analyst
+# Perintah python benchmark/periksa_uas.py --ketat --log docs/bukti/uas/V_ketat.log
+# Root D:\KULIAH\KULIAH Y4\BIGDATA\longsor-resmi
+[ LULUS ] C01 urutan kolom: ['event_id', 'event_date', 'tahun', 'bulan', 'event_title', 'event_description', 'landslide_category', 'landslide_trigger', 'landslide_size', 'landslide_setting', 'fatality_count', 'injury_count', 'country_name', 'country_code', 'admin_division_name', 'location_accuracy', 'latitude', 'longitude', 'storm_name', 'source_name', 'event_import_source', 'is_synthetic', 'source_event_id']
+[ LULUS ] C01 jumlah kolom: 23
+[ LULUS ] C01 faktor: {'s1': 1, 's2': 10, 's3': 50, 's4': 100}
+[ LULUS ] C01 database efektif: 3
+[ LULUS ] C02 batas sumber daya docker-compose: menggunakan anchor *batas seragam
+[ LULUS ] C03 docs/mesin.md lengkap: kurang=[]
+[ LULUS ] C03 keputusan pengesahan U1 sampai U15: D30_U1_U15=True
+[ LULUS ] C10 isi data/generated/s1.csv sesuai T1: baris=11033 unik=11033 korban=31061 kosong=1385 negara_kosong=1562
+[ LULUS ] C11 teks s1.csv sama dengan raw CSV termasuk multiline: beda=0 multiline_s1=7 multiline_raw=7
+[ LULUS ] C12 CSV skenario S2 sampai S4 sesuai T2: semua cocok
+[ LULUS ] C13 bukti penyalinan HDFS T3a_semua.log: berkas=docs/bukti/uas/T3a_semua.log kurang=[] ada_gagal=False
+[ LULUS ] C20 Delta v0 s1 (log T3b): berkas=docs/bukti/uas/T3b_s1.log kurang=[] ada_gagal=False
+[ LULUS ] C20 Delta v0 s2 (log T3b): berkas=docs/bukti/uas/T3b_s2.log kurang=[] ada_gagal=False
+[ LULUS ] C20 Delta v0 s3 (log T3b): berkas=docs/bukti/uas/T3b_s3.log kurang=[] ada_gagal=False
+[ LULUS ] C20 Delta v0 s4 (log T3b): berkas=docs/bukti/uas/T3b_s4.log kurang=[] ada_gagal=False
+[ LULUS ] C21 Delta v0 s1 exceptAll CSV sumber: berkas=docs/bukti/uas/T3b_s1.log kurang=[] ada_gagal=False
+[ LULUS ] C21 Delta v0 s2 exceptAll CSV sumber: berkas=docs/bukti/uas/T3b_s2.log kurang=[] ada_gagal=False
+[ LULUS ] C21 Delta v0 s3 exceptAll CSV sumber: berkas=docs/bukti/uas/T3b_s3.log kurang=[] ada_gagal=False
+[ LULUS ] C21 Delta v0 s4 exceptAll CSV sumber: berkas=docs/bukti/uas/T3b_s4.log kurang=[] ada_gagal=False
+[ LULUS ] C22 hdfs fsck (dari bukti T3b_s4.log): berkas=docs/bukti/uas/T3b_s4.log kurang=[] ada_gagal=False
+[ LULUS ] C23 Parquet v0 s1 (log T3c): berkas=docs/bukti/uas/T3c_s1.log kurang=[] ada_gagal=False
+[ LULUS ] C23 Parquet v0 s2 (log T3c): berkas=docs/bukti/uas/T3c_s2.log kurang=[] ada_gagal=False
+[ LULUS ] C23 Parquet v0 s3 (log T3c): berkas=docs/bukti/uas/T3c_s3.log kurang=[] ada_gagal=False
+[ LULUS ] C23 Parquet v0 s4 (log T3c): berkas=docs/bukti/uas/T3c_s4.log kurang=[] ada_gagal=False
+[ LULUS ] C24 delta/muat_skenario.py memakai common/baca_csv.py: baca_csv_bersih=True spark_csv_langsung=False
+[ LULUS ] C24 parquet/muat_skenario.py memakai common/baca_csv.py: baca_csv_bersih=True spark_csv_langsung=False
+[ LULUS ] C24 Parquet v0 s1 sama dengan Delta v0: berkas=docs/bukti/uas/T3c_s1.log kurang=[] ada_gagal=False
+[ LULUS ] C24 Parquet v0 s2 sama dengan Delta v0: berkas=docs/bukti/uas/T3c_s2.log kurang=[] ada_gagal=False
+[ LULUS ] C24 Parquet v0 s3 sama dengan Delta v0: berkas=docs/bukti/uas/T3c_s3.log kurang=[] ada_gagal=False
+[ LULUS ] C24 Parquet v0 s4 sama dengan Delta v0: berkas=docs/bukti/uas/T3c_s4.log kurang=[] ada_gagal=False
+[ LULUS ] C30 jumlah baris koreksi T4a s1: berkas=docs/bukti/uas/T4a_s1.log kurang=[] ada_gagal=False
+[ LULUS ] C30 jumlah baris koreksi T4a s2: berkas=docs/bukti/uas/T4a_s2.log kurang=[] ada_gagal=False
+[ LULUS ] C30 jumlah baris koreksi T4a s3: berkas=docs/bukti/uas/T4a_s3.log kurang=[] ada_gagal=False
+[ LULUS ] C30 jumlah baris koreksi T4a s4: berkas=docs/bukti/uas/T4a_s4.log kurang=[] ada_gagal=False
+[ LULUS ] C31 R1 S1, ubah nilai, unik, deterministik: berkas=docs/bukti/uas/T4a_s1.log kurang=[] ada_gagal=False
+[ LULUS ] C32 varian terkumpul s1 hanya tahun 2010: berkas=docs/bukti/uas/T4a_s1_terkumpul.log kurang=[] ada_gagal=False
+[ LULUS ] C32 varian terkumpul s2 hanya tahun 2010: berkas=docs/bukti/uas/T4a_s2_terkumpul.log kurang=[] ada_gagal=False
+[ LULUS ] C32 varian terkumpul s3 hanya tahun 2010: berkas=docs/bukti/uas/T4a_s3_terkumpul.log kurang=[] ada_gagal=False
+[ LULUS ] C32 varian terkumpul s4 hanya tahun 2010: berkas=docs/bukti/uas/T4a_s4_terkumpul.log kurang=[] ada_gagal=False
+[ LULUS ] C33 docs/hasil-revisi.md memuat seluruh 20 angka C30: kurang=[]
+[ LULUS ] C34 riwayat Delta v0..v5 tanpa VACUUM s1: berkas=docs/bukti/uas/T4b_s1.log kurang=[] ada_gagal=False
+[ LULUS ] C34 riwayat Delta v0..v5 tanpa VACUUM s2: berkas=docs/bukti/uas/T4b_s2.log kurang=[] ada_gagal=False
+[ LULUS ] C34 riwayat Delta v0..v5 tanpa VACUUM s3: berkas=docs/bukti/uas/T4b_s3.log kurang=[] ada_gagal=False
+[ LULUS ] C34 riwayat Delta v0..v5 tanpa VACUUM s4: berkas=docs/bukti/uas/T4b_s4.log kurang=[] ada_gagal=False
+[ LULUS ] C35 isi Delta v5 dan v0 tetap terbaca s1: berkas=docs/bukti/uas/T4b_s1.log kurang=[] ada_gagal=False
+[ LULUS ] C35 isi Delta v5 dan v0 tetap terbaca s2: berkas=docs/bukti/uas/T4b_s2.log kurang=[] ada_gagal=False
+[ LULUS ] C35 isi Delta v5 dan v0 tetap terbaca s3: berkas=docs/bukti/uas/T4b_s3.log kurang=[] ada_gagal=False
+[ LULUS ] C35 isi Delta v5 dan v0 tetap terbaca s4: berkas=docs/bukti/uas/T4b_s4.log kurang=[] ada_gagal=False
+[ LULUS ] C36 Parquet setara Delta v5 dan bersih s1: berkas=docs/bukti/uas/T4c_s1.log kurang=[] ada_gagal=False
+[ LULUS ] C36 Parquet setara Delta v5 dan bersih s2: berkas=docs/bukti/uas/T4c_s2.log kurang=[] ada_gagal=False
+[ LULUS ] C36 Parquet setara Delta v5 dan bersih s3: berkas=docs/bukti/uas/T4c_s3.log kurang=[] ada_gagal=False
+[ LULUS ] C36 Parquet setara Delta v5 dan bersih s4: berkas=docs/bukti/uas/T4c_s4.log kurang=[] ada_gagal=False
+[ LULUS ] C37 partisi Parquet tidak terkena tetap mtime s1: berkas=docs/bukti/uas/Q5_terkumpul_parquet_s1.log kurang=[] ada_gagal=False
+[ LULUS ] C37 partisi Parquet tidak terkena tetap mtime s2: berkas=docs/bukti/uas/Q5_terkumpul_parquet_s2.log kurang=[] ada_gagal=False
+[ LULUS ] C37 partisi Parquet tidak terkena tetap mtime s3: berkas=docs/bukti/uas/Q5_terkumpul_parquet_s3.log kurang=[] ada_gagal=False
+[ LULUS ] C37 partisi Parquet tidak terkena tetap mtime s4: berkas=docs/bukti/uas/Q5_terkumpul_parquet_s4.log kurang=[] ada_gagal=False
+[ LULUS ] C40 kelengkapan 48 baris results/load.csv: baris=48 kurang=[]
+[ LULUS ] C40 konsistensi baris dan laju 0,1%: salah_baris=0 salah_laju=0
+[ LULUS ] C41 kelengkapan 64 baris results/q5.csv: baris=64 kurang=[]
+[ LULUS ] C41 nilai koreksi dan metrik q5.csv cocok T4a: salah=0
+[ LULUS ] C42 K1 kelengkapan: baris=56 wajib=53 hilang=0 contoh=[]
+[ LULUS ] C42 K2 Delta tidak mengecil: monoton naik atau tetap
+[ LULUS ] C42 K3 rasio dan komponen ukuran: diperiksa=56 salah=0 contoh=[]
+[ LULUS ] C43 kesamaan 3 storage Q1 sampai Q3 s1: berkas=docs/bukti/uas/Q13_s1.log kurang=[] ada_gagal=False
+[ LULUS ] C43 kesamaan 3 storage Q1 sampai Q3 s2: berkas=docs/bukti/uas/Q13_s2.log kurang=[] ada_gagal=False
+[ LULUS ] C43 kesamaan 3 storage Q1 sampai Q3 s3: berkas=docs/bukti/uas/Q13_s3.log kurang=[] ada_gagal=False
+[ LULUS ] C43 kesamaan 3 storage Q1 sampai Q3 s4: berkas=docs/bukti/uas/Q13_s4.log kurang=[] ada_gagal=False
+[ LULUS ] C44 K4 kelengkapan hangat (480 baris): total=480 kurang=[]
+[ LULUS ] C44 K5 kelengkapan dingin (96 baris): total=96 kurang=[]
+[ LULUS ] C44 K6 startup minimal satu per skenario dan storage Spark: total_startup=32 kurang=[]
+[ LULUS ] C44 K7 semua ms positif serta query dan cache sah: ms_buruk=0 query_buruk=0 cache_buruk=0
+[ LULUS ] C45 kelengkapan sesi wajib M1: total_berkas=40 hilang=[]
+[ LULUS ] C45 semua berkas M1 lulus kerapatan, 4 container, tanpa dashboard: gagal=[]
+[ LULUS ] C46 K4 kelengkapan q4.csv: baris=208 target=208 selisih=[]
+[ LULUS ] C46 K4 nilai ms positif: salah=0
+[ LULUS ] C46 K1 jumlah kelompok v0 112: salah=0 contoh=[]
+[ LULUS ] C47 kelengkapan 104 baris results/q6.csv: baris=104 kurang=[]
+[ LULUS ] C47 Delta sama dengan Parquet dan kolom persiapan sah: beda_dp=[] salah_prep=0 salah_ms=0
+[ LULUS ] C50 log analitik/cek_agregat.py LULUS: berkas=docs/bukti/uas/T5_cek_semua.log kurang=[] ada_gagal=False
+[ LULUS ] C50 11 CSV agregat ada serta kubus 4341 dan akurasi 569: hilang=[] kubus_ok=True akurasi_ok=True
+[ LULUS ] C51 agregat v5 Delta sama dengan Parquet dan B3 sesuai: berkas=docs/bukti/uas/T5_cek_semua.log kurang=[] ada_gagal=False
+[ LULUS ] C52 agregat v0 S4 filter baris asli sama dengan S1: berkas=docs/bukti/uas/T5_v0_k5_s4.log kurang=[] ada_gagal=False
+[ LULUS ] C53 9 grafik PNG A1 sampai B4 tersedia: hilang=[]
+[ LULUS ] C54 A1 total v0 11033/31061, v5 11033, 21 tahun: v0=11033/31061 v5=11033 tahun=21
+[ LULUS ] C54 A2 bulanan v0 sama dengan v5 dan Juli 1294: sama=True juli=1294
+[ LULUS ] C55 A3 lima kode teratas v0 dan v5: v0=[('US', 2992), ('IN', 1265), ('PH', 675), ('NP', 481), ('CN', 426)] v5=[('US', 3605), ('IN', 1500), ('PH', 728), ('NP', 548), ('CN', 458)]
+[ LULUS ] C55 A4 10 teratas global v0 dan v5: v0_ok=True v5_top1=[(4924, 5001)]
+[ LULUS ] C56 A5 komposisi pemicu v0 dan perubahan R5 v5: v0_ok=True v5_unknown=2482
+[ LULUS ] C57 B1 dasar hitung v0 9648 terisi dan 2442 > 0: terisi=9648 berkorban=2442 korban=31061
+[ LULUS ] C57 B2 sumber 2007..2017 dan 10988 kejadian: jumlah=10988 sumber_cocok=True
+[ LULUS ] C58 B3 seluruh 6 ukuran v0 dibanding v5 cocok: cocok=True ukuran=['baris_berubah', 'exact', 'korban', 'negara_kosong', 'pemicu_unknown', 'test']
+[ LULUS ] C59 B4 569 kombinasi v0, proporsi [0,1], dan jumlah cocok A3: ak_v0=569 prop_ok=True cocok_a3=True
+[ LULUS ] C60 kunci Redis s1 v5 (log T6): berkas=docs/bukti/uas/T6_s1_v5.log kurang=[] ada_gagal=False
+[ LULUS ] C60 kunci Redis s2 v5 (log T6): berkas=docs/bukti/uas/T6_s2_v5.log kurang=[] ada_gagal=False
+[ LULUS ] C60 kunci Redis s3 v5 (log T6): berkas=docs/bukti/uas/T6_s3_v5.log kurang=[] ada_gagal=False
+[ LULUS ] C60 kunci Redis s4 v5 (log T6): berkas=docs/bukti/uas/T6_s4_v5.log kurang=[] ada_gagal=False
+[ LULUS ] C60 glc:current v5 aktif untuk dashboard: berkas=docs/bukti/uas/T6_s1_v5_dashboard.log kurang=[] ada_gagal=False
+[ LULUS ] C61 kunci agregat S1 v0 (ID 355/1697, kubus 4341, akurasi 569): berkas=docs/bukti/uas/T6_s1_v0_dashboard.log kurang=[] ada_gagal=False
+[ LULUS ] C62 database 0 tidak berubah selama muat UAS: salah=[]
+[ LULUS ] C70 AppTest UjiDashboardAppTest lulus: kelas_uji=UjiDashboardAppTest kesimpulan_lulus=True
+[ LULUS ] C71 tidak ada perintah tulis Redis di dashboard/: temuan=[]
+[ LULUS ] C71 koneksi dashboard bawaan database 1 dan tolak 0: db_ok=True
+[ LULUS ] C72 AppTest UjiDashboardD1 lulus: kelas_uji=UjiDashboardD1 kesimpulan_lulus=True
+[ LULUS ] C73 AppTest UjiDashboardD2 lulus: kelas_uji=UjiDashboardD2 kesimpulan_lulus=True
+[ LULUS ] C74 AppTest UjiDashboardD3 lulus: kelas_uji=UjiDashboardD3 kesimpulan_lulus=True
+[ LULUS ] C75 AppTest UjiDashboardD4 lulus: kelas_uji=UjiDashboardD4 kesimpulan_lulus=True
+[ LULUS ] C76 AppTest UjiDashboardD5 lulus: kelas_uji=UjiDashboardD5 kesimpulan_lulus=True
+[ LULUS ] C80 G1-K1 bukti penghentian paksa sebelum job selesai dengan part- baru: delta=True parquet=True
+[ LULUS ] C80 G1-K2 tabel jumlah baris sebelum dan sesudah di results/gagal_tulis.md: berkas=gagal_tulis.md
+[ LULUS ] C80 G1-K3 riwayat versi Delta sebelum dan sesudah kill tercatat: ok=True
+[ LULUS ] C80 G1-K4 folder sementara s2/g1 sudah dihapus: ok=True
+[ LULUS ] C81 K1 kelengkapan kill dan bangun-ulang S1..S4: baris=8 kurang=[]
+[ LULUS ] C81 K3 nilai detik, used_memory, dan kunci bangun-ulang positif: salah=[]
+[ LULUS ] C81 log P1 database 0 aman: berkas=docs/bukti/uas/P1_pemulihan.log kurang=[] ada_gagal=False
+[ LULUS ] C82 K1 kelengkapan 36 baris (3 storage x 4 query x 3 klien): baris=36 kurang=[]
+[ LULUS ] C82 K2 konsistensi qps=jumlah_query/durasi_detik dan metrik positif: salah_qps=[] salah_nilai=[]
+[ LULUS ] C90 persentil ringkasan.csv sama dengan hitungan ulang: baris_aktual=128 baris_harapan=128 identik=True
+[ LULUS ] C91 hipotesis.md identik saat dibuat ulang: identik=True
+[ LULUS ] C91 setiap H1 sampai H5 punya status sah: {'H1': 'Tidak didukung', 'H2': 'Tidak didukung', 'H3': 'Tidak didukung', 'H4': 'Didukung', 'H5': 'Didukung'}
+[ LULUS ] C98 results/ hanya berisi berkas kontrak bagian 2.4: asing=[]
+[ LULUS ] C99 kesegaran log bukti UAS: diperiksa=18 semua segar
+[ LULUS ] DOC01 struktur repo D33, 30 November, X01..X05: lengkap di repo
+[ BELUM TERBUKTI ] DOC01 sinkronisasi eksternal dan tinjauan manusia: sinkronisasi GDocs/slide masih ditunda
+[ LULUS ] DOC02 bukti eksekusi paralel Spark (P02): explain, jobs.json, stages.json, dan action paralel tersedia
+[ BELUM TERBUKTI ] DOC02 tinjauan manusia rencana vs eksekusi: menunggu tinjauan manusia pada paket-pengumpulan-uas.md
+[ LULUS ] DOC03 struktur 9 entri A1 sampai B4 dan batas narasi: 9 entri lengkap dengan hasil dan batas
+[ BELUM TERBUKTI ] DOC03 tinjauan manusia narasi: tinjauan manusia belum lengkap
+[ LULUS ] DOC04 AppTest cakupan, label versi, dan kosong vs nol: lulus pada D2_D5_dashboard.log
+[ BELUM TERBUKTI ] DOC04 tangkapan layar visual dan tinjauan teks: menunggu tangkapan layar visual dan tinjauan manusia
+[ LULUS ] DOC05 9 tahap lifecycle, 5V, pemanfaatan, dan batas keamanan: struktur lengkap
+[ BELUM TERBUKTI ] DOC05 tinjauan manusia dan verifikasi ketentuan dataset: tinjauan manusia belum lengkap
+[ LULUS ] DOC06 verifikasi ukuran dan SHA-256 manifest: 22 berkas cocok 100%
+[ BELUM TERBUKTI ] DOC06 media PDF, video, latihan, dan tinjauan manusia: terbuka=['Belum diukur', 'Belum diverifikasi untuk paket UAS', 'Menunggu tinjauan manusia']
+STATUS IMPLEMENTASI: LULUS
+STATUS PAKET DOKUMENTASI: BELUM TERBUKTI
+KESIMPULAN PERIKSA_UAS: GAGAL
+# Kode keluar 1

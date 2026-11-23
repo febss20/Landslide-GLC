@@ -1,0 +1,15 @@
+# Tanggal UTC 2026-11-23T04:39:59.547504+00:00
+# Pelaksana Project Lead bersama asisten, peran Performance Analyst
+# Komit b8fff2799c7e10dee41d24d83356d152f98ecb15
+# Perintah python benchmark/ukuran.py --periksa results/ukuran.csv --tahap-wajib v0 --log docs/bukti/uas/U1_v0_periksa.log
+# UAS_ROOT=/glc/uas_demo
+# AGREGAT_ROOT=/glc/agregat_demo
+# REDIS_DB_UAS=3
+# SHA256 kode benchmark/ukuran.py 7ad2710494f3944c4c6817fe2698f1af4b0cc65d7d3e048b7f6edc26fca84c37
+# SHA256 kode common/config.py 22cb881bad91b6719776052e32d3a1967dea8f423c740755cfc84903bbcd00de
+# SHA256 kode benchmark/catat.py 76decc0dc98d8778302c87dfc38d111330ef1adb8ed03d6f063c177f3a64c8c1
+[ LULUS ] K1 kelengkapan: baris=56 wajib=9 hilang=0 contoh=[]
+[ LULUS ] K2 Delta tidak mengecil: monoton naik atau tetap
+[ LULUS ] K3 rasio dan komponen ukuran: diperiksa=56 salah=0 contoh=[]
+KESIMPULAN U1: LULUS
+# Kode keluar 0

@@ -1,0 +1,16 @@
+# Tanggal UTC 2026-11-23T02:08:36.944733+00:00
+# Pelaksana Project Lead bersama asisten, peran Data Collection Engineer
+# Komit tidak tersedia di container
+# Perintah python scripts/data/revisi.py --periksa-dokumen --log docs/bukti/uas/T4a_dokumen.log
+# UAS_ROOT=/glc/uas_demo
+# AGREGAT_ROOT=/glc/agregat_demo
+# REDIS_DB_UAS=3
+# SHA256 kode scripts/data/revisi.py f082f3eb10e7e71d9d60fc0a8374a865b43118f7016289672a7c290284f4d3f8
+# SHA256 kode common/config.py 22cb881bad91b6719776052e32d3a1967dea8f423c740755cfc84903bbcd00de
+# SHA256 kode common/kolom.py fb9a0cc8b9f1e71884bf2a3f808e8504393deb9e3be49146bdd74c52244ef3ef
+# SHA256 kode common/spark.py 15b1d111f361840bae69ca5fff26d0cf44ab3149b47e12efc86056d12000c02f
+[ LULUS ] K12 angka K1 sampai K5 untuk S1 sampai S4 ada di dokumen: hilang=[]
+[ LULUS ] K12 angka R1 S1 (K6, K7) serta batas inferensi dan simulasi: kurang=[]
+[ LULUS ] K12 bagian rincian dan contoh untuk R1 sampai R5: bagian_hilang=[]
+KESIMPULAN T4a: LULUS
+# Kode keluar 0

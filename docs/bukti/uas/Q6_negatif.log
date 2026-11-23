@@ -1,0 +1,21 @@
+# Tanggal UTC 2026-11-21T08:17:49.258165+00:00
+# Pelaksana Project Lead bersama asisten, peran Performance Analyst
+# Komit tidak tersedia di container
+# Perintah python parquet/time_travel.py --skenario s1 --cache hangat --ulangan 1 --salinan parquet_salinan_salah --log docs/bukti/uas/Q6_negatif.log
+# UAS_ROOT=/glc/uas_plan
+# AGREGAT_ROOT=/glc/agregat_plan
+# REDIS_DB_UAS=2
+# SHA256 kode parquet/time_travel.py d7f37bcffabbc09c62cdc97edc9c224bf45efd48085e254d01cd170a7285146f
+# SHA256 kode parquet/salin_versi.py 1b188cc78923f102aeb8b5cdde0fc0bc600ab39df90090855225d7cdbeafdf48
+# SHA256 kode common/config.py d7b0c9d13d7ebe99ee86bb9646b176cbe9c0db5e20dce8abea244576abbf1045
+# SHA256 kode common/kolom.py d4af00b1c7bb5a07e59e9f8f94cd3e7cc417afda9dd98226d8adbcb1f6541553
+# SHA256 kode common/spark.py 945527fe2e9b17e4f536846bca43107ed1c7d7ddb8193a5747f4a6f423db076b
+# Sumber lama=hdfs://namenode:8020/glc/uas_plan/s1/parquet_salinan_salah baru=hdfs://namenode:8020/glc/uas_plan/s1/parquet cache=hangat catat=False
+# Metadata persiapan: persiapan_detik=0.563 persiapan_byte=3157579
+# Pemanasan: ms=5600.068 selisih_korban=0 baris_berubah=0
+# Hangat 1/1: ms=1709.179 selisih_korban=0 baris_berubah=0
+[ GAGAL ] s1 K1 Parquet sama dengan Delta: parquet=(0,0) delta=(490,1697)
+[ GAGAL ] s1 K2 nilai selisih_korban dan baris_berubah cocok koreksi R3..R5: selisih_korban=0 (target 490) baris_berubah=0 (target 1697)
+[ LULUS ] s1 K4 persiapan_byte dan persiapan_detik positif: persiapan_byte=3157579 persiapan_detik=0.563
+KESIMPULAN Q6 parquet: GAGAL
+# Kode keluar 1

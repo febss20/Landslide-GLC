@@ -1,0 +1,17 @@
+# Tanggal UTC 2026-11-21T06:20:27.080778+00:00
+# Pelaksana Project Lead bersama asisten, peran Storage Engineer B
+# Komit tidak tersedia di container
+# Perintah python delta/revisi.py --skenario s1 --putaran r2 --jalur-tabel uji_negatif_t4b_delta --prefix-koreksi koreksi_uji_t4b --log docs/bukti/uas/T4b_negatif_id.log
+# UAS_ROOT=/glc/uas_plan
+# AGREGAT_ROOT=/glc/agregat_plan
+# REDIS_DB_UAS=2
+# SHA256 kode delta/revisi.py b338420394e74f6d40be199249d2d1dd4fcdcfc2537c5ff50c815bce104ecb30
+# SHA256 kode common/config.py d7b0c9d13d7ebe99ee86bb9646b176cbe9c0db5e20dce8abea244576abbf1045
+# SHA256 kode common/kolom.py d4af00b1c7bb5a07e59e9f8f94cd3e7cc417afda9dd98226d8adbcb1f6541553
+# SHA256 kode common/spark.py 945527fe2e9b17e4f536846bca43107ed1c7d7ddb8193a5747f4a6f423db076b
+# Target hdfs://namenode:8020/glc/uas_plan/s1/uji_negatif_t4b_delta varian=tersebar tabel=utama putaran=r2 catat=False
+# s1 delta r2 (tersebar): v2 tahun_kena=8 baris_koreksi=90 diperbarui=89 file+=8 file-=8 detik=8.349
+[ GAGAL ] s1 K2 r2 baris diperbarui sama dengan koreksi T4a: koreksi=90 diperbarui=89 target=90
+[ LULUS ] s1 Q5-K3 r2 file ditambah dan dihapus positif: file_ditambah=8 file_dihapus=8
+KESIMPULAN T4b: GAGAL
+# Kode keluar 1

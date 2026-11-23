@@ -1,0 +1,26 @@
+# Tanggal UTC 2026-11-21T03:36:38.308841+00:00
+# Pelaksana Project Lead bersama asisten, peran Storage Engineer A
+# Komit 19bcbfdc2d31286c537cc1917ca48523a8aaaa51
+# Perintah python redis/muat_uas.py --skenario s4 --versi 0 --hanya-periksa --log docs/bukti/uas/T6_s4_v0_pulih.log
+# UAS_ROOT=/glc/uas_plan
+# AGREGAT_ROOT=/glc/agregat_plan
+# REDIS_DB_UAS=2
+# SHA256 kode redis/muat_uas.py 37bc01ab99c2d8f7fddea23b579b8a9c08986cb9c360471c7100fb6589fd09da
+# SHA256 kode common/config.py d7b0c9d13d7ebe99ee86bb9646b176cbe9c0db5e20dce8abea244576abbf1045
+# SHA256 kode common/kolom.py d4af00b1c7bb5a07e59e9f8f94cd3e7cc417afda9dd98226d8adbcb1f6541553
+# SHA256 kode common/spark.py 945527fe2e9b17e4f536846bca43107ed1c7d7ddb8193a5747f4a6f423db076b
+# Sumber hdfs://namenode:8020/glc/uas_plan/s4/delta versionAsOf=0
+# Tujuan Redis redis:6379 db=2
+# Awal db0_DBSIZE=0 db2_DBSIZE=1103717 glc:current=None
+# Akhir db2_DBSIZE=1103717 used_memory=702906112 byte
+[ LULUS ] s4 v0 K1 jumlah HASH ev: terbaca=1103300 target=1103300
+[ LULUS ] s4 v0 K2 ZCARD top:fatal: terbaca=964800 target_delta=964800 target_acuan=964800
+[ LULUS ] s4 v0 K3 kunci country: terbaca=141 target=141
+[ LULUS ] s4 v0 K4 ringkasan country:ID: jumlah=35500 (target 35500) korban=169700 (target 169700)
+[ LULUS ] s4 v0 K6 isi 20 HASH acak sama dengan Delta: diperiksa=20 salah=0 contoh_salah=[]
+[ LULUS ] s4 v0 K7 glc:current tidak berubah tanpa --jadikan-aktif: sebelum=None sesudah=None
+[ LULUS ] s4 v0 K8 database UTS (db 0) tidak tersentuh: db0_sebelum=0 db0_sesudah=0
+# Info K5 dilewati karena --agregat tidak diberikan
+# Info K9 dilewati karena --catat tidak diberikan atau mode --hanya-periksa
+KESIMPULAN T6: LULUS
+# Kode keluar 0

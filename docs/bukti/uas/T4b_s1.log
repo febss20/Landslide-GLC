@@ -1,0 +1,35 @@
+# Tanggal UTC 2026-11-23T01:51:53.150178+00:00
+# Pelaksana Project Lead bersama asisten, peran Storage Engineer B
+# Komit tidak tersedia di container
+# Perintah python delta/revisi.py --skenario s1 --putaran semua --varian tersebar --tabel utama --catat --log docs/bukti/uas/T4b_s1.log
+# UAS_ROOT=/glc/uas_demo
+# AGREGAT_ROOT=/glc/agregat_demo
+# REDIS_DB_UAS=3
+# SHA256 kode delta/revisi.py b338420394e74f6d40be199249d2d1dd4fcdcfc2537c5ff50c815bce104ecb30
+# SHA256 kode common/config.py 22cb881bad91b6719776052e32d3a1967dea8f423c740755cfc84903bbcd00de
+# SHA256 kode common/kolom.py fb9a0cc8b9f1e71884bf2a3f808e8504393deb9e3be49146bdd74c52244ef3ef
+# SHA256 kode common/spark.py 15b1d111f361840bae69ca5fff26d0cf44ab3149b47e12efc86056d12000c02f
+# Target hdfs://namenode:8020/glc/uas_demo/s1/delta varian=tersebar tabel=utama putaran=r1,r2,r3,r4,r5 catat=True
+# s1 delta r1 (tersebar): v1 tahun_kena=7 baris_koreksi=1508 diperbarui=1508 file+=7 file-=7 detik=9.096 u1_byte_total=5135189 u1_byte_data=5073142 u1_byte_log=62047 u1_files=30 u1_rasio=0.847347
+# s1 delta r2 (tersebar): v2 tahun_kena=8 baris_koreksi=90 diperbarui=90 file+=8 file-=8 detik=5.424 u1_byte_total=7348903 u1_byte_data=7267287 u1_byte_log=81616 u1_files=39 u1_rasio=1.212628
+# s1 delta r3 (tersebar): v3 tahun_kena=12 baris_koreksi=110 diperbarui=110 file+=12 file-=12 detik=4.359 u1_byte_total=10463608 u1_byte_data=10353178 u1_byte_log=110430 u1_files=52 u1_rasio=1.726579
+# s1 delta r4 (tersebar): v4 tahun_kena=13 baris_koreksi=552 diperbarui=552 file+=13 file-=13 detik=3.970 u1_byte_total=13590159 u1_byte_data=13448637 u1_byte_log=141522 u1_files=66 u1_rasio=2.242485
+# s1 delta r5 (tersebar): v5 tahun_kena=16 baris_koreksi=1103 diperbarui=1103 file+=16 file-=16 detik=3.905 u1_byte_total=16747689 u1_byte_data=16568448 u1_byte_log=179241 u1_files=83 u1_rasio=2.763503
+[ LULUS ] s1 K2 r1 baris diperbarui sama dengan koreksi T4a: koreksi=1508 diperbarui=1508 target=1508
+[ LULUS ] s1 Q5-K3 r1 file ditambah dan dihapus positif: file_ditambah=7 file_dihapus=7
+[ LULUS ] s1 K2 r2 baris diperbarui sama dengan koreksi T4a: koreksi=90 diperbarui=90 target=90
+[ LULUS ] s1 Q5-K3 r2 file ditambah dan dihapus positif: file_ditambah=8 file_dihapus=8
+[ LULUS ] s1 K2 r3 baris diperbarui sama dengan koreksi T4a: koreksi=110 diperbarui=110 target=110
+[ LULUS ] s1 Q5-K3 r3 file ditambah dan dihapus positif: file_ditambah=12 file_dihapus=12
+[ LULUS ] s1 K2 r4 baris diperbarui sama dengan koreksi T4a: koreksi=552 diperbarui=552 target=552
+[ LULUS ] s1 Q5-K3 r4 file ditambah dan dihapus positif: file_ditambah=13 file_dihapus=13
+[ LULUS ] s1 K2 r5 baris diperbarui sama dengan koreksi T4a: koreksi=1103 diperbarui=1103 target=1103
+[ LULUS ] s1 Q5-K3 r5 file ditambah dan dihapus positif: file_ditambah=16 file_dihapus=16
+[ LULUS ] s1 K1 riwayat versi 0 sampai 5 (WRITE lalu lima MERGE): versi=[0, 1, 2, 3, 4, 5] operasi=['WRITE', 'MERGE', 'MERGE', 'MERGE', 'MERGE', 'MERGE']
+[ LULUS ] s1 K7 riwayat tanpa operasi VACUUM: ada_vacuum=False
+[ LULUS ] s1 K6 versionAsOf 0 tetap terbaca utuh: baris_v0=11033 (target 11033) korban_v0=31061 (target 31061)
+[ LULUS ] s1 K3 R1 v5 sisa null dan enam negara terbanyak: null_cc=54 (target 54) top6=[('US', 3605), ('IN', 1500), ('PH', 728), ('NP', 548), ('CN', 458), ('ID', 410)]
+[ LULUS ] s1 K4 R2 v5 tanpa test dan glc bertambah 90 x f: test=0 glc=9469 (target 9469)
+[ LULUS ] s1 K5 R4 selisih total korban v5 dikurangi v0 cocok: baris_v5=11033 korban_v5=31551 selisih=490 harapan=490
+KESIMPULAN T4b: LULUS
+# Kode keluar 0

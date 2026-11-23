@@ -1,0 +1,55 @@
+# Tanggal UTC 2026-11-21T04:18:23.164276+00:00
+# Pelaksana Project Lead bersama asisten, peran Performance Analyst
+# Komit d79303ff78687c451e6d1d1ec365e8f2e6d85cfd
+# Perintah python analitik/agregat.py --versi v0 --skenario s2 --tanpa-filter-asli --tanpa-simpan-hdfs --dir-csv /app/logs/t5_negatif_s2 --log docs/bukti/uas/T5_v0_negatif.log
+# UAS_ROOT=/glc/uas_plan
+# AGREGAT_ROOT=/glc/agregat_plan
+# REDIS_DB_UAS=2
+# SHA256 kode analitik/agregat.py 12424068e0f2cd999a6a84d5d552eea67292d5f34f959a065219fd7e66de3b28
+# SHA256 kode common/config.py d7b0c9d13d7ebe99ee86bb9646b176cbe9c0db5e20dce8abea244576abbf1045
+# SHA256 kode common/kolom.py d4af00b1c7bb5a07e59e9f8f94cd3e7cc417afda9dd98226d8adbcb1f6541553
+# SHA256 kode common/spark.py 945527fe2e9b17e4f536846bca43107ed1c7d7ddb8193a5747f4a6f423db076b
+# Sumber hdfs://namenode:8020/glc/uas_plan/s2/delta filter_asli=False
+# Tujuan_HDFS dilewati
+# Tujuan_CSV /app/logs/t5_negatif_s2
+# v0 a1: ditulis 112 baris ke /app/logs/t5_negatif_s2/a1.csv
+# v0 a2: ditulis 1504 baris ke /app/logs/t5_negatif_s2/a2.csv
+# v0 a3: ditulis 141 baris ke /app/logs/t5_negatif_s2/a3.csv
+# v0 a4: ditulis 1350 baris ke /app/logs/t5_negatif_s2/a4.csv
+# v0 a5: ditulis 81 baris ke /app/logs/t5_negatif_s2/a5.csv
+# v0 b1: ditulis 124 baris ke /app/logs/t5_negatif_s2/b1.csv
+# v0 b2: ditulis 11 baris ke /app/logs/t5_negatif_s2/b2.csv
+# v0 b4: ditulis 141 baris ke /app/logs/t5_negatif_s2/b4.csv
+# v0 kubus: ditulis 20690 baris ke /app/logs/t5_negatif_s2/kubus.csv
+# v0 akurasi: ditulis 569 baris ke /app/logs/t5_negatif_s2/akurasi.csv
+[ GAGAL ] s2 K2 total kejadian dan korban v0: kejadian=110330 korban=310610
+[ GAGAL ] s2 K2 jumlah baris a1, kubus, akurasi v0: a1=112 kubus=20690 akurasi=569
+[ GAGAL ] s2 K2 kejadian B2 2007 sampai 2017: jumlah=109880 target=10988
+KESIMPULAN T5: GAGAL
+# Kode keluar 1
+# Tanggal UTC 2026-11-21T04:18:57.020160+00:00
+# Pelaksana Project Lead bersama asisten, peran Performance Analyst
+# Komit d79303ff78687c451e6d1d1ec365e8f2e6d85cfd
+# Perintah python analitik/cek_agregat.py --versi v0 --dir-hasil /app/logs/t5_negatif_s2 --banding-dir /app/results/analitik --log docs/bukti/uas/T5_v0_negatif.log
+# SHA256 kode analitik/cek_agregat.py 291c10a9d18d2ae2211ddf16810194c0764acfa468e3a9a2795b8b4f56b7a17b
+# SHA256 kode analitik/agregat.py 12424068e0f2cd999a6a84d5d552eea67292d5f34f959a065219fd7e66de3b28
+# Dir_hasil /app/logs/t5_negatif_s2
+[ GAGAL ] K1 a1 v0 sama dengan hitungan independen: selisih nilai contoh=[(('v0', '2010', 'landslide'), 'jumlah', '10960', '1096'), (('v0', '2010', 'landslide'), 'korban', '40520', '4052'), (('v0', '1997', 'rock_fall'), 'jumlah', '10', '1')]
+[ GAGAL ] K1 a2 v0 sama dengan hitungan independen: jumlah_aktual=1504 jumlah_acuan=754 hilang=0 ekstra=750
+[ GAGAL ] K1 a3 v0 sama dengan hitungan independen: selisih nilai contoh=[(('v0', 'MY'), 'jumlah', '1710', '171'), (('v0', 'MY'), 'korban', '990', '99'), (('v0', 'PA'), 'jumlah', '440', '44')]
+[ GAGAL ] K1 a4 v0 sama dengan hitungan independen: jumlah_aktual=1350 jumlah_acuan=836 hilang=0 ekstra=514
+[ GAGAL ] K1 a5 v0 sama dengan hitungan independen: selisih nilai contoh=[(('v0', 'rain', 'small'), 'jumlah', '9230', '923'), (('v0', 'unknown', 'small'), 'jumlah', '3510', '351'), (('v0', 'downpour', 'small'), 'jumlah', '9440', '944')]
+[ GAGAL ] K1 b1 v0 sama dengan hitungan independen: selisih nilai contoh=[(('v0', 'freeze_thaw', 'landslide'), 'terisi', '140', '14'), (('v0', 'freeze_thaw', 'landslide'), 'total_korban', '240', '24'), (('v0', 'other', 'rock_fall'), 'terisi', '10', '1')]
+[ GAGAL ] K1 b2 v0 sama dengan hitungan independen: selisih nilai contoh=[(('v0', '2008'), 'jumlah', '5530', '553'), (('v0', '2013'), 'jumlah', '11320', '1132'), (('v0', '2015'), 'jumlah', '13410', '1341')]
+[ GAGAL ] K1 b4 v0 sama dengan hitungan independen: selisih nilai contoh=[(('v0', 'MY'), 'jumlah', '1710', '171'), (('v0', 'PA'), 'jumlah', '440', '44'), (('v0', 'EG'), 'jumlah', '10', '1')]
+[ GAGAL ] K1 kubus v0 sama dengan hitungan independen: jumlah_aktual=20690 jumlah_acuan=4341 hilang=0 ekstra=16349
+[ GAGAL ] K1 akurasi v0 sama dengan hitungan independen: selisih nilai contoh=[(('v0', 'MY', '1km'), 'jumlah', '390', '39'), (('v0', 'AU', '1km'), 'jumlah', '230', '23'), (('v0', 'GD', '5km'), 'jumlah', '10', '1')]
+[ GAGAL ] K2 angka kunci v0: kejadian=110330 korban=310610 kubus=20690 akurasi=569 a1=112
+[ GAGAL ] A3 lima kode teratas v0: [('US', 29920), ('IN', 12650), ('PH', 6750), ('NP', 4810), ('CN', 4260)]
+[ GAGAL ] A4 10 teratas global v0: teratas=[(1, 9004924, 5000), (2, 8004924, 5000), (3, 7004924, 5000)]
+[ GAGAL ] A5 pemicu teratas v0: {'downpour': 46800, 'rain': 25920, 'unknown': 16910, 'continuous_rain': 7480, 'tropical_cyclone': 5610, 'kosong': 230}
+[ GAGAL ] B1 dasar hitung v0: terisi=96480 lebih_dari_0=24420 nol=72060
+[ GAGAL ] B2 sumber per tahun dan total 2007 sampai 2017: total=109880 tahun=11
+[ GAGAL ] K5 agregat S4 (filter asli) identik dengan S1: diperiksa=10 berbeda=['a1', 'a2', 'a3', 'a4', 'a5', 'b1', 'b2', 'b4', 'kubus', 'akurasi']
+KESIMPULAN T5 cek_agregat: GAGAL
+# Kode keluar 1

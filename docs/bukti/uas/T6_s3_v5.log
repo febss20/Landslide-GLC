@@ -1,0 +1,32 @@
+# Tanggal UTC 2026-11-23T02:43:34.610733+00:00
+# Pelaksana Project Lead bersama asisten, peran Storage Engineer A
+# Komit tidak tersedia di container
+# Perintah python redis/muat_uas.py --skenario s3 --versi 5 --ulangan 3 --catat --log docs/bukti/uas/T6_s3_v5.log
+# UAS_ROOT=/glc/uas_demo
+# AGREGAT_ROOT=/glc/agregat_demo
+# REDIS_DB_UAS=3
+# SHA256 kode redis/muat_uas.py 37bc01ab99c2d8f7fddea23b579b8a9c08986cb9c360471c7100fb6589fd09da
+# SHA256 kode common/config.py 22cb881bad91b6719776052e32d3a1967dea8f423c740755cfc84903bbcd00de
+# SHA256 kode common/kolom.py fb9a0cc8b9f1e71884bf2a3f808e8504393deb9e3be49146bdd74c52244ef3ef
+# SHA256 kode common/spark.py 15b1d111f361840bae69ca5fff26d0cf44ab3149b47e12efc86056d12000c02f
+# Sumber hdfs://namenode:8020/glc/uas_demo/s3/delta versionAsOf=5
+# Tujuan Redis redis:6379 db=3
+# Awal db0_DBSIZE=0 db3_DBSIZE=0 glc:current=None
+# Ulangan 1/3: UNLINK glc:v5:* sebanyak 0 kunci
+# Ulangan 1/3: baris=551650 berkorban=485839 detik=25.833 baris_per_detik=21354.655 used_memory=359876392
+# Ulangan 2/3: UNLINK glc:v5:* sebanyak 552074 kunci
+# Ulangan 2/3: baris=551650 berkorban=485839 detik=19.334 baris_per_detik=28532.865 used_memory=351747320
+# Ulangan 3/3: UNLINK glc:v5:* sebanyak 552074 kunci
+# Ulangan 3/3: baris=551650 berkorban=485839 detik=19.543 baris_per_detik=28227.647 used_memory=352110464
+# Akhir db3_DBSIZE=552074 used_memory=352130936 byte
+[ LULUS ] s3 v5 K1 jumlah HASH ev: terbaca=551650 target=551650
+[ LULUS ] s3 v5 K2 ZCARD top:fatal: terbaca=485839 target_delta=485839 target_acuan=485839
+[ LULUS ] s3 v5 K3 kunci country: terbaca=141 target=141
+[ LULUS ] s3 v5 K4 ringkasan country:ID: jumlah=20500 (target 20500) korban=90412 (target 90412)
+[ LULUS ] s3 v5 K6 isi 20 HASH acak sama dengan Delta: diperiksa=20 salah=0 contoh_salah=[]
+[ LULUS ] s3 v5 K7 glc:current tidak berubah tanpa --jadikan-aktif: sebelum=None sesudah=None
+[ LULUS ] s3 v5 K8 database UTS (db 0) tidak tersentuh: db0_sebelum=0 db0_sesudah=0
+[ LULUS ] s3 v5 K9 memori tercatat di results/ukuran.csv: baris_sesuai=1 byte_total_terakhir=352130936
+# Info K5 dilewati karena --agregat tidak diberikan
+KESIMPULAN T6: LULUS
+# Kode keluar 0

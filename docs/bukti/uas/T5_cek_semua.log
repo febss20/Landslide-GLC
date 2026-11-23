@@ -1,0 +1,44 @@
+# Tanggal UTC 2026-11-23T02:31:34.946076+00:00
+# Pelaksana Project Lead bersama asisten, peran Performance Analyst
+# Komit tidak tersedia di container
+# Perintah python analitik/cek_agregat.py --versi semua --log docs/bukti/uas/T5_cek_semua.log
+# SHA256 kode analitik/cek_agregat.py 8bac9c445b4d6d28f55635df585e41704f226a26eb83fdb1da10e15138836b9b
+# SHA256 kode analitik/agregat.py 12424068e0f2cd999a6a84d5d552eea67292d5f34f959a065219fd7e66de3b28
+# Dir_hasil /app/results/analitik
+[ LULUS ] K1 a1 v0 sama dengan hitungan independen: cocok penuh 112 baris
+[ LULUS ] K1 a2 v0 sama dengan hitungan independen: cocok penuh 754 baris
+[ LULUS ] K1 a3 v0 sama dengan hitungan independen: cocok penuh 141 baris
+[ LULUS ] K1 a4 v0 sama dengan hitungan independen: cocok penuh 836 baris
+[ LULUS ] K1 a5 v0 sama dengan hitungan independen: cocok penuh 81 baris
+[ LULUS ] K1 b1 v0 sama dengan hitungan independen: cocok penuh 124 baris
+[ LULUS ] K1 b2 v0 sama dengan hitungan independen: cocok penuh 11 baris
+[ LULUS ] K1 b4 v0 sama dengan hitungan independen: cocok penuh 141 baris
+[ LULUS ] K1 kubus v0 sama dengan hitungan independen: cocok penuh 4341 baris
+[ LULUS ] K1 akurasi v0 sama dengan hitungan independen: cocok penuh 569 baris
+[ LULUS ] K2 angka kunci v0: kejadian=11033 korban=31061 kubus=4341 akurasi=569 a1=112
+[ LULUS ] A3 lima kode teratas v0: [('US', 2992), ('IN', 1265), ('PH', 675), ('NP', 481), ('CN', 426)]
+[ LULUS ] A4 10 teratas global v0: teratas=[(1, 4924, 5000), (2, 6009, 2100), (3, 2218, 1765)]
+[ LULUS ] A5 pemicu teratas v0: {'downpour': 4680, 'rain': 2592, 'unknown': 1691, 'continuous_rain': 748, 'tropical_cyclone': 561, 'kosong': 23}
+[ LULUS ] B1 dasar hitung v0: terisi=9648 lebih_dari_0=2442 nol=7206
+[ LULUS ] B2 sumber per tahun dan total 2007 sampai 2017: total=10988 tahun=11
+[ LULUS ] K3 a1 v5 Delta sama dengan Parquet: cocok penuh 112 baris
+[ LULUS ] K3 a2 v5 Delta sama dengan Parquet: cocok penuh 787 baris
+[ LULUS ] K3 a3 v5 Delta sama dengan Parquet: cocok penuh 141 baris
+[ LULUS ] K3 a4 v5 Delta sama dengan Parquet: cocok penuh 867 baris
+[ LULUS ] K3 a5 v5 Delta sama dengan Parquet: cocok penuh 81 baris
+[ LULUS ] K3 b1 v5 Delta sama dengan Parquet: cocok penuh 121 baris
+[ LULUS ] K3 b2 v5 Delta sama dengan Parquet: cocok penuh 11 baris
+[ LULUS ] K3 b4 v5 Delta sama dengan Parquet: cocok penuh 141 baris
+[ LULUS ] K3 kubus v5 Delta sama dengan Parquet: cocok penuh 4967 baris
+[ LULUS ] K3 akurasi v5 Delta sama dengan Parquet: cocok penuh 601 baris
+[ LULUS ] A1-3 total kejadian v5 tetap 11.033: total=11033
+[ LULUS ] A2-1 jumlah per bulan v5 sama dengan v0: bulan_sama=True
+[ LULUS ] A3-1 lima kode teratas v5: terbaca=[('US', 3605), ('IN', 1500), ('PH', 728), ('NP', 548), ('CN', 458)]
+[ LULUS ] B4-2 proporsi dalam [0,1] dan jumlah per kode sama dengan a3 (v5): prop_ok=True kode_sama=True
+[ LULUS ] B3-1 negara_kosong 1562 menjadi 54: terbaca=(1562, 54, -1508)
+[ LULUS ] B3-2 test 90 menjadi 0: terbaca=(90, 0, -90)
+[ LULUS ] B3-3 exact v5 minus v0 cocok R3 non-exact di v0: selisih=(1386, 1484, 98) target_diff=98
+[ LULUS ] B3-4 korban v5 minus v0 cocok T4b K5: selisih=(31061, 31551, 490) target_diff=490
+[ LULUS ] B3-5 baris_berubah cocok gabungan R1..R5 S1: terbaca=(0, 3056, 3056) target=3056
+KESIMPULAN T5 cek_agregat: LULUS
+# Kode keluar 0

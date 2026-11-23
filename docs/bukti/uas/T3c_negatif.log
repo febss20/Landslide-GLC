@@ -1,0 +1,70 @@
+# Tanggal UTC 2026-11-21T02:33:17.570409+00:00
+# Pelaksana Project Lead bersama asisten, peran Performance Analyst
+# Komit 81afb5b0be9259f5b222305f15370a2bfe5c3c48
+# Perintah python parquet/muat_skenario.py --skenario s1 --sumber hdfs://namenode:8020/glc/uas_plan/s1/uji_negatif_csv --tujuan uji_negatif_parquet --log docs/bukti/uas/T3c_negatif.log
+# UAS_ROOT=/glc/uas_plan
+# AGREGAT_ROOT=/glc/agregat_plan
+# REDIS_DB_UAS=2
+# SHA256 kode parquet/muat_skenario.py 999b2066fc5b5ce9265013ed7becb87c4fd065fdda6492497252fad4b2bb115a
+# SHA256 kode delta/muat_skenario.py b790debfe70c70c85ffd2efd81d031d09a10a25c0af6bc9d17f42980a889e09f
+# SHA256 kode common/baca_csv.py 3897041c866cc17b2bd69a5c429783cb1502b3cc59676f757e16b82de731ca9b
+# SHA256 kode common/config.py d7b0c9d13d7ebe99ee86bb9646b176cbe9c0db5e20dce8abea244576abbf1045
+# SHA256 kode common/spark.py 945527fe2e9b17e4f536846bca43107ed1c7d7ddb8193a5747f4a6f423db076b
+# Sumber hdfs://namenode:8020/glc/uas_plan/s1/uji_negatif_csv
+# Tujuan hdfs://namenode:8020/glc/uas_plan/s1/uji_negatif_parquet
+# Ulangan 1/1: baris=11032 detik=5.472 baris_per_detik=2016.229
+[ GAGAL ] s1 K1 jumlah baris: terbaca=11032 target=11033
+[ LULUS ] s1 K3 skema 23 kolom: 23 kolom cocok nama dan tipe, partisi=tahun
+[ LULUS ] s1 K4 partisi 21 tahun: distinct_tahun=21 folder_partisi=21
+[ GAGAL ] s1 K5 isi sama dengan CSV sumber: tabel_minus_csv=0 csv_minus_tabel=1
+[ GAGAL ] s1 K6 baris asli: baris_asli=11032 korban_asli=31050
+[ GAGAL ] s1 K7 total korban: terbaca=31050 target=31061
+[ LULUS ] s1 K8 replikasi HDFS: healthy=True files=22 under_replicated=0 missing=0 corrupt=0
+[ GAGAL ] s1 K10 sama dengan Delta v0: parquet_minus_delta=0 delta_minus_parquet=1
+[ LULUS ] s1 K11 satu bacaan bersama: delta/muat_skenario.py dan parquet/muat_skenario.py memakai baca_csv_bersih
+# Info K9 dilewati karena --catat tidak diberikan atau mode --hanya-periksa
+KESIMPULAN T3c: GAGAL
+# Kode keluar 1
+# Tanggal UTC 2026-11-21T02:33:42.555066+00:00
+# Pelaksana Project Lead bersama asisten, peran Performance Analyst
+# Komit 81afb5b0be9259f5b222305f15370a2bfe5c3c48
+# Perintah python parquet/muat_skenario.py --skenario s1 --log docs/bukti/uas/T3c_negatif.log
+# UAS_ROOT=/glc/uas_plan
+# AGREGAT_ROOT=/glc/agregat_plan
+# REDIS_DB_UAS=2
+# SHA256 kode parquet/muat_skenario.py 999b2066fc5b5ce9265013ed7becb87c4fd065fdda6492497252fad4b2bb115a
+# SHA256 kode delta/muat_skenario.py b790debfe70c70c85ffd2efd81d031d09a10a25c0af6bc9d17f42980a889e09f
+# SHA256 kode common/baca_csv.py 3897041c866cc17b2bd69a5c429783cb1502b3cc59676f757e16b82de731ca9b
+# SHA256 kode common/config.py d7b0c9d13d7ebe99ee86bb9646b176cbe9c0db5e20dce8abea244576abbf1045
+# SHA256 kode common/spark.py 945527fe2e9b17e4f536846bca43107ed1c7d7ddb8193a5747f4a6f423db076b
+# Sumber hdfs://namenode:8020/glc/uas_plan/s1/csv/data.csv
+# Tujuan hdfs://namenode:8020/glc/uas_plan/s1/parquet
+[ GAGAL ] Folder Parquet sudah ada di hdfs://namenode:8020/glc/uas_plan/s1/parquet. Gunakan --muat-ulang untuk menulis ulang.
+KESIMPULAN T3c: GAGAL
+# Kode keluar 2
+# Tanggal UTC 2026-11-21T02:33:47.332406+00:00
+# Pelaksana Project Lead bersama asisten, peran Performance Analyst
+# Komit 81afb5b0be9259f5b222305f15370a2bfe5c3c48
+# Perintah python parquet/muat_skenario.py --skenario s1 --tujuan uji_negatif_k10 --hanya-periksa --log docs/bukti/uas/T3c_negatif.log
+# UAS_ROOT=/glc/uas_plan
+# AGREGAT_ROOT=/glc/agregat_plan
+# REDIS_DB_UAS=2
+# SHA256 kode parquet/muat_skenario.py 999b2066fc5b5ce9265013ed7becb87c4fd065fdda6492497252fad4b2bb115a
+# SHA256 kode delta/muat_skenario.py b790debfe70c70c85ffd2efd81d031d09a10a25c0af6bc9d17f42980a889e09f
+# SHA256 kode common/baca_csv.py 3897041c866cc17b2bd69a5c429783cb1502b3cc59676f757e16b82de731ca9b
+# SHA256 kode common/config.py d7b0c9d13d7ebe99ee86bb9646b176cbe9c0db5e20dce8abea244576abbf1045
+# SHA256 kode common/spark.py 945527fe2e9b17e4f536846bca43107ed1c7d7ddb8193a5747f4a6f423db076b
+# Sumber hdfs://namenode:8020/glc/uas_plan/s1/csv/data.csv
+# Tujuan hdfs://namenode:8020/glc/uas_plan/s1/uji_negatif_k10
+[ LULUS ] s1 K1 jumlah baris: terbaca=11033 target=11033
+[ LULUS ] s1 K3 skema 23 kolom: 23 kolom cocok nama dan tipe, partisi=tahun
+[ LULUS ] s1 K4 partisi 21 tahun: distinct_tahun=21 folder_partisi=21
+[ GAGAL ] s1 K5 isi sama dengan CSV sumber: tabel_minus_csv=1 csv_minus_tabel=1
+[ GAGAL ] s1 K6 baris asli: baris_asli=11033 korban_asli=31062
+[ GAGAL ] s1 K7 total korban: terbaca=31062 target=31061
+[ LULUS ] s1 K8 replikasi HDFS: healthy=True files=22 under_replicated=0 missing=0 corrupt=0
+[ GAGAL ] s1 K10 sama dengan Delta v0: parquet_minus_delta=1 delta_minus_parquet=1
+[ LULUS ] s1 K11 satu bacaan bersama: delta/muat_skenario.py dan parquet/muat_skenario.py memakai baca_csv_bersih
+# Info K9 dilewati karena --catat tidak diberikan atau mode --hanya-periksa
+KESIMPULAN T3c: GAGAL
+# Kode keluar 1

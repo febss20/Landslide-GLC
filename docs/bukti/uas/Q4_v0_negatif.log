@@ -1,0 +1,19 @@
+# Tanggal UTC 2026-11-21T04:02:15.465245+00:00
+# Pelaksana Project Lead bersama asisten, peran Performance Analyst
+# Komit adbc2416e2509ba64cc0be380d4093879e04d051
+# Perintah python benchmark/q4.py --skenario s1 --storage delta --versi v0 --cache hangat --ulangan 1 --tujuan uji_negatif_q4_delta --log docs/bukti/uas/Q4_v0_negatif.log
+# UAS_ROOT=/glc/uas_plan
+# AGREGAT_ROOT=/glc/agregat_plan
+# REDIS_DB_UAS=2
+# SHA256 kode benchmark/q4.py d4c5e3958b44eeb84a7d05c1b2ed07e4f3ac0c3b00c83c523aa6804b3ae51278
+# SHA256 kode common/config.py d7b0c9d13d7ebe99ee86bb9646b176cbe9c0db5e20dce8abea244576abbf1045
+# SHA256 kode common/spark.py 945527fe2e9b17e4f536846bca43107ed1c7d7ddb8193a5747f4a6f423db076b
+# SHA256 kode benchmark/catat.py 422b2395aa60c0689eb0bb61469f96b48c19bf7f59f854a9ec9dacdc7993f679
+# Target hdfs://namenode:8020/glc/uas_plan/s1/uji_negatif_q4_delta
+# Pemanasan: ms=12162.825 baris_hasil=112
+# Hangat 1/1: ms=890.844 baris_hasil=112
+[ LULUS ] s1 delta v0 hangat K1 jumlah kelompok v0: terbaca=112 target=112
+[ GAGAL ] s1 delta v0 hangat K2 isi v0 sama dengan f kali S1: selisih_kunci=0 selisih_nilai=7 faktor=1
+[ GAGAL ] s1 delta v0 hangat K3 delta sama dengan parquet: kelompok_delta=112 kelompok_parquet=112
+KESIMPULAN Q4: GAGAL
+# Kode keluar 1

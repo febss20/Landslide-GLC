@@ -1,0 +1,47 @@
+# Tanggal 20 November 2026, Project Lead bersama asisten
+# Komit sumber 288b4b322ad72b1a94d07fcf31244169614f8309, perubahan belum dikomit
+# Perintah stop dashboard dan HDFS, lalu recreate hanya HDFS sesuai D31
+ Container glc-uts-dashboard-1  Stopping
+ Container glc-uts-dashboard-1  Stopped
+ Container glc-uts-datanode-1  Stopping
+ Container glc-uts-datanode-1  Stopped
+ Container glc-uts-namenode-1  Stopping
+ Container glc-uts-namenode-1  Stopped
+ Volume glc-uts_hdfs_datanode  Creating
+ Volume glc-uts_hdfs_datanode  Created
+ Volume glc-uts_hdfs_namenode  Creating
+ Volume glc-uts_hdfs_namenode  Created
+ Container glc-uts-namenode-1  Recreate
+ Container glc-uts-namenode-1  Recreated
+ Container glc-uts-datanode-1  Recreate
+ Container glc-uts-datanode-1  Recreated
+ Container glc-uts-namenode-1  Starting
+ Container glc-uts-namenode-1  Started
+ Container glc-uts-datanode-1  Starting
+ Container glc-uts-datanode-1  Started
+# Perintah python scripts/salin_ke_hdfs.py
+1. Membuat direktori /glc/raw di HDFS...
+2. Menyalin /input/raw/Global_Landslide_Catalog_Export_rows.csv ke /glc/raw/Global_Landslide_Catalog_Export_rows.csv...
+3. Memeriksa keberadaan berkas di HDFS...
+-rw-r--r--   1 hadoop supergroup    8479717 2026-11-20 04:48 /glc/raw/Global_Landslide_Catalog_Export_rows.csv
+4. Menghitung checksum SHA-256 dari HDFS...
+SHA-256 HDFS : 2c4898899dd4f373c4320e121c5b655ebb5394d431fa42e57ec4828d07d48b04
+SHA-256 Acuan: 2c4898899dd4f373c4320e121c5b655ebb5394d431fa42e57ec4828d07d48b04
+Verifikasi berhasil: Berkas di HDFS identik dengan CSV sumber.
+# Kode keluar 0
+# Uji stop/start HDFS utama sesudah pemulihan CSV, sesuai persetujuan D31
+ Container glc-uts-datanode-1  Stopping
+ Container glc-uts-datanode-1  Stopped
+ Container glc-uts-namenode-1  Stopping
+ Container glc-uts-namenode-1  Stopped
+ Container glc-uts-namenode-1  Starting
+ Container glc-uts-namenode-1  Started
+ Container glc-uts-datanode-1  Starting
+ Container glc-uts-datanode-1  Started
+
+# Perintah docker compose exec -T namenode hdfs dfs -cat /glc/raw/Global_Landslide_Catalog_Export_rows.csv
+# Isi CSV tidak dicetak, hanya checksum
+SHA256 2c4898899dd4f373c4320e121c5b655ebb5394d431fa42e57ec4828d07d48b04
+Byte 8479717
+Kode keluar 0
+KESIMPULAN persistensi CSV setelah stop/start: LULUS

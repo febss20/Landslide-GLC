@@ -1,0 +1,21 @@
+# Tanggal UTC 2026-11-20T07:55:50.395857+00:00
+# Pelaksana Project Lead bersama asisten, peran Data Collection Engineer
+# Komit f169b9f3d3db1b146f141c140fea4c9044da83fe, hash kode menunjukkan keadaan kerja aktual
+# Perintah python scripts/salin_skenario_ke_hdfs.py --skenario s1 --log docs/bukti/uas/T3a_negatif.log
+# UAS_ROOT=/glc/uas_plan
+# AGREGAT_ROOT=/glc/agregat_plan
+# REDIS_DB_UAS=2
+# SHA256 kode scripts/salin_skenario_ke_hdfs.py 6ea2b61e92205d39b5521fa67e2966ed33e605c5383d7d1dea64371bb915dff1
+# SHA256 kode common/config.py d7b0c9d13d7ebe99ee86bb9646b176cbe9c0db5e20dce8abea244576abbf1045
+# SHA256 kode scripts/bersihkan.py a626d3cadc79650cdced9439b08ea42103a6ae12eb97d2120c8f9d54ea3f9dee
+# SHA256 kode scripts/data/generate.py 7dfb3d5076ecd4f24de8ae653fedeeb18417171287c67042a1e8a6fe8370f695
+# Sumber host data/generated/s1.csv
+# Sumber NameNode /input/generated/s1.csv SHA256 a309b5a89e01c4a942cd32177db49052212d4e86e3c12cb6ab5eb286efba6bab
+# Tujuan hdfs://namenode:8020/glc/uas_plan/s1/csv/data.csv
+# Uji negatif mengubah tepat satu byte pada offset 100 tanpa mengubah ukuran
+# Perintah kerusakan docker compose exec -T -e UAS_ROOT=/glc/uas_plan -e AGREGAT_ROOT=/glc/agregat_plan -e REDIS_DB_UAS=2 namenode hdfs dfs -put -f - hdfs://namenode:8020/glc/uas_plan/s1/csv/data.csv
+[ LULUS ] s1 K1 berkas ada: hdfs://namenode:8020/glc/uas_plan/s1/csv/data.csv
+[ GAGAL ] s1 K2 SHA-256: lokal=a309b5a89e01c4a942cd32177db49052212d4e86e3c12cb6ab5eb286efba6bab HDFS=559f479d0df270cf21aadacb03f1b9ebe7c3994405cb2310d3391992e9c6602f
+[ LULUS ] s1 K3 ukuran byte: lokal=6060311 HDFS=6060311
+KESIMPULAN T3a: GAGAL
+# Kode keluar 1

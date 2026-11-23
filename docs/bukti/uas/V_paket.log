@@ -1,0 +1,19 @@
+# Tanggal UTC 2026-11-23T04:51:53.959792+00:00
+# Pelaksana Project Lead bersama asisten, peran Performance Analyst
+# Perintah python benchmark/periksa_uas.py --paket --log docs/bukti/uas/V_paket.log
+# Root D:\KULIAH\KULIAH Y4\BIGDATA\longsor-resmi
+[ LULUS ] DOC01 struktur repo D33, 30 November, X01..X05: lengkap di repo
+[ BELUM TERBUKTI ] DOC01 sinkronisasi eksternal dan tinjauan manusia: sinkronisasi GDocs/slide masih ditunda
+[ LULUS ] DOC02 bukti eksekusi paralel Spark (P02): explain, jobs.json, stages.json, dan action paralel tersedia
+[ BELUM TERBUKTI ] DOC02 tinjauan manusia rencana vs eksekusi: menunggu tinjauan manusia pada paket-pengumpulan-uas.md
+[ LULUS ] DOC03 struktur 9 entri A1 sampai B4 dan batas narasi: 9 entri lengkap dengan hasil dan batas
+[ BELUM TERBUKTI ] DOC03 tinjauan manusia narasi: tinjauan manusia belum lengkap
+[ LULUS ] DOC04 AppTest cakupan, label versi, dan kosong vs nol: lulus pada D2_D5_dashboard.log
+[ BELUM TERBUKTI ] DOC04 tangkapan layar visual dan tinjauan teks: menunggu tangkapan layar visual dan tinjauan manusia
+[ LULUS ] DOC05 9 tahap lifecycle, 5V, pemanfaatan, dan batas keamanan: struktur lengkap
+[ BELUM TERBUKTI ] DOC05 tinjauan manusia dan verifikasi ketentuan dataset: tinjauan manusia belum lengkap
+[ LULUS ] DOC06 verifikasi ukuran dan SHA-256 manifest: 22 berkas cocok 100%
+[ BELUM TERBUKTI ] DOC06 media PDF, video, latihan, dan tinjauan manusia: terbuka=['Belum diukur', 'Belum diverifikasi untuk paket UAS', 'Menunggu tinjauan manusia']
+STATUS PAKET DOKUMENTASI: BELUM TERBUKTI
+KESIMPULAN PERIKSA_UAS: GAGAL
+# Kode keluar 1

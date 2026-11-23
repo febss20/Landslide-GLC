@@ -1,0 +1,55 @@
+# Tanggal UTC 2026-11-23T04:24:51.809935+00:00
+# Pelaksana Project Lead bersama asisten, peran Performance Analyst
+# Komit tidak tersedia di container
+# Perintah python analitik/agregat.py --versi v0 --skenario s4 --tanpa-simpan-hdfs --dir-csv /app/logs/t5_s4_uji --log docs/bukti/uas/T5_v0_k5_s4.log
+# UAS_ROOT=/glc/uas_demo
+# AGREGAT_ROOT=/glc/agregat_demo
+# REDIS_DB_UAS=3
+# SHA256 kode analitik/agregat.py 12424068e0f2cd999a6a84d5d552eea67292d5f34f959a065219fd7e66de3b28
+# SHA256 kode common/config.py 22cb881bad91b6719776052e32d3a1967dea8f423c740755cfc84903bbcd00de
+# SHA256 kode common/kolom.py fb9a0cc8b9f1e71884bf2a3f808e8504393deb9e3be49146bdd74c52244ef3ef
+# SHA256 kode common/spark.py 15b1d111f361840bae69ca5fff26d0cf44ab3149b47e12efc86056d12000c02f
+# Sumber hdfs://namenode:8020/glc/uas_demo/s4/delta filter_asli=True
+# Tujuan_HDFS dilewati
+# Tujuan_CSV /app/logs/t5_s4_uji
+# v0 a1: ditulis 112 baris ke /app/logs/t5_s4_uji/a1.csv
+# v0 a2: ditulis 754 baris ke /app/logs/t5_s4_uji/a2.csv
+# v0 a3: ditulis 141 baris ke /app/logs/t5_s4_uji/a3.csv
+# v0 a4: ditulis 836 baris ke /app/logs/t5_s4_uji/a4.csv
+# v0 a5: ditulis 81 baris ke /app/logs/t5_s4_uji/a5.csv
+# v0 b1: ditulis 124 baris ke /app/logs/t5_s4_uji/b1.csv
+# v0 b2: ditulis 11 baris ke /app/logs/t5_s4_uji/b2.csv
+# v0 b4: ditulis 141 baris ke /app/logs/t5_s4_uji/b4.csv
+# v0 kubus: ditulis 4341 baris ke /app/logs/t5_s4_uji/kubus.csv
+# v0 akurasi: ditulis 569 baris ke /app/logs/t5_s4_uji/akurasi.csv
+[ LULUS ] s4 K2 total kejadian dan korban v0: kejadian=11033 korban=31061
+[ LULUS ] s4 K2 jumlah baris a1, kubus, akurasi v0: a1=112 kubus=4341 akurasi=569
+[ LULUS ] s4 K2 kejadian B2 2007 sampai 2017: jumlah=10988 target=10988
+KESIMPULAN T5: LULUS
+# Kode keluar 0
+# Tanggal UTC 2026-11-23T04:25:26.726989+00:00
+# Pelaksana Project Lead bersama asisten, peran Performance Analyst
+# Komit tidak tersedia di container
+# Perintah python analitik/cek_agregat.py --versi v0 --dir-hasil /app/logs/t5_v0_saja --banding-dir /app/logs/t5_s4_uji --log docs/bukti/uas/T5_v0_k5_s4.log
+# SHA256 kode analitik/cek_agregat.py 8bac9c445b4d6d28f55635df585e41704f226a26eb83fdb1da10e15138836b9b
+# SHA256 kode analitik/agregat.py 12424068e0f2cd999a6a84d5d552eea67292d5f34f959a065219fd7e66de3b28
+# Dir_hasil /app/logs/t5_v0_saja
+[ LULUS ] K1 a1 v0 sama dengan hitungan independen: cocok penuh 112 baris
+[ LULUS ] K1 a2 v0 sama dengan hitungan independen: cocok penuh 754 baris
+[ LULUS ] K1 a3 v0 sama dengan hitungan independen: cocok penuh 141 baris
+[ LULUS ] K1 a4 v0 sama dengan hitungan independen: cocok penuh 836 baris
+[ LULUS ] K1 a5 v0 sama dengan hitungan independen: cocok penuh 81 baris
+[ LULUS ] K1 b1 v0 sama dengan hitungan independen: cocok penuh 124 baris
+[ LULUS ] K1 b2 v0 sama dengan hitungan independen: cocok penuh 11 baris
+[ LULUS ] K1 b4 v0 sama dengan hitungan independen: cocok penuh 141 baris
+[ LULUS ] K1 kubus v0 sama dengan hitungan independen: cocok penuh 4341 baris
+[ LULUS ] K1 akurasi v0 sama dengan hitungan independen: cocok penuh 569 baris
+[ LULUS ] K2 angka kunci v0: kejadian=11033 korban=31061 kubus=4341 akurasi=569 a1=112
+[ LULUS ] A3 lima kode teratas v0: [('US', 2992), ('IN', 1265), ('PH', 675), ('NP', 481), ('CN', 426)]
+[ LULUS ] A4 10 teratas global v0: teratas=[(1, 4924, 5000), (2, 6009, 2100), (3, 2218, 1765)]
+[ LULUS ] A5 pemicu teratas v0: {'downpour': 4680, 'rain': 2592, 'unknown': 1691, 'continuous_rain': 748, 'tropical_cyclone': 561, 'kosong': 23}
+[ LULUS ] B1 dasar hitung v0: terisi=9648 lebih_dari_0=2442 nol=7206
+[ LULUS ] B2 sumber per tahun dan total 2007 sampai 2017: total=10988 tahun=11
+[ LULUS ] K5 agregat S4 (filter asli) identik dengan S1: diperiksa=10 berbeda=[]
+KESIMPULAN T5 cek_agregat: LULUS
+# Kode keluar 0

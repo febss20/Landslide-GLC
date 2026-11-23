@@ -15,11 +15,12 @@ services:
     command: ["hdfs", "namenode"]
     env_file: ./docker/hadoop/hadoop.env
     environment:
-      ENSURE_NAMENODE_DIR: /tmp/hadoop-root/dfs/name
+      ENSURE_NAMENODE_DIR: /data/name
     ports:
       - "9870:9870" # antarmuka web HDFS
     volumes:
       - ./data:/input:ro # CSV sumber, dipakai untuk menyalin ke HDFS
+      - hdfs_namenode:/data
     healthcheck:
       test: ["CMD-SHELL", "hdfs dfsadmin -safemode get | grep -q 'Safe mode is OFF'"]
       interval: 15s
@@ -30,6 +31,8 @@ services:
   datanode:
     <<: *batas
     image: apache/hadoop:3.3.6
+    volumes:
+      - hdfs_datanode:/data
     hostname: datanode
     command: ["hdfs", "datanode"]
     env_file: ./docker/hadoop/hadoop.env
@@ -78,6 +81,28 @@ services:
       - .:/app
       - ivy_cache:/root/.ivy2 # cache unduhan jar Delta
 
+  dashboard:
+    <<: *batas
+    profiles: ["dashboard"]
+    build:
+      context: .
+      dockerfile: docker/dashboard/Dockerfile
+    working_dir: /app
+    command: ["streamlit", "run", "dashboard/app.py", "--server.port", "8501", "--server.address", "0.0.0.0"]
+    environment:
+      REDIS_HOST: redis
+      REDIS_DB: "${REDIS_DB_UAS:-1}"
+      STREAMLIT_BROWSER_GATHER_USAGE_STATS: "false"
+    ports:
+      - "8501:8501"
+    volumes:
+      - .:/app:ro
+    depends_on:
+      redis:
+        condition: service_healthy
+
 volumes:
   redis_data:
   ivy_cache:
+  hdfs_namenode:
+  hdfs_datanode:

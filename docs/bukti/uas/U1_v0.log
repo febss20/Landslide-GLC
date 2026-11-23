@@ -1,0 +1,128 @@
+# Tanggal UTC 2026-11-23T01:22:57.635078+00:00
+# Pelaksana Project Lead bersama asisten, peran Performance Analyst
+# Komit tidak tersedia di container
+# Perintah python benchmark/ukuran.py --skenario s1 --storage delta --tahap v0 --catat --log docs/bukti/uas/U1_v0.log
+# UAS_ROOT=/glc/uas_demo
+# AGREGAT_ROOT=/glc/agregat_demo
+# REDIS_DB_UAS=3
+# SHA256 kode benchmark/ukuran.py 7ad2710494f3944c4c6817fe2698f1af4b0cc65d7d3e048b7f6edc26fca84c37
+# SHA256 kode common/config.py 22cb881bad91b6719776052e32d3a1967dea8f423c740755cfc84903bbcd00de
+# SHA256 kode benchmark/catat.py 76decc0dc98d8778302c87dfc38d111330ef1adb8ed03d6f063c177f3a64c8c1
+# Target hdfs://namenode:8020/glc/uas_demo/s1/delta
+# Tercatat di results/ukuran.csv: s1 delta v0
+[ LULUS ] s1 delta v0 K3 rasio dan komponen ukuran: byte_data=3153132 byte_log=44635 byte_total=3197767 jumlah_file=22 byte_csv=6060311 rasio_csv=0.527657
+[ LULUS ] s1 delta v0 K4 replikasi HDFS 1: healthy=True files=22 under_replicated=0 avg_rep=1.0
+KESIMPULAN U1: LULUS
+# Kode keluar 0
+# Tanggal UTC 2026-11-23T01:23:02.300097+00:00
+# Pelaksana Project Lead bersama asisten, peran Performance Analyst
+# Komit tidak tersedia di container
+# Perintah python benchmark/ukuran.py --skenario s1 --storage parquet --tahap v0 --catat --log docs/bukti/uas/U1_v0.log
+# UAS_ROOT=/glc/uas_demo
+# AGREGAT_ROOT=/glc/agregat_demo
+# REDIS_DB_UAS=3
+# SHA256 kode benchmark/ukuran.py 7ad2710494f3944c4c6817fe2698f1af4b0cc65d7d3e048b7f6edc26fca84c37
+# SHA256 kode common/config.py 22cb881bad91b6719776052e32d3a1967dea8f423c740755cfc84903bbcd00de
+# SHA256 kode benchmark/catat.py 76decc0dc98d8778302c87dfc38d111330ef1adb8ed03d6f063c177f3a64c8c1
+# Target hdfs://namenode:8020/glc/uas_demo/s1/parquet
+# Tercatat di results/ukuran.csv: s1 parquet v0
+[ LULUS ] s1 parquet v0 K3 rasio dan komponen ukuran: byte_data=3153132 byte_log=0 byte_total=3153132 jumlah_file=22 byte_csv=6060311 rasio_csv=0.520292
+[ LULUS ] s1 parquet v0 K4 replikasi HDFS 1: healthy=True files=22 under_replicated=0 avg_rep=1.0
+KESIMPULAN U1: LULUS
+# Kode keluar 0
+# Tanggal UTC 2026-11-23T01:26:58.937003+00:00
+# Pelaksana Project Lead bersama asisten, peran Performance Analyst
+# Komit tidak tersedia di container
+# Perintah python benchmark/ukuran.py --skenario s4 --storage delta --tahap v0 --catat --log docs/bukti/uas/U1_v0.log
+# UAS_ROOT=/glc/uas_demo
+# AGREGAT_ROOT=/glc/agregat_demo
+# REDIS_DB_UAS=3
+# SHA256 kode benchmark/ukuran.py 7ad2710494f3944c4c6817fe2698f1af4b0cc65d7d3e048b7f6edc26fca84c37
+# SHA256 kode common/config.py 22cb881bad91b6719776052e32d3a1967dea8f423c740755cfc84903bbcd00de
+# SHA256 kode benchmark/catat.py 76decc0dc98d8778302c87dfc38d111330ef1adb8ed03d6f063c177f3a64c8c1
+# Target hdfs://namenode:8020/glc/uas_demo/s4/delta
+# Tercatat di results/ukuran.csv: s4 delta v0
+[ LULUS ] s4 delta v0 K3 rasio dan komponen ukuran: byte_data=33355579 byte_log=45025 byte_total=33400604 jumlah_file=22 byte_csv=610600567 rasio_csv=0.054701
+[ LULUS ] s4 delta v0 K4 replikasi HDFS 1: healthy=True files=22 under_replicated=0 avg_rep=1.0
+KESIMPULAN U1: LULUS
+# Kode keluar 0
+# Tanggal UTC 2026-11-23T01:27:04.027716+00:00
+# Pelaksana Project Lead bersama asisten, peran Performance Analyst
+# Komit tidak tersedia di container
+# Perintah python benchmark/ukuran.py --skenario s4 --storage parquet --tahap v0 --catat --log docs/bukti/uas/U1_v0.log
+# UAS_ROOT=/glc/uas_demo
+# AGREGAT_ROOT=/glc/agregat_demo
+# REDIS_DB_UAS=3
+# SHA256 kode benchmark/ukuran.py 7ad2710494f3944c4c6817fe2698f1af4b0cc65d7d3e048b7f6edc26fca84c37
+# SHA256 kode common/config.py 22cb881bad91b6719776052e32d3a1967dea8f423c740755cfc84903bbcd00de
+# SHA256 kode benchmark/catat.py 76decc0dc98d8778302c87dfc38d111330ef1adb8ed03d6f063c177f3a64c8c1
+# Target hdfs://namenode:8020/glc/uas_demo/s4/parquet
+# Tercatat di results/ukuran.csv: s4 parquet v0
+[ LULUS ] s4 parquet v0 K3 rasio dan komponen ukuran: byte_data=33355579 byte_log=0 byte_total=33355579 jumlah_file=22 byte_csv=610600567 rasio_csv=0.054627
+[ LULUS ] s4 parquet v0 K4 replikasi HDFS 1: healthy=True files=22 under_replicated=0 avg_rep=1.0
+KESIMPULAN U1: LULUS
+# Kode keluar 0
+# Tanggal UTC 2026-11-23T01:28:29.738598+00:00
+# Pelaksana Project Lead bersama asisten, peran Performance Analyst
+# Komit tidak tersedia di container
+# Perintah python benchmark/ukuran.py --skenario s2 --storage delta --tahap v0 --catat --log docs/bukti/uas/U1_v0.log
+# UAS_ROOT=/glc/uas_demo
+# AGREGAT_ROOT=/glc/agregat_demo
+# REDIS_DB_UAS=3
+# SHA256 kode benchmark/ukuran.py 7ad2710494f3944c4c6817fe2698f1af4b0cc65d7d3e048b7f6edc26fca84c37
+# SHA256 kode common/config.py 22cb881bad91b6719776052e32d3a1967dea8f423c740755cfc84903bbcd00de
+# SHA256 kode benchmark/catat.py 76decc0dc98d8778302c87dfc38d111330ef1adb8ed03d6f063c177f3a64c8c1
+# Target hdfs://namenode:8020/glc/uas_demo/s2/delta
+# Tercatat di results/ukuran.csv: s2 delta v0
+[ LULUS ] s2 delta v0 K3 rasio dan komponen ukuran: byte_data=5976829 byte_log=44875 byte_total=6021704 jumlah_file=22 byte_csv=60928456 rasio_csv=0.098832
+[ LULUS ] s2 delta v0 K4 replikasi HDFS 1: healthy=True files=22 under_replicated=0 avg_rep=1.0
+KESIMPULAN U1: LULUS
+# Kode keluar 0
+# Tanggal UTC 2026-11-23T01:28:33.598680+00:00
+# Pelaksana Project Lead bersama asisten, peran Performance Analyst
+# Komit tidak tersedia di container
+# Perintah python benchmark/ukuran.py --skenario s2 --storage parquet --tahap v0 --catat --log docs/bukti/uas/U1_v0.log
+# UAS_ROOT=/glc/uas_demo
+# AGREGAT_ROOT=/glc/agregat_demo
+# REDIS_DB_UAS=3
+# SHA256 kode benchmark/ukuran.py 7ad2710494f3944c4c6817fe2698f1af4b0cc65d7d3e048b7f6edc26fca84c37
+# SHA256 kode common/config.py 22cb881bad91b6719776052e32d3a1967dea8f423c740755cfc84903bbcd00de
+# SHA256 kode benchmark/catat.py 76decc0dc98d8778302c87dfc38d111330ef1adb8ed03d6f063c177f3a64c8c1
+# Target hdfs://namenode:8020/glc/uas_demo/s2/parquet
+# Tercatat di results/ukuran.csv: s2 parquet v0
+[ LULUS ] s2 parquet v0 K3 rasio dan komponen ukuran: byte_data=5976829 byte_log=0 byte_total=5976829 jumlah_file=22 byte_csv=60928456 rasio_csv=0.098096
+[ LULUS ] s2 parquet v0 K4 replikasi HDFS 1: healthy=True files=22 under_replicated=0 avg_rep=1.0
+KESIMPULAN U1: LULUS
+# Kode keluar 0
+# Tanggal UTC 2026-11-23T01:31:03.502005+00:00
+# Pelaksana Project Lead bersama asisten, peran Performance Analyst
+# Komit tidak tersedia di container
+# Perintah python benchmark/ukuran.py --skenario s3 --storage delta --tahap v0 --catat --log docs/bukti/uas/U1_v0.log
+# UAS_ROOT=/glc/uas_demo
+# AGREGAT_ROOT=/glc/agregat_demo
+# REDIS_DB_UAS=3
+# SHA256 kode benchmark/ukuran.py 7ad2710494f3944c4c6817fe2698f1af4b0cc65d7d3e048b7f6edc26fca84c37
+# SHA256 kode common/config.py 22cb881bad91b6719776052e32d3a1967dea8f423c740755cfc84903bbcd00de
+# SHA256 kode benchmark/catat.py 76decc0dc98d8778302c87dfc38d111330ef1adb8ed03d6f063c177f3a64c8c1
+# Target hdfs://namenode:8020/glc/uas_demo/s3/delta
+# Tercatat di results/ukuran.csv: s3 delta v0
+[ LULUS ] s3 delta v0 K3 rasio dan komponen ukuran: byte_data=18205364 byte_log=44964 byte_total=18250328 jumlah_file=22 byte_csv=305227354 rasio_csv=0.059793
+[ LULUS ] s3 delta v0 K4 replikasi HDFS 1: healthy=True files=22 under_replicated=0 avg_rep=1.0
+KESIMPULAN U1: LULUS
+# Kode keluar 0
+# Tanggal UTC 2026-11-23T01:31:08.584063+00:00
+# Pelaksana Project Lead bersama asisten, peran Performance Analyst
+# Komit tidak tersedia di container
+# Perintah python benchmark/ukuran.py --skenario s3 --storage parquet --tahap v0 --catat --log docs/bukti/uas/U1_v0.log
+# UAS_ROOT=/glc/uas_demo
+# AGREGAT_ROOT=/glc/agregat_demo
+# REDIS_DB_UAS=3
+# SHA256 kode benchmark/ukuran.py 7ad2710494f3944c4c6817fe2698f1af4b0cc65d7d3e048b7f6edc26fca84c37
+# SHA256 kode common/config.py 22cb881bad91b6719776052e32d3a1967dea8f423c740755cfc84903bbcd00de
+# SHA256 kode benchmark/catat.py 76decc0dc98d8778302c87dfc38d111330ef1adb8ed03d6f063c177f3a64c8c1
+# Target hdfs://namenode:8020/glc/uas_demo/s3/parquet
+# Tercatat di results/ukuran.csv: s3 parquet v0
+[ LULUS ] s3 parquet v0 K3 rasio dan komponen ukuran: byte_data=18205364 byte_log=0 byte_total=18205364 jumlah_file=22 byte_csv=305227354 rasio_csv=0.059645
+[ LULUS ] s3 parquet v0 K4 replikasi HDFS 1: healthy=True files=22 under_replicated=0 avg_rep=1.0
+KESIMPULAN U1: LULUS
+# Kode keluar 0

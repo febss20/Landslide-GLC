@@ -1,0 +1,82 @@
+# Tanggal UTC 2026-11-23T02:17:45.993437+00:00
+# Pelaksana Project Lead bersama asisten, peran Storage Engineer B
+# Komit tidak tersedia di container
+# Perintah python delta/time_travel.py --skenario s3 --cache hangat --catat --log docs/bukti/uas/Q6_delta_s3.log
+# UAS_ROOT=/glc/uas_demo
+# AGREGAT_ROOT=/glc/agregat_demo
+# REDIS_DB_UAS=3
+# SHA256 kode delta/time_travel.py 99cdec0bb4d7248e06daeada839b7cb361ec4b20b48ae161413bf0a8644abedf
+# SHA256 kode common/config.py 22cb881bad91b6719776052e32d3a1967dea8f423c740755cfc84903bbcd00de
+# SHA256 kode common/kolom.py fb9a0cc8b9f1e71884bf2a3f808e8504393deb9e3be49146bdd74c52244ef3ef
+# SHA256 kode common/spark.py 15b1d111f361840bae69ca5fff26d0cf44ab3149b47e12efc86056d12000c02f
+# Sumber hdfs://namenode:8020/glc/uas_demo/s3/delta versi=v2_vs_v5 cache=hangat catat=True
+# Pemanasan: ms=21586.229 selisih_korban=24144 baris_berubah=84709
+# Hangat 1/10: ms=7357.349 selisih_korban=24144 baris_berubah=84709
+# Hangat 2/10: ms=5868.957 selisih_korban=24144 baris_berubah=84709
+# Hangat 3/10: ms=5504.206 selisih_korban=24144 baris_berubah=84709
+# Hangat 4/10: ms=5052.023 selisih_korban=24144 baris_berubah=84709
+# Hangat 5/10: ms=4723.572 selisih_korban=24144 baris_berubah=84709
+# Hangat 6/10: ms=4624.298 selisih_korban=24144 baris_berubah=84709
+# Hangat 7/10: ms=4328.182 selisih_korban=24144 baris_berubah=84709
+# Hangat 8/10: ms=4629.051 selisih_korban=24144 baris_berubah=84709
+# Hangat 9/10: ms=4009.305 selisih_korban=24144 baris_berubah=84709
+# Hangat 10/10: ms=4072.215 selisih_korban=24144 baris_berubah=84709
+[ LULUS ] s3 K2 nilai selisih_korban dan baris_berubah cocok koreksi R3..R5: selisih_korban=24144 (target 24144) baris_berubah=84709 (target 84709)
+[ LULUS ] s3 K1 Delta sama dengan Parquet: delta=(24144,84709) parquet=(24144,84709)
+# Ditulis 10 baris ke results/q6.csv
+KESIMPULAN Q6 delta: LULUS
+# Kode keluar 0
+# Tanggal UTC 2026-11-23T02:20:14.026692+00:00
+# Pelaksana Project Lead bersama asisten, peran Storage Engineer B
+# Komit tidak tersedia di container
+# Perintah python delta/time_travel.py --skenario s3 --cache dingin --ulangan-ke 1 --catat --log docs/bukti/uas/Q6_delta_s3.log
+# UAS_ROOT=/glc/uas_demo
+# AGREGAT_ROOT=/glc/agregat_demo
+# REDIS_DB_UAS=3
+# SHA256 kode delta/time_travel.py 99cdec0bb4d7248e06daeada839b7cb361ec4b20b48ae161413bf0a8644abedf
+# SHA256 kode common/config.py 22cb881bad91b6719776052e32d3a1967dea8f423c740755cfc84903bbcd00de
+# SHA256 kode common/kolom.py fb9a0cc8b9f1e71884bf2a3f808e8504393deb9e3be49146bdd74c52244ef3ef
+# SHA256 kode common/spark.py 15b1d111f361840bae69ca5fff26d0cf44ab3149b47e12efc86056d12000c02f
+# Sumber hdfs://namenode:8020/glc/uas_demo/s3/delta versi=v2_vs_v5 cache=dingin catat=True
+# Dingin ulangan_ke=1: ms=19487.912 selisih_korban=24144 baris_berubah=84709
+[ LULUS ] s3 K2 nilai selisih_korban dan baris_berubah cocok koreksi R3..R5: selisih_korban=24144 (target 24144) baris_berubah=84709 (target 84709)
+[ LULUS ] s3 K1 Delta sama dengan Parquet: delta=(24144,84709) parquet=(24144,84709)
+# Ditulis 1 baris ke results/q6.csv
+KESIMPULAN Q6 delta: LULUS
+# Kode keluar 0
+# Tanggal UTC 2026-11-23T02:21:20.041312+00:00
+# Pelaksana Project Lead bersama asisten, peran Storage Engineer B
+# Komit tidak tersedia di container
+# Perintah python delta/time_travel.py --skenario s3 --cache dingin --ulangan-ke 2 --catat --log docs/bukti/uas/Q6_delta_s3.log
+# UAS_ROOT=/glc/uas_demo
+# AGREGAT_ROOT=/glc/agregat_demo
+# REDIS_DB_UAS=3
+# SHA256 kode delta/time_travel.py 99cdec0bb4d7248e06daeada839b7cb361ec4b20b48ae161413bf0a8644abedf
+# SHA256 kode common/config.py 22cb881bad91b6719776052e32d3a1967dea8f423c740755cfc84903bbcd00de
+# SHA256 kode common/kolom.py fb9a0cc8b9f1e71884bf2a3f808e8504393deb9e3be49146bdd74c52244ef3ef
+# SHA256 kode common/spark.py 15b1d111f361840bae69ca5fff26d0cf44ab3149b47e12efc86056d12000c02f
+# Sumber hdfs://namenode:8020/glc/uas_demo/s3/delta versi=v2_vs_v5 cache=dingin catat=True
+# Dingin ulangan_ke=2: ms=18894.042 selisih_korban=24144 baris_berubah=84709
+[ LULUS ] s3 K2 nilai selisih_korban dan baris_berubah cocok koreksi R3..R5: selisih_korban=24144 (target 24144) baris_berubah=84709 (target 84709)
+[ LULUS ] s3 K1 Delta sama dengan Parquet: delta=(24144,84709) parquet=(24144,84709)
+# Ditulis 1 baris ke results/q6.csv
+KESIMPULAN Q6 delta: LULUS
+# Kode keluar 0
+# Tanggal UTC 2026-11-23T02:22:23.896807+00:00
+# Pelaksana Project Lead bersama asisten, peran Storage Engineer B
+# Komit tidak tersedia di container
+# Perintah python delta/time_travel.py --skenario s3 --cache dingin --ulangan-ke 3 --catat --log docs/bukti/uas/Q6_delta_s3.log
+# UAS_ROOT=/glc/uas_demo
+# AGREGAT_ROOT=/glc/agregat_demo
+# REDIS_DB_UAS=3
+# SHA256 kode delta/time_travel.py 99cdec0bb4d7248e06daeada839b7cb361ec4b20b48ae161413bf0a8644abedf
+# SHA256 kode common/config.py 22cb881bad91b6719776052e32d3a1967dea8f423c740755cfc84903bbcd00de
+# SHA256 kode common/kolom.py fb9a0cc8b9f1e71884bf2a3f808e8504393deb9e3be49146bdd74c52244ef3ef
+# SHA256 kode common/spark.py 15b1d111f361840bae69ca5fff26d0cf44ab3149b47e12efc86056d12000c02f
+# Sumber hdfs://namenode:8020/glc/uas_demo/s3/delta versi=v2_vs_v5 cache=dingin catat=True
+# Dingin ulangan_ke=3: ms=19124.847 selisih_korban=24144 baris_berubah=84709
+[ LULUS ] s3 K2 nilai selisih_korban dan baris_berubah cocok koreksi R3..R5: selisih_korban=24144 (target 24144) baris_berubah=84709 (target 84709)
+[ LULUS ] s3 K1 Delta sama dengan Parquet: delta=(24144,84709) parquet=(24144,84709)
+# Ditulis 1 baris ke results/q6.csv
+KESIMPULAN Q6 delta: LULUS
+# Kode keluar 0

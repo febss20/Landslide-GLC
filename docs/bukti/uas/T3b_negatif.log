@@ -1,0 +1,41 @@
+# Tanggal UTC 2026-11-21T02:32:48.031236+00:00
+# Pelaksana Project Lead bersama asisten, peran Storage Engineer B
+# Komit 81afb5b0be9259f5b222305f15370a2bfe5c3c48
+# Perintah python delta/muat_skenario.py --skenario s1 --sumber hdfs://namenode:8020/glc/uas_plan/s1/uji_negatif_csv --tujuan uji_negatif_delta --log docs/bukti/uas/T3b_negatif.log
+# UAS_ROOT=/glc/uas_plan
+# AGREGAT_ROOT=/glc/agregat_plan
+# REDIS_DB_UAS=2
+# SHA256 kode delta/muat_skenario.py b790debfe70c70c85ffd2efd81d031d09a10a25c0af6bc9d17f42980a889e09f
+# SHA256 kode common/baca_csv.py 3897041c866cc17b2bd69a5c429783cb1502b3cc59676f757e16b82de731ca9b
+# SHA256 kode common/config.py d7b0c9d13d7ebe99ee86bb9646b176cbe9c0db5e20dce8abea244576abbf1045
+# SHA256 kode common/spark.py 945527fe2e9b17e4f536846bca43107ed1c7d7ddb8193a5747f4a6f423db076b
+# Sumber hdfs://namenode:8020/glc/uas_plan/s1/uji_negatif_csv
+# Tujuan hdfs://namenode:8020/glc/uas_plan/s1/uji_negatif_delta
+# Ulangan 1/1: baris=11032 detik=6.925 baris_per_detik=1592.958
+[ GAGAL ] s1 K1 jumlah baris: terbaca=11032 target=11033
+[ LULUS ] s1 K2 riwayat satu commit WRITE v0: [(0, 'WRITE')]
+[ LULUS ] s1 K3 skema 23 kolom: 23 kolom cocok nama, urutan, dan tipe
+[ LULUS ] s1 K4 partisi 21 tahun: distinct_tahun=21 folder_partisi=21
+[ GAGAL ] s1 K5 isi sama dengan CSV sumber: tabel_minus_csv=0 csv_minus_tabel=1
+[ GAGAL ] s1 K6 baris asli: baris_asli=11032 korban_asli=31050
+[ GAGAL ] s1 K7 total korban: terbaca=31050 target=31061
+[ LULUS ] s1 K8 replikasi HDFS: healthy=True files=22 under_replicated=0 missing=0 corrupt=0
+# Info K9 dilewati karena --catat tidak diberikan
+KESIMPULAN T3b: GAGAL
+# Kode keluar 1
+# Tanggal UTC 2026-11-21T02:33:12.613520+00:00
+# Pelaksana Project Lead bersama asisten, peran Storage Engineer B
+# Komit 81afb5b0be9259f5b222305f15370a2bfe5c3c48
+# Perintah python delta/muat_skenario.py --skenario s1 --log docs/bukti/uas/T3b_negatif.log
+# UAS_ROOT=/glc/uas_plan
+# AGREGAT_ROOT=/glc/agregat_plan
+# REDIS_DB_UAS=2
+# SHA256 kode delta/muat_skenario.py b790debfe70c70c85ffd2efd81d031d09a10a25c0af6bc9d17f42980a889e09f
+# SHA256 kode common/baca_csv.py 3897041c866cc17b2bd69a5c429783cb1502b3cc59676f757e16b82de731ca9b
+# SHA256 kode common/config.py d7b0c9d13d7ebe99ee86bb9646b176cbe9c0db5e20dce8abea244576abbf1045
+# SHA256 kode common/spark.py 945527fe2e9b17e4f536846bca43107ed1c7d7ddb8193a5747f4a6f423db076b
+# Sumber hdfs://namenode:8020/glc/uas_plan/s1/csv/data.csv
+# Tujuan hdfs://namenode:8020/glc/uas_plan/s1/delta
+[ GAGAL ] Tabel sudah ada di hdfs://namenode:8020/glc/uas_plan/s1/delta. Gunakan --muat-ulang untuk memuat dari awal.
+KESIMPULAN T3b: GAGAL
+# Kode keluar 2

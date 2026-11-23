@@ -17,6 +17,7 @@ def buat_spark(nama_app: str, delta: bool = True) -> SparkSession:
         .config("spark.driver.memory", os.getenv("SPARK_DRIVER_MEMORY", "2g"))
         .config("spark.sql.shuffle.partitions", os.getenv("SHUFFLE_PARTITIONS", "8"))
         .config("spark.ui.showConsoleProgress", "false")
+        .config("spark.sql.session.timeZone", "UTC")
         # Klien Spark tidak membaca hdfs-site milik NameNode dan akan meminta replikasi 3.
         # Kontrak menyebut replikasi 1 (satu DataNode), jadi disamakan di sini.
         .config("spark.hadoop.dfs.replication", "1")

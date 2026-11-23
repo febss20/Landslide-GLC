@@ -1,0 +1,50 @@
+Pemeriksaan dokumentasi penyesuaian D33
+UTC 2026-11-20T07:44:25.748259+00:00
+HEAD 0ca8994c63bf8d367997b24a436bdc24bd4dd78f
+Lingkup: pemeriksaan statis dokumen. Bukan pengujian storage, analitik, dashboard, DOC02 sampai DOC06, atau penutupan UAS.
+Tidak ada Docker, GDocs, slide, commit atau push yang dijalankan.
+
+SHA256 docs/keputusan.md 5bfbdf398a0d7c0111a697c6d5c7f79dfd19a76f6b51fe9a415611cd56201d9c
+SHA256 docs/rencana-implementasi-uas.md ee60d660579430226dd4e5dae74d80c5a18451aebfb80e4dd0e29e1c3e44934e
+SHA256 docs/pekerjaan-uas.md 8d1dd63cb9310900b66ac4a4cf4c710ef42ef3357c2d178c9ac853c01cac4acc
+SHA256 docs/plan-uas.md 438202646aac2eb2eaa4260a9c6e4fb8a2c8d1f77ecd5f00f9d084eaff17f9df
+SHA256 docs/README.md 3bf86345cf545fcd99ca61e8a24dae156926f7cac1df228456e505f4e2750613
+SHA256 docs/rencana-penyesuaian-uas-19-11-2026.md eff3098adcac4a9617a2c89ebd390fdaf7935c7f7b7cbc2b499668710d286107
+SHA256 docs/lifecycle-uas.md c2bc16e9997cccd1ec87e0b187954c60c11ac460add219737d9a8d633cf8748c
+SHA256 docs/analisis-uas.md f499b6d97163cb36f71e4f6254121930ab0f4c9be75034bd825375ef39b73774
+SHA256 docs/paket-pengumpulan-uas.md 39835da9336242c60e745ba53ede26bfdc32540a756021e9924edba223d4f401
+[ LULUS ] D33 tunggal: Keputusan dan rekomendasi UJ07 ditunda
+[ LULUS ] Target docs/rencana-implementasi-uas.md: Tiga titik pemeriksaan ada
+[ LULUS ] Target docs/pekerjaan-uas.md: Tiga titik pemeriksaan ada
+[ LULUS ] Target docs/rencana-penyesuaian-uas-19-11-2026.md: Tiga titik pemeriksaan ada
+[ LULUS ] Target docs/paket-pengumpulan-uas.md: Tiga titik pemeriksaan ada
+[ LULUS ] Nama D3: Nama baru konsisten pada spesifikasi
+[ LULUS ] DOC01 sampai DOC06: Spesifikasi V, bukan implementasi pemeriksa
+[ LULUS ] Pertentangan X01 sampai X05: Tidak diselesaikan diam-diam
+[ LULUS ] Sembilan entri analitik: Setiap entri masih menunggu hasil aktual
+[ LULUS ] Sembilan tahap lifecycle: Tahap memiliki status tersedia atau belum
+[ LULUS ] Paket tidak selesai palsu: Paket, implementasi, halaman dan durasi terpisah
+[ LULUS ] Uji negatif jadwal lama: Fixture jadwal hanya Desember ditolak oleh pemeriksaan target
+[ LULUS ] Uji negatif tanggal hilang: Salinan teks rusak ditolak, berkas asli tidak disentuh
+[ LULUS ] Gaya docs/rencana-penyesuaian-uas-19-11-2026.md: Tanpa karakter terlarang
+[ LULUS ] Tabel docs/rencana-penyesuaian-uas-19-11-2026.md: []
+[ LULUS ] Gaya docs/lifecycle-uas.md: Tanpa karakter terlarang
+[ LULUS ] Tabel docs/lifecycle-uas.md: []
+[ LULUS ] Gaya docs/analisis-uas.md: Tanpa karakter terlarang
+[ LULUS ] Tabel docs/analisis-uas.md: []
+[ LULUS ] Gaya docs/paket-pengumpulan-uas.md: Tanpa karakter terlarang
+[ LULUS ] Tabel docs/paket-pengumpulan-uas.md: []
+[ LULUS ] Heading docs/keputusan.md: Tidak ada heading tingkat 1 atau 2 yang ganda
+[ LULUS ] Heading docs/rencana-implementasi-uas.md: Tidak ada heading tingkat 1 atau 2 yang ganda
+[ LULUS ] Heading docs/pekerjaan-uas.md: Tidak ada heading tingkat 1 atau 2 yang ganda
+[ LULUS ] Heading docs/plan-uas.md: Tidak ada heading tingkat 1 atau 2 yang ganda
+[ LULUS ] Heading docs/README.md: Tidak ada heading tingkat 1 atau 2 yang ganda
+[ LULUS ] Heading docs/rencana-penyesuaian-uas-19-11-2026.md: Tidak ada heading tingkat 1 atau 2 yang ganda
+[ LULUS ] Heading docs/lifecycle-uas.md: Tidak ada heading tingkat 1 atau 2 yang ganda
+[ LULUS ] Heading docs/analisis-uas.md: Tidak ada heading tingkat 1 atau 2 yang ganda
+[ LULUS ] Heading docs/paket-pengumpulan-uas.md: Tidak ada heading tingkat 1 atau 2 yang ganda
+[ LULUS ] git diff --check: Tidak ada masalah whitespace
+[ LULUS ] Perubahan tracked hanya docs: ['docs/README.md', 'docs/keputusan.md', 'docs/pekerjaan-uas.md', 'docs/plan-uas.md', 'docs/rencana-implementasi-uas.md']
+
+KESIMPULAN PEMERIKSAAN DOKUMEN: LULUS
+Pengujian otomatis pemeriksa DOC ditunda ke kartu V. Interpretasi dan bukti hasil tetap memerlukan tinjauan manusia.

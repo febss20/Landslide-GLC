@@ -1,0 +1,37 @@
+# Tanggal UTC 2026-11-21T02:16:50.386436+00:00
+# Pelaksana Project Lead bersama asisten, peran Data Collection Engineer
+# Komit 81afb5b0be9259f5b222305f15370a2bfe5c3c48, hash kode menunjukkan keadaan kerja aktual
+# Perintah python scripts/salin_skenario_ke_hdfs.py --skenario semua --log docs/bukti/uas/T3b_pemulihan_hdfs.log
+# UAS_ROOT=/glc/uas_plan
+# AGREGAT_ROOT=/glc/agregat_plan
+# REDIS_DB_UAS=2
+# SHA256 kode scripts/salin_skenario_ke_hdfs.py 6ea2b61e92205d39b5521fa67e2966ed33e605c5383d7d1dea64371bb915dff1
+# SHA256 kode common/config.py d7b0c9d13d7ebe99ee86bb9646b176cbe9c0db5e20dce8abea244576abbf1045
+# SHA256 kode scripts/bersihkan.py a626d3cadc79650cdced9439b08ea42103a6ae12eb97d2120c8f9d54ea3f9dee
+# SHA256 kode scripts/data/generate.py 7dfb3d5076ecd4f24de8ae653fedeeb18417171287c67042a1e8a6fe8370f695
+# Sumber host data/generated/s1.csv
+# Sumber NameNode /input/generated/s1.csv SHA256 a309b5a89e01c4a942cd32177db49052212d4e86e3c12cb6ab5eb286efba6bab
+# Tujuan hdfs://namenode:8020/glc/uas_plan/s1/csv/data.csv
+[ LULUS ] s1 K1 berkas ada: hdfs://namenode:8020/glc/uas_plan/s1/csv/data.csv
+[ LULUS ] s1 K2 SHA-256: lokal=a309b5a89e01c4a942cd32177db49052212d4e86e3c12cb6ab5eb286efba6bab HDFS=a309b5a89e01c4a942cd32177db49052212d4e86e3c12cb6ab5eb286efba6bab
+[ LULUS ] s1 K3 ukuran byte: lokal=6060311 HDFS=6060311
+# Sumber host data/generated/s2.csv
+# Sumber NameNode /input/generated/s2.csv SHA256 e3cf0f5bc5e6c72a994d29b53002c3d65e3eacdfda7547eff2f12604a148b798
+# Tujuan hdfs://namenode:8020/glc/uas_plan/s2/csv/data.csv
+[ LULUS ] s2 K1 berkas ada: hdfs://namenode:8020/glc/uas_plan/s2/csv/data.csv
+[ LULUS ] s2 K2 SHA-256: lokal=e3cf0f5bc5e6c72a994d29b53002c3d65e3eacdfda7547eff2f12604a148b798 HDFS=e3cf0f5bc5e6c72a994d29b53002c3d65e3eacdfda7547eff2f12604a148b798
+[ LULUS ] s2 K3 ukuran byte: lokal=60928456 HDFS=60928456
+# Sumber host data/generated/s3.csv
+# Sumber NameNode /input/generated/s3.csv SHA256 00b7fb5e97216d77b25a92fcd678db2f09931ef0d530a57946b6064f7687129a
+# Tujuan hdfs://namenode:8020/glc/uas_plan/s3/csv/data.csv
+[ LULUS ] s3 K1 berkas ada: hdfs://namenode:8020/glc/uas_plan/s3/csv/data.csv
+[ LULUS ] s3 K2 SHA-256: lokal=00b7fb5e97216d77b25a92fcd678db2f09931ef0d530a57946b6064f7687129a HDFS=00b7fb5e97216d77b25a92fcd678db2f09931ef0d530a57946b6064f7687129a
+[ LULUS ] s3 K3 ukuran byte: lokal=305227354 HDFS=305227354
+# Sumber host data/generated/s4.csv
+# Sumber NameNode /input/generated/s4.csv SHA256 06d304bccdaa9773b1aed0ab465cfcd72e4bb29698da2477863ea0f4df8a2fc7
+# Tujuan hdfs://namenode:8020/glc/uas_plan/s4/csv/data.csv
+[ LULUS ] s4 K1 berkas ada: hdfs://namenode:8020/glc/uas_plan/s4/csv/data.csv
+[ LULUS ] s4 K2 SHA-256: lokal=06d304bccdaa9773b1aed0ab465cfcd72e4bb29698da2477863ea0f4df8a2fc7 HDFS=06d304bccdaa9773b1aed0ab465cfcd72e4bb29698da2477863ea0f4df8a2fc7
+[ LULUS ] s4 K3 ukuran byte: lokal=610600567 HDFS=610600567
+KESIMPULAN T3a: LULUS
+# Kode keluar 0

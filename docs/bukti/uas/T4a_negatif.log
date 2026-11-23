@@ -1,0 +1,23 @@
+# Tanggal UTC 2026-11-21T05:56:12.902819+00:00
+# Pelaksana Project Lead bersama asisten, peran Data Collection Engineer
+# Komit tidak tersedia di container
+# Perintah python scripts/data/revisi.py --skenario s1 --putaran r1 --batas-r1-km 200 --tujuan-prefix koreksi_uji_negatif --log docs/bukti/uas/T4a_negatif.log
+# UAS_ROOT=/glc/uas_plan
+# AGREGAT_ROOT=/glc/agregat_plan
+# REDIS_DB_UAS=2
+# SHA256 kode scripts/data/revisi.py f082f3eb10e7e71d9d60fc0a8374a865b43118f7016289672a7c290284f4d3f8
+# SHA256 kode common/config.py d7b0c9d13d7ebe99ee86bb9646b176cbe9c0db5e20dce8abea244576abbf1045
+# SHA256 kode common/kolom.py d4af00b1c7bb5a07e59e9f8f94cd3e7cc417afda9dd98226d8adbcb1f6541553
+# SHA256 kode common/spark.py 945527fe2e9b17e4f536846bca43107ed1c7d7ddb8193a5747f4a6f423db076b
+# Sumber hdfs://namenode:8020/glc/uas_plan/s1/delta versionAsOf=0
+# Varian=tersebar prefix_tujuan=koreksi_uji_negatif putaran=r1 batas_r1_km=200.0
+# Delta v0 s1: total_baris=11033
+# Tulis r1 ke hdfs://namenode:8020/glc/uas_plan/s1/koreksi_uji_negatif/r1: baris=1547
+[ LULUS ] s1 r1 skema kolom koreksi: terbaca=['event_id', 'tahun', 'country_code', 'country_name'] target=['event_id', 'tahun', 'country_code', 'country_name']
+[ GAGAL ] s1 K1 jumlah baris r1 (tersebar): terbaca=1547 target=1508
+[ GAGAL ] s1 K6 R1 S1 lima negara pengisi terbanyak: terbaca=[('US', 618), ('IN', 240), ('NP', 67), ('CA', 63), ('ID', 55)] target=[('US', 613), ('IN', 235), ('NP', 67), ('CA', 60), ('ID', 55)]
+[ GAGAL ] s1 K7 R1 S1 sisa negara kosong sesudah R1: awal=1562 terisi=1547 sisa=15 target=54
+[ LULUS ] s1 K9 r1 event_id unik dan ada di Delta v0: baris=1547 unik=1547 tidak_di_v0=0
+[ LULUS ] s1 K8 r1 setiap baris mengubah nilai dan tahun cocok v0: tidak_berubah=0 tahun_beda=0
+KESIMPULAN T4a: GAGAL
+# Kode keluar 1

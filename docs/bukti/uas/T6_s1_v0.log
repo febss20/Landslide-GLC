@@ -1,0 +1,32 @@
+# Tanggal UTC 2026-11-23T01:43:54.028743+00:00
+# Pelaksana Project Lead bersama asisten, peran Storage Engineer A
+# Komit tidak tersedia di container
+# Perintah python redis/muat_uas.py --skenario s1 --versi 0 --agregat --jadikan-aktif --ulangan 3 --catat --log docs/bukti/uas/T6_s1_v0.log
+# UAS_ROOT=/glc/uas_demo
+# AGREGAT_ROOT=/glc/agregat_demo
+# REDIS_DB_UAS=3
+# SHA256 kode redis/muat_uas.py 37bc01ab99c2d8f7fddea23b579b8a9c08986cb9c360471c7100fb6589fd09da
+# SHA256 kode common/config.py 22cb881bad91b6719776052e32d3a1967dea8f423c740755cfc84903bbcd00de
+# SHA256 kode common/kolom.py fb9a0cc8b9f1e71884bf2a3f808e8504393deb9e3be49146bdd74c52244ef3ef
+# SHA256 kode common/spark.py 15b1d111f361840bae69ca5fff26d0cf44ab3149b47e12efc86056d12000c02f
+# Sumber hdfs://namenode:8020/glc/uas_demo/s1/delta versionAsOf=0
+# Tujuan Redis redis:6379 db=3
+# Awal db0_DBSIZE=0 db3_DBSIZE=0 glc:current=None
+# Ulangan 1/3: UNLINK glc:v0:* sebanyak 0 kunci
+# Ulangan 1/3: baris=11033 berkorban=9648 detik=13.350 baris_per_detik=826.427 used_memory=8064136
+# Ulangan 2/3: UNLINK glc:v0:* sebanyak 11453 kunci
+# Ulangan 2/3: baris=11033 berkorban=9648 detik=2.154 baris_per_detik=5122.248 used_memory=8150384
+# Ulangan 3/3: UNLINK glc:v0:* sebanyak 11453 kunci
+# Ulangan 3/3: baris=11033 berkorban=9648 detik=1.908 baris_per_detik=5782.156 used_memory=8148856
+# Akhir db3_DBSIZE=11453 used_memory=8169328 byte
+[ LULUS ] s1 v0 K1 jumlah HASH ev: terbaca=11033 target=11033
+[ LULUS ] s1 v0 K2 ZCARD top:fatal: terbaca=9648 target_delta=9648 target_acuan=9648
+[ LULUS ] s1 v0 K3 kunci country: terbaca=141 target=141
+[ LULUS ] s1 v0 K4 ringkasan country:ID: jumlah=355 (target 355) korban=1697 (target 1697)
+[ LULUS ] s1 v0 K5 kunci agregat: kubus=4341 akurasi=569 sumber_tahun=11
+[ LULUS ] s1 v0 K6 isi 20 HASH acak sama dengan Delta: diperiksa=20 salah=0 contoh_salah=[]
+[ LULUS ] s1 v0 K8 database UTS (db 0) tidak tersentuh: db0_sebelum=0 db0_sesudah=0
+[ LULUS ] s1 v0 K7 glc:current bernilai 0: terbaca='0'
+[ LULUS ] s1 v0 K9 memori tercatat di results/ukuran.csv: baris_sesuai=1 byte_total_terakhir=8169328
+KESIMPULAN T6: LULUS
+# Kode keluar 0

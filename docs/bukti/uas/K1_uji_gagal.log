@@ -1,0 +1,10 @@
+# Tanggal UTC 2026-11-21T11:46:49.760715+00:00
+# Pelaksana Project Lead bersama asisten, peran Performance Analyst
+# Komit 03caf1bf89143a8e45829b464e84c1cddeba1aee
+# Perintah python benchmark/konkurensi.py --skenario s4 --storage redis --klien 1 --durasi 0 --log docs/bukti/uas/K1_uji_gagal.log
+# UAS_ROOT=/glc/uas
+# AGREGAT_ROOT=/glc/agregat
+# REDIS_DB_UAS=1
+[ GAGAL ] --durasi harus lebih dari 0 (pembagian nol ditolak), terbaca 0.0
+KESIMPULAN K1: GAGAL
+# Kode keluar 1

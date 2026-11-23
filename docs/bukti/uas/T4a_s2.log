@@ -1,0 +1,46 @@
+# Tanggal UTC 2026-11-23T01:54:04.435900+00:00
+# Pelaksana Project Lead bersama asisten, peran Data Collection Engineer
+# Komit tidak tersedia di container
+# Perintah python scripts/data/revisi.py --skenario s2 --putaran semua --varian tersebar --cek-deterministik --log docs/bukti/uas/T4a_s2.log
+# UAS_ROOT=/glc/uas_demo
+# AGREGAT_ROOT=/glc/agregat_demo
+# REDIS_DB_UAS=3
+# SHA256 kode scripts/data/revisi.py f082f3eb10e7e71d9d60fc0a8374a865b43118f7016289672a7c290284f4d3f8
+# SHA256 kode common/config.py 22cb881bad91b6719776052e32d3a1967dea8f423c740755cfc84903bbcd00de
+# SHA256 kode common/kolom.py fb9a0cc8b9f1e71884bf2a3f808e8504393deb9e3be49146bdd74c52244ef3ef
+# SHA256 kode common/spark.py 15b1d111f361840bae69ca5fff26d0cf44ab3149b47e12efc86056d12000c02f
+# Sumber hdfs://namenode:8020/glc/uas_demo/s2/delta versionAsOf=0
+# Varian=tersebar prefix_tujuan=koreksi putaran=r1,r2,r3,r4,r5 batas_r1_km=100.0
+# Delta v0 s2: total_baris=110330
+# Tulis r1 ke hdfs://namenode:8020/glc/uas_demo/s2/koreksi/r1: baris=15080
+# Tulis r2 ke hdfs://namenode:8020/glc/uas_demo/s2/koreksi/r2: baris=900
+# Tulis r3 ke hdfs://namenode:8020/glc/uas_demo/s2/koreksi/r3: baris=1103
+# Tulis r4 ke hdfs://namenode:8020/glc/uas_demo/s2/koreksi/r4: baris=5517
+# Tulis r5 ke hdfs://namenode:8020/glc/uas_demo/s2/koreksi/r5: baris=11033
+[ LULUS ] s2 r1 skema kolom koreksi: terbaca=['event_id', 'tahun', 'country_code', 'country_name'] target=['event_id', 'tahun', 'country_code', 'country_name']
+[ LULUS ] s2 K1 jumlah baris r1 (tersebar): terbaca=15080 target=15080
+[ LULUS ] s2 K9 r1 event_id unik dan ada di Delta v0: baris=15080 unik=15080 tidak_di_v0=0
+[ LULUS ] s2 K8 r1 setiap baris mengubah nilai dan tahun cocok v0: tidak_berubah=0 tahun_beda=0
+[ LULUS ] s2 K11 r1 deterministik himpunan event_id sama: kor_minus_ulang=0 ulang_minus_kor=0
+[ LULUS ] s2 r2 skema kolom koreksi: terbaca=['event_id', 'tahun', 'event_import_source'] target=['event_id', 'tahun', 'event_import_source']
+[ LULUS ] s2 K2 jumlah baris r2 (tersebar): terbaca=900 target=900
+[ LULUS ] s2 K9 r2 event_id unik dan ada di Delta v0: baris=900 unik=900 tidak_di_v0=0
+[ LULUS ] s2 K8 r2 setiap baris mengubah nilai dan tahun cocok v0: tidak_berubah=0 tahun_beda=0
+[ LULUS ] s2 K11 r2 deterministik himpunan event_id sama: kor_minus_ulang=0 ulang_minus_kor=0
+[ LULUS ] s2 r3 skema kolom koreksi: terbaca=['event_id', 'tahun', 'latitude', 'longitude', 'location_accuracy'] target=['event_id', 'tahun', 'latitude', 'longitude', 'location_accuracy']
+[ LULUS ] s2 K3 jumlah baris r3 (tersebar): terbaca=1103 target=1103
+[ LULUS ] s2 K9 r3 event_id unik dan ada di Delta v0: baris=1103 unik=1103 tidak_di_v0=0
+[ LULUS ] s2 K8 r3 setiap baris mengubah nilai dan tahun cocok v0: tidak_berubah=0 tahun_beda=0
+[ LULUS ] s2 K11 r3 deterministik himpunan event_id sama: kor_minus_ulang=0 ulang_minus_kor=0
+[ LULUS ] s2 r4 skema kolom koreksi: terbaca=['event_id', 'tahun', 'fatality_count', 'injury_count'] target=['event_id', 'tahun', 'fatality_count', 'injury_count']
+[ LULUS ] s2 K4 jumlah baris r4 (tersebar): terbaca=5517 target=5517
+[ LULUS ] s2 K9 r4 event_id unik dan ada di Delta v0: baris=5517 unik=5517 tidak_di_v0=0
+[ LULUS ] s2 K8 r4 setiap baris mengubah nilai dan tahun cocok v0: tidak_berubah=0 tahun_beda=0
+[ LULUS ] s2 K11 r4 deterministik himpunan event_id sama: kor_minus_ulang=0 ulang_minus_kor=0
+[ LULUS ] s2 r5 skema kolom koreksi: terbaca=['event_id', 'tahun', 'landslide_trigger', 'landslide_size'] target=['event_id', 'tahun', 'landslide_trigger', 'landslide_size']
+[ LULUS ] s2 K5 jumlah baris r5 (tersebar): terbaca=11033 target=11033
+[ LULUS ] s2 K9 r5 event_id unik dan ada di Delta v0: baris=11033 unik=11033 tidak_di_v0=0
+[ LULUS ] s2 K8 r5 setiap baris mengubah nilai dan tahun cocok v0: tidak_berubah=0 tahun_beda=0
+[ LULUS ] s2 K11 r5 deterministik himpunan event_id sama: kor_minus_ulang=0 ulang_minus_kor=0
+KESIMPULAN T4a: LULUS
+# Kode keluar 0

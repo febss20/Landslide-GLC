@@ -1,0 +1,96 @@
+# Perintah docker compose --profile dashboard exec -T dashboard python -m unittest tests.test_dashboard -v
+test_doc04_label_versi_salah_ditolak_di_semua_halaman_berversi (tests.test_dashboard.UjiDashboardAppTest.test_doc04_label_versi_salah_ditolak_di_semua_halaman_berversi) ... 2026-11-23 03:39:37.790 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-23 03:39:37.893 
+  [33m[1mWarning:[0m to view this Streamlit app on a browser, run it with the following
+  command:
+
+    streamlit run python -m unittest [ARGUMENTS]
+2026-11-23 03:39:37.893 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-23 03:39:37.893 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-23 03:39:37.893 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-23 03:39:37.893 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-23 03:39:37.893 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-23 03:39:37.893 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-23 03:39:37.893 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-23 03:39:37.894 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-23 03:39:37.894 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-23 03:39:37.894 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-23 03:39:37.894 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-23 03:39:37.894 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-23 03:39:37.894 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-23 03:39:37.894 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-23 03:39:37.894 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-23 03:39:37.894 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-23 03:39:37.894 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-23 03:39:37.894 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-23 03:39:37.894 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-23 03:39:37.894 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-23 03:39:37.894 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-23 03:39:37.894 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-23 03:39:37.894 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_k1_dan_k4_lima_halaman_dengan_redis_nyata_v0_dan_v5 (tests.test_dashboard.UjiDashboardAppTest.test_k1_dan_k4_lima_halaman_dengan_redis_nyata_v0_dan_v5) ... 2026-11-23 03:39:37.949 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_k1_dan_k4_lima_halaman_tanpa_pengecualian_dengan_tiruan (tests.test_dashboard.UjiDashboardAppTest.test_k1_dan_k4_lima_halaman_tanpa_pengecualian_dengan_tiruan) ... 2026-11-23 03:39:40.049 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_d1_cocok_dengan_agregat_a1_dan_a5_v0 (tests.test_dashboard.UjiDashboardD1.test_d1_cocok_dengan_agregat_a1_dan_a5_v0) ... ok
+test_d1_doc04_hasil_filter_kosong_dan_korban_semua_kosong (tests.test_dashboard.UjiDashboardD1.test_d1_doc04_hasil_filter_kosong_dan_korban_semua_kosong) ... 2026-11-23 03:39:40.470 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-23 03:39:40.727 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_d1_k1_v0_dan_v5_tanpa_filter_angka_utama_dan_cakupan (tests.test_dashboard.UjiDashboardD1.test_d1_k1_v0_dan_v5_tanpa_filter_angka_utama_dan_cakupan) ... 2026-11-23 03:39:40.859 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_d1_k2_filter_tahun_2010 (tests.test_dashboard.UjiDashboardD1.test_d1_k2_filter_tahun_2010) ... 2026-11-23 03:39:41.386 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_d1_k3_cari_event_id_4924_v0_v5_dan_kosong_dibedakan_dari_nol (tests.test_dashboard.UjiDashboardD1.test_d1_k3_cari_event_id_4924_v0_v5_dan_kosong_dibedakan_dari_nol) ... 2026-11-23 03:39:41.923 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_d2_k1_k2_k3_v0 (tests.test_dashboard.UjiDashboardD2.test_d2_k1_k2_k3_v0) ... 2026-11-23 03:39:42.909 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_d2_v5_cocok_dengan_a3_dan_a4 (tests.test_dashboard.UjiDashboardD2.test_d2_v5_cocok_dengan_a3_dan_a4) ... 2026-11-23 03:39:43.426 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_d3_k1_k2_k3_v0_dan_v5 (tests.test_dashboard.UjiDashboardD3.test_d3_k1_k2_k3_v0_dan_v5) ... 2026-11-23 03:39:43.746 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-23 03:39:44.250 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_d4_doc04_tahun_tanpa_sumber_tampil_kosong_bukan_nol (tests.test_dashboard.UjiDashboardD4.test_d4_doc04_tahun_tanpa_sumber_tampil_kosong_bukan_nol) ... 2026-11-23 03:39:44.553 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_d4_k1_k2_v0_dan_v5 (tests.test_dashboard.UjiDashboardD4.test_d4_k1_k2_v0_dan_v5) ... 2026-11-23 03:39:45.161 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-23 03:39:45.670 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_d5_k1_k2_k3_dan_batas_inferensi_simulasi (tests.test_dashboard.UjiDashboardD5.test_d5_k1_k2_k3_dan_batas_inferensi_simulasi) ... 2026-11-23 03:39:46.002 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_k2_hanya_baca_tanpa_perintah_tulis_redis (tests.test_dashboard.UjiDashboardKontrak.test_k2_hanya_baca_tanpa_perintah_tulis_redis) ... ok
+test_k2_uji_gagal_perintah_tulis_terdeteksi (tests.test_dashboard.UjiDashboardKontrak.test_k2_uji_gagal_perintah_tulis_terdeteksi) ... ok
+test_k3_bawaan_database_1_dan_tolak_db_0 (tests.test_dashboard.UjiDashboardKontrak.test_k3_bawaan_database_1_dan_tolak_db_0) ... ok
+test_k4_pilihan_versi_dan_fungsi_baca_data (tests.test_dashboard.UjiDashboardKontrak.test_k4_pilihan_versi_dan_fungsi_baca_data) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 9.440s
+
+OK
+# Uji gagal D2 (HSET glc:v0:country:ID jumlah 354 -> harus GAGAL, kode keluar=1)
+2026-11-23 03:39:48.306 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+F
+======================================================================
+FAIL: test_d2_k1_k2_k3_v0 (tests.test_dashboard.UjiDashboardD2.test_d2_k1_k2_k3_v0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/app/tests/test_dashboard.py", line 360, in test_d2_k1_k2_k3_v0
+    self.assertEqual(metrik.get("Jumlah kejadian negara"), "355")
+AssertionError: '354' != '355'
+- 354
+?   ^
++ 355
+?   ^
+
+
+----------------------------------------------------------------------
+Ran 1 test in 1.330s
+
+FAILED (failures=1)
+# Pemulihan D2 (HSET glc:v0:country:ID jumlah 355 -> harus LULUS, kode keluar=0)
+2026-11-23 03:39:51.381 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+.
+----------------------------------------------------------------------
+Ran 1 test in 1.329s
+
+OK
+KESIMPULAN D2_D5: LULUS

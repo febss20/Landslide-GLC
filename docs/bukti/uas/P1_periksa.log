@@ -1,0 +1,11 @@
+# Tanggal UTC 2026-11-23T03:10:05.207473+00:00
+# Pelaksana Project Lead bersama asisten, peran Storage Engineer A
+# Komit b8fff2799c7e10dee41d24d83356d152f98ecb15
+# Perintah python redis/pemulihan.py --periksa results/pemulihan.csv --log docs/bukti/uas/P1_periksa.log
+# UAS_ROOT=/glc/uas_demo
+# AGREGAT_ROOT=/glc/agregat_demo
+# REDIS_DB_UAS=3
+[ LULUS ] K1 kelengkapan kill dan bangun-ulang S1..S4: baris=8 kurang=[]
+[ LULUS ] K3 nilai detik, used_memory, dan kunci bangun-ulang positif: salah=[]
+KESIMPULAN P1: LULUS
+# Kode keluar 0
